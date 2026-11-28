@@ -558,324 +558,346 @@
 <span class="source-line" id="line-463"><a class="line" id="463" href="#463">463:</a> <span class="php-comment"> * Name of the cookie.</span></span>
 <span class="source-line" id="line-464"><a class="line" id="464" href="#464">464:</a> <span class="php-comment"> *</span></span>
 <span class="source-line" id="line-465"><a class="line" id="465" href="#465">465:</a> <span class="php-comment"> * @param string $value</span></span>
-<span class="source-line" id="line-466"><a class="line" id="466" href="#466">466:</a> <span class="php-comment"> * Value of the cookie.</span></span>
+<span class="source-line" id="line-466"><a class="line" id="466" href="#466">466:</a> <span class="php-comment"> * Value of the cookie. An empty string queues deletion of the cookie.</span></span>
 <span class="source-line" id="line-467"><a class="line" id="467" href="#467">467:</a> <span class="php-comment"> *</span></span>
 <span class="source-line" id="line-468"><a class="line" id="468" href="#468">468:</a> <span class="php-comment"> * @param int $expires</span></span>
-<span class="source-line" id="line-469"><a class="line" id="469" href="#469">469:</a> <span class="php-comment"> * The expiration Unix timestamp; zero creates a session cookie. Overrides params[&quot;expires&quot;].</span></span>
+<span class="source-line" id="line-469"><a class="line" id="469" href="#469">469:</a> <span class="php-comment"> * The expiration Unix timestamp. For a nonempty value, zero creates a session cookie.</span></span>
 <span class="source-line" id="line-470"><a class="line" id="470" href="#470">470:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-471"><a class="line" id="471" href="#471">471:</a> <span class="php-comment"> * @param array{expires?: int, path?: string, domain?: string, secure?: bool, httponly?: bool, samesite?: string} $params</span></span>
-<span class="source-line" id="line-472"><a class="line" id="472" href="#472">472:</a> <span class="php-comment"> * Additional native cookie options, such as path, domain, secure, httponly and samesite.</span></span>
-<span class="source-line" id="line-473"><a class="line" id="473" href="#473">473:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-474"><a class="line" id="474" href="#474">474:</a> <span class="php-comment"> * @return bool</span></span>
-<span class="source-line" id="line-475"><a class="line" id="475" href="#475">475:</a> <span class="php-comment"> * Returns true if the response header was queued, or false if headers were already sent.</span></span>
-<span class="source-line" id="line-476"><a class="line" id="476" href="#476">476:</a> <span class="php-comment"> * This does not confirm that the client accepted the cookie.</span></span>
-<span class="source-line" id="line-477"><a class="line" id="477" href="#477">477:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-478"><a class="line" id="478" href="#478">478:</a> <span class="php-comment"> * @throws \ValueError</span></span>
-<span class="source-line" id="line-479"><a class="line" id="479" href="#479">479:</a> <span class="php-comment"> * If the cookie name, path or domain contains forbidden characters, an option is</span></span>
-<span class="source-line" id="line-480"><a class="line" id="480" href="#480">480:</a> <span class="php-comment"> * unknown, or the expiration timestamp exceeds the native supported range.</span></span>
-<span class="source-line" id="line-481"><a class="line" id="481" href="#481">481:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-482"><a class="line" id="482" href="#482">482:</a> <span class="php-comment"> * @throws \TypeError</span></span>
-<span class="source-line" id="line-483"><a class="line" id="483" href="#483">483:</a> <span class="php-comment"> * If a cookie option has a type that the native setcookie() function rejects.</span></span>
+<span class="source-line" id="line-471"><a class="line" id="471" href="#471">471:</a> <span class="php-comment"> * @param array{</span></span>
+<span class="source-line" id="line-472"><a class="line" id="472" href="#472">472:</a> <span class="php-comment"> *     expires?: mixed,</span></span>
+<span class="source-line" id="line-473"><a class="line" id="473" href="#473">473:</a> <span class="php-comment"> *     path?: scalar|\Stringable|null,</span></span>
+<span class="source-line" id="line-474"><a class="line" id="474" href="#474">474:</a> <span class="php-comment"> *     domain?: scalar|\Stringable|null,</span></span>
+<span class="source-line" id="line-475"><a class="line" id="475" href="#475">475:</a> <span class="php-comment"> *     secure?: mixed,</span></span>
+<span class="source-line" id="line-476"><a class="line" id="476" href="#476">476:</a> <span class="php-comment"> *     httponly?: mixed,</span></span>
+<span class="source-line" id="line-477"><a class="line" id="477" href="#477">477:</a> <span class="php-comment"> *     samesite?: scalar|\Stringable|null</span></span>
+<span class="source-line" id="line-478"><a class="line" id="478" href="#478">478:</a> <span class="php-comment"> * } $params</span></span>
+<span class="source-line" id="line-479"><a class="line" id="479" href="#479">479:</a> <span class="php-comment"> * Native cookie options. The names below use their canonical spelling.</span></span>
+<span class="source-line" id="line-480"><a class="line" id="480" href="#480">480:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-481"><a class="line" id="481" href="#481">481:</a> <span class="php-comment"> * - $params[&quot;expires&quot;] - the expiration entry is replaced by the separate $expires argument.</span></span>
+<span class="source-line" id="line-482"><a class="line" id="482" href="#482">482:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-483"><a class="line" id="483" href="#483">483:</a> <span class="php-comment"> * - $params[&quot;path&quot;] - the URL path scope for the cookie. Defaults to an empty string, leaving scope to the browser.</span></span>
 <span class="source-line" id="line-484"><a class="line" id="484" href="#484">484:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-485"><a class="line" id="485" href="#485">485:</a> <span class="php-comment"> * @author Oleg Schildt</span></span>
-<span class="source-line" id="line-486"><a class="line" id="486" href="#486">486:</a> <span class="php-comment"> */</span></span>
-<span class="source-line" id="line-487"><a class="line" id="487" href="#487">487:</a> <span class="php-keyword1">function</span> set_cookie(<span class="php-keyword1">string</span> <span class="php-var">$name</span>, <span class="php-keyword1">string</span> <span class="php-var">$value</span> = <span class="php-quote">&quot;&quot;</span>, <span class="php-keyword1">int</span> <span class="php-var">$expires</span> = <span class="php-num">0</span>, <span class="php-keyword1">array</span> <span class="php-var">$params</span> = []): <span class="php-keyword1">bool</span></span>
-<span class="source-line" id="line-488"><a class="line" id="488" href="#488">488:</a> {</span>
-<span class="source-line" id="line-489"><a class="line" id="489" href="#489">489:</a>     <span class="php-var">$params</span>[<span class="php-quote">&quot;expires&quot;</span>] = <span class="php-var">$expires</span>;</span>
-<span class="source-line" id="line-490"><a class="line" id="490" href="#490">490:</a> </span>
-<span class="source-line" id="line-491"><a class="line" id="491" href="#491">491:</a>     <span class="php-keyword1">return</span> setcookie(<span class="php-var">$name</span>, <span class="php-var">$value</span>, <span class="php-var">$params</span>);</span>
-<span class="source-line" id="line-492"><a class="line" id="492" href="#492">492:</a> } <span class="php-comment">// set_cookie</span></span>
-<span class="source-line" id="line-493"><a class="line" id="493" href="#493">493:</a> </span>
-<span class="source-line" id="line-494"><a class="line" id="494" href="#494">494:</a> <span class="php-comment">/**</span></span>
-<span class="source-line" id="line-495"><a class="line" id="495" href="#495">495:</a> <span class="php-comment"> * Escapes literal text for use in a regular expression pattern.</span></span>
-<span class="source-line" id="line-496"><a class="line" id="496" href="#496">496:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-497"><a class="line" id="497" href="#497">497:</a> <span class="php-comment"> * @param string $pattern</span></span>
-<span class="source-line" id="line-498"><a class="line" id="498" href="#498">498:</a> <span class="php-comment"> * The literal text to escape, including regex metacharacters.</span></span>
-<span class="source-line" id="line-499"><a class="line" id="499" href="#499">499:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-500"><a class="line" id="500" href="#500">500:</a> <span class="php-comment"> * @param string $delimiter</span></span>
-<span class="source-line" id="line-501"><a class="line" id="501" href="#501">501:</a> <span class="php-comment"> * The regular expression delimiter to escape in addition to regex metacharacters.</span></span>
-<span class="source-line" id="line-502"><a class="line" id="502" href="#502">502:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-503"><a class="line" id="503" href="#503">503:</a> <span class="php-comment"> * @return string</span></span>
-<span class="source-line" id="line-504"><a class="line" id="504" href="#504">504:</a> <span class="php-comment"> * Returns text with regular expression metacharacters and the delimiter escaped.</span></span>
-<span class="source-line" id="line-505"><a class="line" id="505" href="#505">505:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-506"><a class="line" id="506" href="#506">506:</a> <span class="php-comment"> * @see \SmartFactory\preg_r_escape()</span></span>
-<span class="source-line" id="line-507"><a class="line" id="507" href="#507">507:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-508"><a class="line" id="508" href="#508">508:</a> <span class="php-comment"> * @author Oleg Schildt</span></span>
-<span class="source-line" id="line-509"><a class="line" id="509" href="#509">509:</a> <span class="php-comment"> */</span></span>
-<span class="source-line" id="line-510"><a class="line" id="510" href="#510">510:</a> <span class="php-keyword1">function</span> preg_p_escape(<span class="php-keyword1">string</span> <span class="php-var">$pattern</span>, <span class="php-keyword1">string</span> <span class="php-var">$delimiter</span> = <span class="php-quote">&quot;/&quot;</span>): <span class="php-keyword1">string</span></span>
-<span class="source-line" id="line-511"><a class="line" id="511" href="#511">511:</a> {</span>
-<span class="source-line" id="line-512"><a class="line" id="512" href="#512">512:</a>     <span class="php-keyword1">return</span> preg_quote(<span class="php-var">$pattern</span>, <span class="php-var">$delimiter</span>);</span>
-<span class="source-line" id="line-513"><a class="line" id="513" href="#513">513:</a> } <span class="php-comment">// preg_p_escape</span></span>
-<span class="source-line" id="line-514"><a class="line" id="514" href="#514">514:</a> </span>
-<span class="source-line" id="line-515"><a class="line" id="515" href="#515">515:</a> <span class="php-comment">/**</span></span>
-<span class="source-line" id="line-516"><a class="line" id="516" href="#516">516:</a> <span class="php-comment"> * Escapes dollar signs and backslashes for a literal preg_replace() replacement.</span></span>
-<span class="source-line" id="line-517"><a class="line" id="517" href="#517">517:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-518"><a class="line" id="518" href="#518">518:</a> <span class="php-comment"> * @param string $pattern</span></span>
-<span class="source-line" id="line-519"><a class="line" id="519" href="#519">519:</a> <span class="php-comment"> * The literal replacement text, which may contain backreference syntax.</span></span>
-<span class="source-line" id="line-520"><a class="line" id="520" href="#520">520:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-521"><a class="line" id="521" href="#521">521:</a> <span class="php-comment"> * @return string</span></span>
-<span class="source-line" id="line-522"><a class="line" id="522" href="#522">522:</a> <span class="php-comment"> * Returns text whose dollar signs and backslashes are interpreted literally in a replacement.</span></span>
-<span class="source-line" id="line-523"><a class="line" id="523" href="#523">523:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-524"><a class="line" id="524" href="#524">524:</a> <span class="php-comment"> * @see \SmartFactory\preg_p_escape()</span></span>
+<span class="source-line" id="line-485"><a class="line" id="485" href="#485">485:</a> <span class="php-comment"> * - $params[&quot;domain&quot;] - the domain scope for the cookie. Defaults to an empty string, producing a host-only cookie.</span></span>
+<span class="source-line" id="line-486"><a class="line" id="486" href="#486">486:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-487"><a class="line" id="487" href="#487">487:</a> <span class="php-comment"> * - $params[&quot;secure&quot;] - a truthy value sets the Secure attribute, restricting the cookie to HTTPS. Defaults to false.</span></span>
+<span class="source-line" id="line-488"><a class="line" id="488" href="#488">488:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-489"><a class="line" id="489" href="#489">489:</a> <span class="php-comment"> * - $params[&quot;httponly&quot;] - a truthy value sets the HttpOnly attribute, excluding script access. Defaults to false.</span></span>
+<span class="source-line" id="line-490"><a class="line" id="490" href="#490">490:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-491"><a class="line" id="491" href="#491">491:</a> <span class="php-comment"> * - $params[&quot;samesite&quot;] - the SameSite attribute value, typically &quot;Strict&quot;, &quot;Lax&quot; or &quot;None&quot;. An empty string</span></span>
+<span class="source-line" id="line-492"><a class="line" id="492" href="#492">492:</a> <span class="php-comment"> *   omits the attribute and is the default.</span></span>
+<span class="source-line" id="line-493"><a class="line" id="493" href="#493">493:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-494"><a class="line" id="494" href="#494">494:</a> <span class="php-comment"> * @return bool</span></span>
+<span class="source-line" id="line-495"><a class="line" id="495" href="#495">495:</a> <span class="php-comment"> * Returns true if the response header was queued, or false if headers were already sent.</span></span>
+<span class="source-line" id="line-496"><a class="line" id="496" href="#496">496:</a> <span class="php-comment"> * This does not confirm that the client accepted the cookie.</span></span>
+<span class="source-line" id="line-497"><a class="line" id="497" href="#497">497:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-498"><a class="line" id="498" href="#498">498:</a> <span class="php-comment"> * @throws \ValueError</span></span>
+<span class="source-line" id="line-499"><a class="line" id="499" href="#499">499:</a> <span class="php-comment"> * If the cookie name, path or domain is invalid, an option key is numeric or unknown,</span></span>
+<span class="source-line" id="line-500"><a class="line" id="500" href="#500">500:</a> <span class="php-comment"> * or the expiration timestamp exceeds the native supported range.</span></span>
+<span class="source-line" id="line-501"><a class="line" id="501" href="#501">501:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-502"><a class="line" id="502" href="#502">502:</a> <span class="php-comment"> * @throws \Error</span></span>
+<span class="source-line" id="line-503"><a class="line" id="503" href="#503">503:</a> <span class="php-comment"> * If a string-valued option is an object that cannot be converted to a string.</span></span>
+<span class="source-line" id="line-504"><a class="line" id="504" href="#504">504:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-505"><a class="line" id="505" href="#505">505:</a> <span class="php-comment"> * @author Oleg Schildt</span></span>
+<span class="source-line" id="line-506"><a class="line" id="506" href="#506">506:</a> <span class="php-comment"> */</span></span>
+<span class="source-line" id="line-507"><a class="line" id="507" href="#507">507:</a> <span class="php-keyword1">function</span> set_cookie(<span class="php-keyword1">string</span> <span class="php-var">$name</span>, <span class="php-keyword1">string</span> <span class="php-var">$value</span> = <span class="php-quote">&quot;&quot;</span>, <span class="php-keyword1">int</span> <span class="php-var">$expires</span> = <span class="php-num">0</span>, <span class="php-keyword1">array</span> <span class="php-var">$params</span> = []): <span class="php-keyword1">bool</span></span>
+<span class="source-line" id="line-508"><a class="line" id="508" href="#508">508:</a> {</span>
+<span class="source-line" id="line-509"><a class="line" id="509" href="#509">509:</a>     <span class="php-var">$params</span>[<span class="php-quote">&quot;expires&quot;</span>] = <span class="php-var">$expires</span>;</span>
+<span class="source-line" id="line-510"><a class="line" id="510" href="#510">510:</a> </span>
+<span class="source-line" id="line-511"><a class="line" id="511" href="#511">511:</a>     <span class="php-keyword1">return</span> setcookie(<span class="php-var">$name</span>, <span class="php-var">$value</span>, <span class="php-var">$params</span>);</span>
+<span class="source-line" id="line-512"><a class="line" id="512" href="#512">512:</a> } <span class="php-comment">// set_cookie</span></span>
+<span class="source-line" id="line-513"><a class="line" id="513" href="#513">513:</a> </span>
+<span class="source-line" id="line-514"><a class="line" id="514" href="#514">514:</a> <span class="php-comment">/**</span></span>
+<span class="source-line" id="line-515"><a class="line" id="515" href="#515">515:</a> <span class="php-comment"> * Escapes literal text for use in a regular expression pattern.</span></span>
+<span class="source-line" id="line-516"><a class="line" id="516" href="#516">516:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-517"><a class="line" id="517" href="#517">517:</a> <span class="php-comment"> * @param string $pattern</span></span>
+<span class="source-line" id="line-518"><a class="line" id="518" href="#518">518:</a> <span class="php-comment"> * The literal text to escape, including regex metacharacters.</span></span>
+<span class="source-line" id="line-519"><a class="line" id="519" href="#519">519:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-520"><a class="line" id="520" href="#520">520:</a> <span class="php-comment"> * @param string $delimiter</span></span>
+<span class="source-line" id="line-521"><a class="line" id="521" href="#521">521:</a> <span class="php-comment"> * The regular expression delimiter to escape in addition to regex metacharacters.</span></span>
+<span class="source-line" id="line-522"><a class="line" id="522" href="#522">522:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-523"><a class="line" id="523" href="#523">523:</a> <span class="php-comment"> * @return string</span></span>
+<span class="source-line" id="line-524"><a class="line" id="524" href="#524">524:</a> <span class="php-comment"> * Returns text with regular expression metacharacters and the delimiter escaped.</span></span>
 <span class="source-line" id="line-525"><a class="line" id="525" href="#525">525:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-526"><a class="line" id="526" href="#526">526:</a> <span class="php-comment"> * @author Oleg Schildt</span></span>
-<span class="source-line" id="line-527"><a class="line" id="527" href="#527">527:</a> <span class="php-comment"> */</span></span>
-<span class="source-line" id="line-528"><a class="line" id="528" href="#528">528:</a> <span class="php-keyword1">function</span> preg_r_escape(<span class="php-keyword1">string</span> <span class="php-var">$pattern</span>): <span class="php-keyword1">string</span></span>
-<span class="source-line" id="line-529"><a class="line" id="529" href="#529">529:</a> {</span>
-<span class="source-line" id="line-530"><a class="line" id="530" href="#530">530:</a>     <span class="php-keyword1">return</span> strtr(<span class="php-var">$pattern</span>, [<span class="php-quote">&quot;\\&quot;</span> =&gt; <span class="php-quote">&quot;\\\\&quot;</span>, <span class="php-quote">&quot;$&quot;</span> =&gt; <span class="php-quote">&quot;\\$&quot;</span>]);</span>
-<span class="source-line" id="line-531"><a class="line" id="531" href="#531">531:</a> } <span class="php-comment">// preg_r_escape</span></span>
-<span class="source-line" id="line-532"><a class="line" id="532" href="#532">532:</a> </span>
-<span class="source-line" id="line-533"><a class="line" id="533" href="#533">533:</a> <span class="php-comment">/**</span></span>
-<span class="source-line" id="line-534"><a class="line" id="534" href="#534">534:</a> <span class="php-comment"> * Parses a complete date/time string using PHP&#039;s DateTime format syntax.</span></span>
-<span class="source-line" id="line-535"><a class="line" id="535" href="#535">535:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-536"><a class="line" id="536" href="#536">536:</a> <span class="php-comment"> * Missing date/time fields are initialized to the Unix epoch&#039;s calendar fields</span></span>
-<span class="source-line" id="line-537"><a class="line" id="537" href="#537">537:</a> <span class="php-comment"> * in the default timezone, rather than inherited from the current clock. Format</span></span>
-<span class="source-line" id="line-538"><a class="line" id="538" href="#538">538:</a> <span class="php-comment"> * reset markers and timezone fields retain their native DateTime semantics.</span></span>
-<span class="source-line" id="line-539"><a class="line" id="539" href="#539">539:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-540"><a class="line" id="540" href="#540">540:</a> <span class="php-comment"> * @param string $time_string</span></span>
-<span class="source-line" id="line-541"><a class="line" id="541" href="#541">541:</a> <span class="php-comment"> * The date/time string, or an empty string for an absent value.</span></span>
-<span class="source-line" id="line-542"><a class="line" id="542" href="#542">542:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-543"><a class="line" id="543" href="#543">543:</a> <span class="php-comment"> * @param string $format</span></span>
-<span class="source-line" id="line-544"><a class="line" id="544" href="#544">544:</a> <span class="php-comment"> * The DateTime::createFromFormat() format, for example &quot;Y.m.d H:i:s&quot;.</span></span>
+<span class="source-line" id="line-526"><a class="line" id="526" href="#526">526:</a> <span class="php-comment"> * @see \SmartFactory\preg_r_escape()</span></span>
+<span class="source-line" id="line-527"><a class="line" id="527" href="#527">527:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-528"><a class="line" id="528" href="#528">528:</a> <span class="php-comment"> * @author Oleg Schildt</span></span>
+<span class="source-line" id="line-529"><a class="line" id="529" href="#529">529:</a> <span class="php-comment"> */</span></span>
+<span class="source-line" id="line-530"><a class="line" id="530" href="#530">530:</a> <span class="php-keyword1">function</span> preg_p_escape(<span class="php-keyword1">string</span> <span class="php-var">$pattern</span>, <span class="php-keyword1">string</span> <span class="php-var">$delimiter</span> = <span class="php-quote">&quot;/&quot;</span>): <span class="php-keyword1">string</span></span>
+<span class="source-line" id="line-531"><a class="line" id="531" href="#531">531:</a> {</span>
+<span class="source-line" id="line-532"><a class="line" id="532" href="#532">532:</a>     <span class="php-keyword1">return</span> preg_quote(<span class="php-var">$pattern</span>, <span class="php-var">$delimiter</span>);</span>
+<span class="source-line" id="line-533"><a class="line" id="533" href="#533">533:</a> } <span class="php-comment">// preg_p_escape</span></span>
+<span class="source-line" id="line-534"><a class="line" id="534" href="#534">534:</a> </span>
+<span class="source-line" id="line-535"><a class="line" id="535" href="#535">535:</a> <span class="php-comment">/**</span></span>
+<span class="source-line" id="line-536"><a class="line" id="536" href="#536">536:</a> <span class="php-comment"> * Escapes dollar signs and backslashes for a literal preg_replace() replacement.</span></span>
+<span class="source-line" id="line-537"><a class="line" id="537" href="#537">537:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-538"><a class="line" id="538" href="#538">538:</a> <span class="php-comment"> * @param string $pattern</span></span>
+<span class="source-line" id="line-539"><a class="line" id="539" href="#539">539:</a> <span class="php-comment"> * The literal replacement text, which may contain backreference syntax.</span></span>
+<span class="source-line" id="line-540"><a class="line" id="540" href="#540">540:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-541"><a class="line" id="541" href="#541">541:</a> <span class="php-comment"> * @return string</span></span>
+<span class="source-line" id="line-542"><a class="line" id="542" href="#542">542:</a> <span class="php-comment"> * Returns text whose dollar signs and backslashes are interpreted literally in a replacement.</span></span>
+<span class="source-line" id="line-543"><a class="line" id="543" href="#543">543:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-544"><a class="line" id="544" href="#544">544:</a> <span class="php-comment"> * @see \SmartFactory\preg_p_escape()</span></span>
 <span class="source-line" id="line-545"><a class="line" id="545" href="#545">545:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-546"><a class="line" id="546" href="#546">546:</a> <span class="php-comment"> * @return int|string|null</span></span>
-<span class="source-line" id="line-547"><a class="line" id="547" href="#547">547:</a> <span class="php-comment"> * Returns the timestamp on success, null for an empty input, or &quot;error&quot; if parsing</span></span>
-<span class="source-line" id="line-548"><a class="line" id="548" href="#548">548:</a> <span class="php-comment"> * fails, emits a warning, or encounters a null byte. Trailing data is rejected.</span></span>
-<span class="source-line" id="line-549"><a class="line" id="549" href="#549">549:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-550"><a class="line" id="550" href="#550">550:</a> <span class="php-comment"> * @author Oleg Schildt</span></span>
-<span class="source-line" id="line-551"><a class="line" id="551" href="#551">551:</a> <span class="php-comment"> */</span></span>
-<span class="source-line" id="line-552"><a class="line" id="552" href="#552">552:</a> <span class="php-keyword1">function</span> timestamp(<span class="php-keyword1">string</span> <span class="php-var">$time_string</span>, <span class="php-keyword1">string</span> <span class="php-var">$format</span>): <span class="php-keyword1">int</span>|<span class="php-keyword1">string</span>|<span class="php-keyword1">null</span></span>
-<span class="source-line" id="line-553"><a class="line" id="553" href="#553">553:</a> {</span>
-<span class="source-line" id="line-554"><a class="line" id="554" href="#554">554:</a>     <span class="php-keyword1">if</span> (<span class="php-var">$time_string</span> === <span class="php-quote">&quot;&quot;</span>) {</span>
-<span class="source-line" id="line-555"><a class="line" id="555" href="#555">555:</a>         <span class="php-keyword1">return</span> <span class="php-keyword1">null</span>;</span>
-<span class="source-line" id="line-556"><a class="line" id="556" href="#556">556:</a>     }</span>
-<span class="source-line" id="line-557"><a class="line" id="557" href="#557">557:</a> </span>
-<span class="source-line" id="line-558"><a class="line" id="558" href="#558">558:</a>     <span class="php-keyword1">if</span> (<span class="php-var">$format</span> === <span class="php-quote">&quot;&quot;</span>) {</span>
-<span class="source-line" id="line-559"><a class="line" id="559" href="#559">559:</a>         <span class="php-keyword1">return</span> <span class="php-quote">&quot;error&quot;</span>;</span>
-<span class="source-line" id="line-560"><a class="line" id="560" href="#560">560:</a>     }</span>
-<span class="source-line" id="line-561"><a class="line" id="561" href="#561">561:</a> </span>
-<span class="source-line" id="line-562"><a class="line" id="562" href="#562">562:</a>     <span class="php-keyword1">try</span> {</span>
-<span class="source-line" id="line-563"><a class="line" id="563" href="#563">563:</a>         <span class="php-var">$date</span> = \DateTimeImmutable::createFromFormat(<span class="php-quote">&quot;!&quot;</span> . <span class="php-var">$format</span>, <span class="php-var">$time_string</span>);</span>
-<span class="source-line" id="line-564"><a class="line" id="564" href="#564">564:</a>         <span class="php-var">$errors</span> = \DateTimeImmutable::getLastErrors();</span>
-<span class="source-line" id="line-565"><a class="line" id="565" href="#565">565:</a>     } <span class="php-keyword1">catch</span> (\ValueError) {</span>
-<span class="source-line" id="line-566"><a class="line" id="566" href="#566">566:</a>         <span class="php-keyword1">return</span> <span class="php-quote">&quot;error&quot;</span>;</span>
-<span class="source-line" id="line-567"><a class="line" id="567" href="#567">567:</a>     }</span>
-<span class="source-line" id="line-568"><a class="line" id="568" href="#568">568:</a> </span>
-<span class="source-line" id="line-569"><a class="line" id="569" href="#569">569:</a>     <span class="php-keyword1">if</span> (<span class="php-var">$date</span> === <span class="php-keyword1">false</span> || (<span class="php-var">$errors</span> !== <span class="php-keyword1">false</span> &amp;&amp; (<span class="php-var">$errors</span>[<span class="php-quote">&quot;warning_count&quot;</span>] &gt; <span class="php-num">0</span> || <span class="php-var">$errors</span>[<span class="php-quote">&quot;error_count&quot;</span>] &gt; <span class="php-num">0</span>))) {</span>
-<span class="source-line" id="line-570"><a class="line" id="570" href="#570">570:</a>         <span class="php-keyword1">return</span> <span class="php-quote">&quot;error&quot;</span>;</span>
-<span class="source-line" id="line-571"><a class="line" id="571" href="#571">571:</a>     }</span>
-<span class="source-line" id="line-572"><a class="line" id="572" href="#572">572:</a> </span>
-<span class="source-line" id="line-573"><a class="line" id="573" href="#573">573:</a>     <span class="php-keyword1">return</span> <span class="php-var">$date</span>-&gt;getTimestamp();</span>
-<span class="source-line" id="line-574"><a class="line" id="574" href="#574">574:</a> } <span class="php-comment">// timestamp</span></span>
-<span class="source-line" id="line-575"><a class="line" id="575" href="#575">575:</a> </span>
-<span class="source-line" id="line-576"><a class="line" id="576" href="#576">576:</a> <span class="php-comment">/**</span></span>
-<span class="source-line" id="line-577"><a class="line" id="577" href="#577">577:</a> <span class="php-comment"> * Formats a numeric string using the specified separators and decimal precision.</span></span>
-<span class="source-line" id="line-578"><a class="line" id="578" href="#578">578:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-579"><a class="line" id="579" href="#579">579:</a> <span class="php-comment"> * Null and empty strings are preserved to distinguish an absent value from zero.</span></span>
-<span class="source-line" id="line-580"><a class="line" id="580" href="#580">580:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-581"><a class="line" id="581" href="#581">581:</a> <span class="php-comment"> * @param string|null $number</span></span>
-<span class="source-line" id="line-582"><a class="line" id="582" href="#582">582:</a> <span class="php-comment"> * The numeric string to format, or null or an empty string for an absent value.</span></span>
-<span class="source-line" id="line-583"><a class="line" id="583" href="#583">583:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-584"><a class="line" id="584" href="#584">584:</a> <span class="php-comment"> * @param int $decimals</span></span>
-<span class="source-line" id="line-585"><a class="line" id="585" href="#585">585:</a> <span class="php-comment"> * The number of digits after the dot.</span></span>
-<span class="source-line" id="line-586"><a class="line" id="586" href="#586">586:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-587"><a class="line" id="587" href="#587">587:</a> <span class="php-comment"> * @param string $dec_point</span></span>
-<span class="source-line" id="line-588"><a class="line" id="588" href="#588">588:</a> <span class="php-comment"> * The decimal separator.</span></span>
-<span class="source-line" id="line-589"><a class="line" id="589" href="#589">589:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-590"><a class="line" id="590" href="#590">590:</a> <span class="php-comment"> * @param string $thousand_sep</span></span>
-<span class="source-line" id="line-591"><a class="line" id="591" href="#591">591:</a> <span class="php-comment"> * The thousands separator.</span></span>
-<span class="source-line" id="line-592"><a class="line" id="592" href="#592">592:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-593"><a class="line" id="593" href="#593">593:</a> <span class="php-comment"> * @return string|null</span></span>
-<span class="source-line" id="line-594"><a class="line" id="594" href="#594">594:</a> <span class="php-comment"> * Returns the formatted number, or the original null or empty string.</span></span>
-<span class="source-line" id="line-595"><a class="line" id="595" href="#595">595:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-596"><a class="line" id="596" href="#596">596:</a> <span class="php-comment"> * @throws \TypeError</span></span>
-<span class="source-line" id="line-597"><a class="line" id="597" href="#597">597:</a> <span class="php-comment"> * If a nonempty number string is not numeric and number_format() rejects it.</span></span>
+<span class="source-line" id="line-546"><a class="line" id="546" href="#546">546:</a> <span class="php-comment"> * @author Oleg Schildt</span></span>
+<span class="source-line" id="line-547"><a class="line" id="547" href="#547">547:</a> <span class="php-comment"> */</span></span>
+<span class="source-line" id="line-548"><a class="line" id="548" href="#548">548:</a> <span class="php-keyword1">function</span> preg_r_escape(<span class="php-keyword1">string</span> <span class="php-var">$pattern</span>): <span class="php-keyword1">string</span></span>
+<span class="source-line" id="line-549"><a class="line" id="549" href="#549">549:</a> {</span>
+<span class="source-line" id="line-550"><a class="line" id="550" href="#550">550:</a>     <span class="php-keyword1">return</span> strtr(<span class="php-var">$pattern</span>, [<span class="php-quote">&quot;\\&quot;</span> =&gt; <span class="php-quote">&quot;\\\\&quot;</span>, <span class="php-quote">&quot;$&quot;</span> =&gt; <span class="php-quote">&quot;\\$&quot;</span>]);</span>
+<span class="source-line" id="line-551"><a class="line" id="551" href="#551">551:</a> } <span class="php-comment">// preg_r_escape</span></span>
+<span class="source-line" id="line-552"><a class="line" id="552" href="#552">552:</a> </span>
+<span class="source-line" id="line-553"><a class="line" id="553" href="#553">553:</a> <span class="php-comment">/**</span></span>
+<span class="source-line" id="line-554"><a class="line" id="554" href="#554">554:</a> <span class="php-comment"> * Parses a complete date/time string using PHP&#039;s DateTime format syntax.</span></span>
+<span class="source-line" id="line-555"><a class="line" id="555" href="#555">555:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-556"><a class="line" id="556" href="#556">556:</a> <span class="php-comment"> * Missing date/time fields are initialized to the Unix epoch&#039;s calendar fields</span></span>
+<span class="source-line" id="line-557"><a class="line" id="557" href="#557">557:</a> <span class="php-comment"> * in the default timezone, rather than inherited from the current clock. Format</span></span>
+<span class="source-line" id="line-558"><a class="line" id="558" href="#558">558:</a> <span class="php-comment"> * reset markers and timezone fields retain their native DateTime semantics.</span></span>
+<span class="source-line" id="line-559"><a class="line" id="559" href="#559">559:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-560"><a class="line" id="560" href="#560">560:</a> <span class="php-comment"> * @param string $time_string</span></span>
+<span class="source-line" id="line-561"><a class="line" id="561" href="#561">561:</a> <span class="php-comment"> * The date/time string, or an empty string for an absent value.</span></span>
+<span class="source-line" id="line-562"><a class="line" id="562" href="#562">562:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-563"><a class="line" id="563" href="#563">563:</a> <span class="php-comment"> * @param string $format</span></span>
+<span class="source-line" id="line-564"><a class="line" id="564" href="#564">564:</a> <span class="php-comment"> * The DateTime::createFromFormat() format, for example &quot;Y.m.d H:i:s&quot;.</span></span>
+<span class="source-line" id="line-565"><a class="line" id="565" href="#565">565:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-566"><a class="line" id="566" href="#566">566:</a> <span class="php-comment"> * @return int|string|null</span></span>
+<span class="source-line" id="line-567"><a class="line" id="567" href="#567">567:</a> <span class="php-comment"> * Returns the timestamp on success, null for an empty input, or &quot;error&quot; if parsing</span></span>
+<span class="source-line" id="line-568"><a class="line" id="568" href="#568">568:</a> <span class="php-comment"> * fails, emits a warning, or encounters a null byte. Trailing data is rejected.</span></span>
+<span class="source-line" id="line-569"><a class="line" id="569" href="#569">569:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-570"><a class="line" id="570" href="#570">570:</a> <span class="php-comment"> * @author Oleg Schildt</span></span>
+<span class="source-line" id="line-571"><a class="line" id="571" href="#571">571:</a> <span class="php-comment"> */</span></span>
+<span class="source-line" id="line-572"><a class="line" id="572" href="#572">572:</a> <span class="php-keyword1">function</span> timestamp(<span class="php-keyword1">string</span> <span class="php-var">$time_string</span>, <span class="php-keyword1">string</span> <span class="php-var">$format</span>): <span class="php-keyword1">int</span>|<span class="php-keyword1">string</span>|<span class="php-keyword1">null</span></span>
+<span class="source-line" id="line-573"><a class="line" id="573" href="#573">573:</a> {</span>
+<span class="source-line" id="line-574"><a class="line" id="574" href="#574">574:</a>     <span class="php-keyword1">if</span> (<span class="php-var">$time_string</span> === <span class="php-quote">&quot;&quot;</span>) {</span>
+<span class="source-line" id="line-575"><a class="line" id="575" href="#575">575:</a>         <span class="php-keyword1">return</span> <span class="php-keyword1">null</span>;</span>
+<span class="source-line" id="line-576"><a class="line" id="576" href="#576">576:</a>     }</span>
+<span class="source-line" id="line-577"><a class="line" id="577" href="#577">577:</a> </span>
+<span class="source-line" id="line-578"><a class="line" id="578" href="#578">578:</a>     <span class="php-keyword1">if</span> (<span class="php-var">$format</span> === <span class="php-quote">&quot;&quot;</span>) {</span>
+<span class="source-line" id="line-579"><a class="line" id="579" href="#579">579:</a>         <span class="php-keyword1">return</span> <span class="php-quote">&quot;error&quot;</span>;</span>
+<span class="source-line" id="line-580"><a class="line" id="580" href="#580">580:</a>     }</span>
+<span class="source-line" id="line-581"><a class="line" id="581" href="#581">581:</a> </span>
+<span class="source-line" id="line-582"><a class="line" id="582" href="#582">582:</a>     <span class="php-keyword1">try</span> {</span>
+<span class="source-line" id="line-583"><a class="line" id="583" href="#583">583:</a>         <span class="php-var">$date</span> = \DateTimeImmutable::createFromFormat(<span class="php-quote">&quot;!&quot;</span> . <span class="php-var">$format</span>, <span class="php-var">$time_string</span>);</span>
+<span class="source-line" id="line-584"><a class="line" id="584" href="#584">584:</a>         <span class="php-var">$errors</span> = \DateTimeImmutable::getLastErrors();</span>
+<span class="source-line" id="line-585"><a class="line" id="585" href="#585">585:</a>     } <span class="php-keyword1">catch</span> (\ValueError) {</span>
+<span class="source-line" id="line-586"><a class="line" id="586" href="#586">586:</a>         <span class="php-keyword1">return</span> <span class="php-quote">&quot;error&quot;</span>;</span>
+<span class="source-line" id="line-587"><a class="line" id="587" href="#587">587:</a>     }</span>
+<span class="source-line" id="line-588"><a class="line" id="588" href="#588">588:</a> </span>
+<span class="source-line" id="line-589"><a class="line" id="589" href="#589">589:</a>     <span class="php-keyword1">if</span> (<span class="php-var">$date</span> === <span class="php-keyword1">false</span> || (<span class="php-var">$errors</span> !== <span class="php-keyword1">false</span> &amp;&amp; (<span class="php-var">$errors</span>[<span class="php-quote">&quot;warning_count&quot;</span>] &gt; <span class="php-num">0</span> || <span class="php-var">$errors</span>[<span class="php-quote">&quot;error_count&quot;</span>] &gt; <span class="php-num">0</span>))) {</span>
+<span class="source-line" id="line-590"><a class="line" id="590" href="#590">590:</a>         <span class="php-keyword1">return</span> <span class="php-quote">&quot;error&quot;</span>;</span>
+<span class="source-line" id="line-591"><a class="line" id="591" href="#591">591:</a>     }</span>
+<span class="source-line" id="line-592"><a class="line" id="592" href="#592">592:</a> </span>
+<span class="source-line" id="line-593"><a class="line" id="593" href="#593">593:</a>     <span class="php-keyword1">return</span> <span class="php-var">$date</span>-&gt;getTimestamp();</span>
+<span class="source-line" id="line-594"><a class="line" id="594" href="#594">594:</a> } <span class="php-comment">// timestamp</span></span>
+<span class="source-line" id="line-595"><a class="line" id="595" href="#595">595:</a> </span>
+<span class="source-line" id="line-596"><a class="line" id="596" href="#596">596:</a> <span class="php-comment">/**</span></span>
+<span class="source-line" id="line-597"><a class="line" id="597" href="#597">597:</a> <span class="php-comment"> * Formats a numeric string using the specified separators and decimal precision.</span></span>
 <span class="source-line" id="line-598"><a class="line" id="598" href="#598">598:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-599"><a class="line" id="599" href="#599">599:</a> <span class="php-comment"> * @author Oleg Schildt</span></span>
-<span class="source-line" id="line-600"><a class="line" id="600" href="#600">600:</a> <span class="php-comment"> */</span></span>
-<span class="source-line" id="line-601"><a class="line" id="601" href="#601">601:</a> <span class="php-keyword1">function</span> format_number(?<span class="php-keyword1">string</span> <span class="php-var">$number</span>, <span class="php-keyword1">int</span> <span class="php-var">$decimals</span> = <span class="php-num">0</span>, <span class="php-keyword1">string</span> <span class="php-var">$dec_point</span> = <span class="php-quote">&quot;.&quot;</span>, <span class="php-keyword1">string</span> <span class="php-var">$thousand_sep</span> = <span class="php-quote">&quot;,&quot;</span>): ?<span class="php-keyword1">string</span></span>
-<span class="source-line" id="line-602"><a class="line" id="602" href="#602">602:</a> {</span>
-<span class="source-line" id="line-603"><a class="line" id="603" href="#603">603:</a>     <span class="php-keyword1">if</span> (<span class="php-var">$number</span> === <span class="php-keyword1">null</span> || <span class="php-var">$number</span> === <span class="php-quote">&quot;&quot;</span>) {</span>
-<span class="source-line" id="line-604"><a class="line" id="604" href="#604">604:</a>         <span class="php-keyword1">return</span> <span class="php-var">$number</span>;</span>
-<span class="source-line" id="line-605"><a class="line" id="605" href="#605">605:</a>     }</span>
-<span class="source-line" id="line-606"><a class="line" id="606" href="#606">606:</a> </span>
-<span class="source-line" id="line-607"><a class="line" id="607" href="#607">607:</a>     <span class="php-keyword1">return</span> number_format(<span class="php-var">$number</span>, <span class="php-var">$decimals</span>, <span class="php-var">$dec_point</span>, <span class="php-var">$thousand_sep</span>);</span>
-<span class="source-line" id="line-608"><a class="line" id="608" href="#608">608:</a> } <span class="php-comment">// format_number</span></span>
-<span class="source-line" id="line-609"><a class="line" id="609" href="#609">609:</a> </span>
-<span class="source-line" id="line-610"><a class="line" id="610" href="#610">610:</a> <span class="php-comment">/**</span></span>
-<span class="source-line" id="line-611"><a class="line" id="611" href="#611">611:</a> <span class="php-comment"> * Converts a numeric string to a float using the specified separators.</span></span>
+<span class="source-line" id="line-599"><a class="line" id="599" href="#599">599:</a> <span class="php-comment"> * Null and empty strings are preserved to distinguish an absent value from zero.</span></span>
+<span class="source-line" id="line-600"><a class="line" id="600" href="#600">600:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-601"><a class="line" id="601" href="#601">601:</a> <span class="php-comment"> * @param string|null $number</span></span>
+<span class="source-line" id="line-602"><a class="line" id="602" href="#602">602:</a> <span class="php-comment"> * The numeric string to format, or null or an empty string for an absent value.</span></span>
+<span class="source-line" id="line-603"><a class="line" id="603" href="#603">603:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-604"><a class="line" id="604" href="#604">604:</a> <span class="php-comment"> * @param int $decimals</span></span>
+<span class="source-line" id="line-605"><a class="line" id="605" href="#605">605:</a> <span class="php-comment"> * The number of digits after the dot.</span></span>
+<span class="source-line" id="line-606"><a class="line" id="606" href="#606">606:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-607"><a class="line" id="607" href="#607">607:</a> <span class="php-comment"> * @param string $dec_point</span></span>
+<span class="source-line" id="line-608"><a class="line" id="608" href="#608">608:</a> <span class="php-comment"> * The decimal separator.</span></span>
+<span class="source-line" id="line-609"><a class="line" id="609" href="#609">609:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-610"><a class="line" id="610" href="#610">610:</a> <span class="php-comment"> * @param string $thousand_sep</span></span>
+<span class="source-line" id="line-611"><a class="line" id="611" href="#611">611:</a> <span class="php-comment"> * The thousands separator.</span></span>
 <span class="source-line" id="line-612"><a class="line" id="612" href="#612">612:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-613"><a class="line" id="613" href="#613">613:</a> <span class="php-comment"> * Removes thousands separators, normalizes the decimal separator, and delegates</span></span>
-<span class="source-line" id="line-614"><a class="line" id="614" href="#614">614:</a> <span class="php-comment"> * parsing to floatval(). Numeric prefixes are accepted and nonnumeric strings</span></span>
-<span class="source-line" id="line-615"><a class="line" id="615" href="#615">615:</a> <span class="php-comment"> * become 0.0. Null and empty strings are preserved.</span></span>
-<span class="source-line" id="line-616"><a class="line" id="616" href="#616">616:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-617"><a class="line" id="617" href="#617">617:</a> <span class="php-comment"> * @param string|null $str</span></span>
-<span class="source-line" id="line-618"><a class="line" id="618" href="#618">618:</a> <span class="php-comment"> * The string to convert, or null or an empty string for an absent value.</span></span>
-<span class="source-line" id="line-619"><a class="line" id="619" href="#619">619:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-620"><a class="line" id="620" href="#620">620:</a> <span class="php-comment"> * @param string $dec_point</span></span>
-<span class="source-line" id="line-621"><a class="line" id="621" href="#621">621:</a> <span class="php-comment"> * The decimal separator.</span></span>
-<span class="source-line" id="line-622"><a class="line" id="622" href="#622">622:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-623"><a class="line" id="623" href="#623">623:</a> <span class="php-comment"> * @param string $thousand_sep</span></span>
-<span class="source-line" id="line-624"><a class="line" id="624" href="#624">624:</a> <span class="php-comment"> * The thousands separator to remove before parsing.</span></span>
-<span class="source-line" id="line-625"><a class="line" id="625" href="#625">625:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-626"><a class="line" id="626" href="#626">626:</a> <span class="php-comment"> * @return float|string|null</span></span>
-<span class="source-line" id="line-627"><a class="line" id="627" href="#627">627:</a> <span class="php-comment"> * Returns the parsed float, or the original null or empty string.</span></span>
-<span class="source-line" id="line-628"><a class="line" id="628" href="#628">628:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-629"><a class="line" id="629" href="#629">629:</a> <span class="php-comment"> * @author Oleg Schildt</span></span>
-<span class="source-line" id="line-630"><a class="line" id="630" href="#630">630:</a> <span class="php-comment"> */</span></span>
-<span class="source-line" id="line-631"><a class="line" id="631" href="#631">631:</a> <span class="php-keyword1">function</span> string_to_number(?<span class="php-keyword1">string</span> <span class="php-var">$str</span>, <span class="php-keyword1">string</span> <span class="php-var">$dec_point</span> = <span class="php-quote">&quot;.&quot;</span>, <span class="php-keyword1">string</span> <span class="php-var">$thousand_sep</span> = <span class="php-quote">&quot;,&quot;</span>): <span class="php-keyword1">float</span>|<span class="php-keyword1">string</span>|<span class="php-keyword1">null</span></span>
-<span class="source-line" id="line-632"><a class="line" id="632" href="#632">632:</a> {</span>
-<span class="source-line" id="line-633"><a class="line" id="633" href="#633">633:</a>     <span class="php-keyword1">if</span> (<span class="php-var">$str</span> === <span class="php-quote">&quot;&quot;</span> || <span class="php-var">$str</span> === <span class="php-keyword1">null</span>) {</span>
-<span class="source-line" id="line-634"><a class="line" id="634" href="#634">634:</a>         <span class="php-keyword1">return</span> <span class="php-var">$str</span>;</span>
-<span class="source-line" id="line-635"><a class="line" id="635" href="#635">635:</a>     }</span>
-<span class="source-line" id="line-636"><a class="line" id="636" href="#636">636:</a> </span>
-<span class="source-line" id="line-637"><a class="line" id="637" href="#637">637:</a>     <span class="php-var">$str</span> = str_replace(<span class="php-var">$thousand_sep</span>, <span class="php-quote">&quot;&quot;</span>, <span class="php-var">$str</span>);</span>
-<span class="source-line" id="line-638"><a class="line" id="638" href="#638">638:</a>     <span class="php-var">$str</span> = str_replace(<span class="php-var">$dec_point</span>, <span class="php-quote">&quot;.&quot;</span>, <span class="php-var">$str</span>);</span>
-<span class="source-line" id="line-639"><a class="line" id="639" href="#639">639:</a>     <span class="php-var">$number</span> = floatval(<span class="php-var">$str</span>);</span>
-<span class="source-line" id="line-640"><a class="line" id="640" href="#640">640:</a> </span>
-<span class="source-line" id="line-641"><a class="line" id="641" href="#641">641:</a>     <span class="php-keyword1">return</span> <span class="php-var">$number</span>;</span>
-<span class="source-line" id="line-642"><a class="line" id="642" href="#642">642:</a> } <span class="php-comment">// string_to_number</span></span>
-<span class="source-line" id="line-643"><a class="line" id="643" href="#643">643:</a> </span>
-<span class="source-line" id="line-644"><a class="line" id="644" href="#644">644:</a> <span class="php-comment">/**</span></span>
-<span class="source-line" id="line-645"><a class="line" id="645" href="#645">645:</a> <span class="php-comment"> * Encrypts binary or UTF-8 data using a versioned, authenticated AES-256-GCM format.</span></span>
-<span class="source-line" id="line-646"><a class="line" id="646" href="#646">646:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-647"><a class="line" id="647" href="#647">647:</a> <span class="php-comment"> * Version 1 derives a 32-byte key with PBKDF2-HMAC-SHA256 and 600,000 iterations.</span></span>
-<span class="source-line" id="line-648"><a class="line" id="648" href="#648">648:</a> <span class="php-comment"> * Each message has a random 16-byte salt and 12-byte nonce. The output is the</span></span>
-<span class="source-line" id="line-649"><a class="line" id="649" href="#649">649:</a> <span class="php-comment"> * prefix &quot;SF-AES256-GCM:1:&quot; followed by base64(salt || nonce || tag || ciphertext),</span></span>
-<span class="source-line" id="line-650"><a class="line" id="650" href="#650">650:</a> <span class="php-comment"> * with a 16-byte authentication tag. The prefix is authenticated as additional data.</span></span>
-<span class="source-line" id="line-651"><a class="line" id="651" href="#651">651:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-652"><a class="line" id="652" href="#652">652:</a> <span class="php-comment"> * @param string $data</span></span>
-<span class="source-line" id="line-653"><a class="line" id="653" href="#653">653:</a> <span class="php-comment"> * The plaintext bytes to encrypt, including an empty string.</span></span>
-<span class="source-line" id="line-654"><a class="line" id="654" href="#654">654:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-655"><a class="line" id="655" href="#655">655:</a> <span class="php-comment"> * @param string $password_key</span></span>
-<span class="source-line" id="line-656"><a class="line" id="656" href="#656">656:</a> <span class="php-comment"> * The password bytes from which the encryption key is derived.</span></span>
-<span class="source-line" id="line-657"><a class="line" id="657" href="#657">657:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-658"><a class="line" id="658" href="#658">658:</a> <span class="php-comment"> * @return string</span></span>
-<span class="source-line" id="line-659"><a class="line" id="659" href="#659">659:</a> <span class="php-comment"> * Returns the versioned ASCII envelope, using fresh salt and nonce values on every call.</span></span>
-<span class="source-line" id="line-660"><a class="line" id="660" href="#660">660:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-661"><a class="line" id="661" href="#661">661:</a> <span class="php-comment"> * @throws \RuntimeException</span></span>
-<span class="source-line" id="line-662"><a class="line" id="662" href="#662">662:</a> <span class="php-comment"> * If OpenSSL is unavailable or AES-256-GCM encryption fails.</span></span>
-<span class="source-line" id="line-663"><a class="line" id="663" href="#663">663:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-664"><a class="line" id="664" href="#664">664:</a> <span class="php-comment"> * @throws \Random\RandomException</span></span>
-<span class="source-line" id="line-665"><a class="line" id="665" href="#665">665:</a> <span class="php-comment"> * If the operating system cannot supply cryptographically secure random bytes.</span></span>
+<span class="source-line" id="line-613"><a class="line" id="613" href="#613">613:</a> <span class="php-comment"> * @return string|null</span></span>
+<span class="source-line" id="line-614"><a class="line" id="614" href="#614">614:</a> <span class="php-comment"> * Returns the formatted number, or the original null or empty string.</span></span>
+<span class="source-line" id="line-615"><a class="line" id="615" href="#615">615:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-616"><a class="line" id="616" href="#616">616:</a> <span class="php-comment"> * @throws \TypeError</span></span>
+<span class="source-line" id="line-617"><a class="line" id="617" href="#617">617:</a> <span class="php-comment"> * If a nonempty number string is not numeric and number_format() rejects it.</span></span>
+<span class="source-line" id="line-618"><a class="line" id="618" href="#618">618:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-619"><a class="line" id="619" href="#619">619:</a> <span class="php-comment"> * @author Oleg Schildt</span></span>
+<span class="source-line" id="line-620"><a class="line" id="620" href="#620">620:</a> <span class="php-comment"> */</span></span>
+<span class="source-line" id="line-621"><a class="line" id="621" href="#621">621:</a> <span class="php-keyword1">function</span> format_number(?<span class="php-keyword1">string</span> <span class="php-var">$number</span>, <span class="php-keyword1">int</span> <span class="php-var">$decimals</span> = <span class="php-num">0</span>, <span class="php-keyword1">string</span> <span class="php-var">$dec_point</span> = <span class="php-quote">&quot;.&quot;</span>, <span class="php-keyword1">string</span> <span class="php-var">$thousand_sep</span> = <span class="php-quote">&quot;,&quot;</span>): ?<span class="php-keyword1">string</span></span>
+<span class="source-line" id="line-622"><a class="line" id="622" href="#622">622:</a> {</span>
+<span class="source-line" id="line-623"><a class="line" id="623" href="#623">623:</a>     <span class="php-keyword1">if</span> (<span class="php-var">$number</span> === <span class="php-keyword1">null</span> || <span class="php-var">$number</span> === <span class="php-quote">&quot;&quot;</span>) {</span>
+<span class="source-line" id="line-624"><a class="line" id="624" href="#624">624:</a>         <span class="php-keyword1">return</span> <span class="php-var">$number</span>;</span>
+<span class="source-line" id="line-625"><a class="line" id="625" href="#625">625:</a>     }</span>
+<span class="source-line" id="line-626"><a class="line" id="626" href="#626">626:</a> </span>
+<span class="source-line" id="line-627"><a class="line" id="627" href="#627">627:</a>     <span class="php-keyword1">return</span> number_format(<span class="php-var">$number</span>, <span class="php-var">$decimals</span>, <span class="php-var">$dec_point</span>, <span class="php-var">$thousand_sep</span>);</span>
+<span class="source-line" id="line-628"><a class="line" id="628" href="#628">628:</a> } <span class="php-comment">// format_number</span></span>
+<span class="source-line" id="line-629"><a class="line" id="629" href="#629">629:</a> </span>
+<span class="source-line" id="line-630"><a class="line" id="630" href="#630">630:</a> <span class="php-comment">/**</span></span>
+<span class="source-line" id="line-631"><a class="line" id="631" href="#631">631:</a> <span class="php-comment"> * Converts a numeric string to a float using the specified separators.</span></span>
+<span class="source-line" id="line-632"><a class="line" id="632" href="#632">632:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-633"><a class="line" id="633" href="#633">633:</a> <span class="php-comment"> * Removes thousands separators, normalizes the decimal separator, and delegates</span></span>
+<span class="source-line" id="line-634"><a class="line" id="634" href="#634">634:</a> <span class="php-comment"> * parsing to floatval(). Numeric prefixes are accepted and nonnumeric strings</span></span>
+<span class="source-line" id="line-635"><a class="line" id="635" href="#635">635:</a> <span class="php-comment"> * become 0.0. Null and empty strings are preserved.</span></span>
+<span class="source-line" id="line-636"><a class="line" id="636" href="#636">636:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-637"><a class="line" id="637" href="#637">637:</a> <span class="php-comment"> * @param string|null $str</span></span>
+<span class="source-line" id="line-638"><a class="line" id="638" href="#638">638:</a> <span class="php-comment"> * The string to convert, or null or an empty string for an absent value.</span></span>
+<span class="source-line" id="line-639"><a class="line" id="639" href="#639">639:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-640"><a class="line" id="640" href="#640">640:</a> <span class="php-comment"> * @param string $dec_point</span></span>
+<span class="source-line" id="line-641"><a class="line" id="641" href="#641">641:</a> <span class="php-comment"> * The decimal separator.</span></span>
+<span class="source-line" id="line-642"><a class="line" id="642" href="#642">642:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-643"><a class="line" id="643" href="#643">643:</a> <span class="php-comment"> * @param string $thousand_sep</span></span>
+<span class="source-line" id="line-644"><a class="line" id="644" href="#644">644:</a> <span class="php-comment"> * The thousands separator to remove before parsing.</span></span>
+<span class="source-line" id="line-645"><a class="line" id="645" href="#645">645:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-646"><a class="line" id="646" href="#646">646:</a> <span class="php-comment"> * @return float|string|null</span></span>
+<span class="source-line" id="line-647"><a class="line" id="647" href="#647">647:</a> <span class="php-comment"> * Returns the parsed float, or the original null or empty string.</span></span>
+<span class="source-line" id="line-648"><a class="line" id="648" href="#648">648:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-649"><a class="line" id="649" href="#649">649:</a> <span class="php-comment"> * @author Oleg Schildt</span></span>
+<span class="source-line" id="line-650"><a class="line" id="650" href="#650">650:</a> <span class="php-comment"> */</span></span>
+<span class="source-line" id="line-651"><a class="line" id="651" href="#651">651:</a> <span class="php-keyword1">function</span> string_to_number(?<span class="php-keyword1">string</span> <span class="php-var">$str</span>, <span class="php-keyword1">string</span> <span class="php-var">$dec_point</span> = <span class="php-quote">&quot;.&quot;</span>, <span class="php-keyword1">string</span> <span class="php-var">$thousand_sep</span> = <span class="php-quote">&quot;,&quot;</span>): <span class="php-keyword1">float</span>|<span class="php-keyword1">string</span>|<span class="php-keyword1">null</span></span>
+<span class="source-line" id="line-652"><a class="line" id="652" href="#652">652:</a> {</span>
+<span class="source-line" id="line-653"><a class="line" id="653" href="#653">653:</a>     <span class="php-keyword1">if</span> (<span class="php-var">$str</span> === <span class="php-quote">&quot;&quot;</span> || <span class="php-var">$str</span> === <span class="php-keyword1">null</span>) {</span>
+<span class="source-line" id="line-654"><a class="line" id="654" href="#654">654:</a>         <span class="php-keyword1">return</span> <span class="php-var">$str</span>;</span>
+<span class="source-line" id="line-655"><a class="line" id="655" href="#655">655:</a>     }</span>
+<span class="source-line" id="line-656"><a class="line" id="656" href="#656">656:</a> </span>
+<span class="source-line" id="line-657"><a class="line" id="657" href="#657">657:</a>     <span class="php-var">$str</span> = str_replace(<span class="php-var">$thousand_sep</span>, <span class="php-quote">&quot;&quot;</span>, <span class="php-var">$str</span>);</span>
+<span class="source-line" id="line-658"><a class="line" id="658" href="#658">658:</a>     <span class="php-var">$str</span> = str_replace(<span class="php-var">$dec_point</span>, <span class="php-quote">&quot;.&quot;</span>, <span class="php-var">$str</span>);</span>
+<span class="source-line" id="line-659"><a class="line" id="659" href="#659">659:</a>     <span class="php-var">$number</span> = floatval(<span class="php-var">$str</span>);</span>
+<span class="source-line" id="line-660"><a class="line" id="660" href="#660">660:</a> </span>
+<span class="source-line" id="line-661"><a class="line" id="661" href="#661">661:</a>     <span class="php-keyword1">return</span> <span class="php-var">$number</span>;</span>
+<span class="source-line" id="line-662"><a class="line" id="662" href="#662">662:</a> } <span class="php-comment">// string_to_number</span></span>
+<span class="source-line" id="line-663"><a class="line" id="663" href="#663">663:</a> </span>
+<span class="source-line" id="line-664"><a class="line" id="664" href="#664">664:</a> <span class="php-comment">/**</span></span>
+<span class="source-line" id="line-665"><a class="line" id="665" href="#665">665:</a> <span class="php-comment"> * Encrypts binary or UTF-8 data using a versioned, authenticated AES-256-GCM format.</span></span>
 <span class="source-line" id="line-666"><a class="line" id="666" href="#666">666:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-667"><a class="line" id="667" href="#667">667:</a> <span class="php-comment"> * @see \SmartFactory\aes_256_decrypt()</span></span>
-<span class="source-line" id="line-668"><a class="line" id="668" href="#668">668:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-669"><a class="line" id="669" href="#669">669:</a> <span class="php-comment"> * @author Oleg Schildt</span></span>
-<span class="source-line" id="line-670"><a class="line" id="670" href="#670">670:</a> <span class="php-comment"> */</span></span>
-<span class="source-line" id="line-671"><a class="line" id="671" href="#671">671:</a> <span class="php-keyword1">function</span> aes_256_encrypt(<span class="php-keyword1">string</span> <span class="php-var">$data</span>, <span class="php-keyword1">string</span> <span class="php-var">$password_key</span>): <span class="php-keyword1">string</span></span>
-<span class="source-line" id="line-672"><a class="line" id="672" href="#672">672:</a> {</span>
-<span class="source-line" id="line-673"><a class="line" id="673" href="#673">673:</a>     <span class="php-keyword1">if</span> (!extension_loaded(<span class="php-quote">&quot;openssl&quot;</span>)) {</span>
-<span class="source-line" id="line-674"><a class="line" id="674" href="#674">674:</a>         <span class="php-keyword1">throw</span> <span class="php-keyword1">new</span> \RuntimeException(<span class="php-quote">&quot;The OpenSSL extension is required for encryption.&quot;</span>);</span>
-<span class="source-line" id="line-675"><a class="line" id="675" href="#675">675:</a>     }</span>
-<span class="source-line" id="line-676"><a class="line" id="676" href="#676">676:</a> </span>
-<span class="source-line" id="line-677"><a class="line" id="677" href="#677">677:</a>     <span class="php-var">$prefix</span> = <span class="php-quote">&quot;SF-AES256-GCM:1:&quot;</span>;</span>
-<span class="source-line" id="line-678"><a class="line" id="678" href="#678">678:</a>     <span class="php-var">$salt</span> = random_bytes(<span class="php-num">16</span>);</span>
-<span class="source-line" id="line-679"><a class="line" id="679" href="#679">679:</a>     <span class="php-var">$nonce</span> = random_bytes(<span class="php-num">12</span>);</span>
-<span class="source-line" id="line-680"><a class="line" id="680" href="#680">680:</a>     <span class="php-var">$key</span> = hash_pbkdf2(<span class="php-quote">&quot;sha256&quot;</span>, <span class="php-var">$password_key</span>, <span class="php-var">$salt</span>, <span class="php-num">600000</span>, <span class="php-num">32</span>, <span class="php-keyword1">true</span>);</span>
-<span class="source-line" id="line-681"><a class="line" id="681" href="#681">681:</a>     <span class="php-var">$tag</span> = <span class="php-quote">&quot;&quot;</span>;</span>
-<span class="source-line" id="line-682"><a class="line" id="682" href="#682">682:</a>     <span class="php-var">$encrypted_data</span> = openssl_encrypt(<span class="php-var">$data</span>, <span class="php-quote">&quot;aes-256-gcm&quot;</span>, <span class="php-var">$key</span>, OPENSSL_RAW_DATA, <span class="php-var">$nonce</span>, <span class="php-var">$tag</span>, <span class="php-var">$prefix</span>, <span class="php-num">16</span>);</span>
-<span class="source-line" id="line-683"><a class="line" id="683" href="#683">683:</a> </span>
-<span class="source-line" id="line-684"><a class="line" id="684" href="#684">684:</a>     <span class="php-keyword1">if</span> (<span class="php-var">$encrypted_data</span> === <span class="php-keyword1">false</span> || strlen(<span class="php-var">$tag</span>) !== <span class="php-num">16</span>) {</span>
-<span class="source-line" id="line-685"><a class="line" id="685" href="#685">685:</a>         <span class="php-keyword1">throw</span> <span class="php-keyword1">new</span> \RuntimeException(<span class="php-quote">&quot;AES-256-GCM encryption failed.&quot;</span>);</span>
-<span class="source-line" id="line-686"><a class="line" id="686" href="#686">686:</a>     }</span>
-<span class="source-line" id="line-687"><a class="line" id="687" href="#687">687:</a> </span>
-<span class="source-line" id="line-688"><a class="line" id="688" href="#688">688:</a>     <span class="php-keyword1">return</span> <span class="php-var">$prefix</span> . base64_encode(<span class="php-var">$salt</span> . <span class="php-var">$nonce</span> . <span class="php-var">$tag</span> . <span class="php-var">$encrypted_data</span>);</span>
-<span class="source-line" id="line-689"><a class="line" id="689" href="#689">689:</a> } <span class="php-comment">// aes_256_encrypt</span></span>
-<span class="source-line" id="line-690"><a class="line" id="690" href="#690">690:</a> </span>
-<span class="source-line" id="line-691"><a class="line" id="691" href="#691">691:</a> <span class="php-comment">/**</span></span>
-<span class="source-line" id="line-692"><a class="line" id="692" href="#692">692:</a> <span class="php-comment"> * Decrypts a versioned AES-256-GCM envelope, optionally accepting legacy AES-CBC data.</span></span>
-<span class="source-line" id="line-693"><a class="line" id="693" href="#693">693:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-694"><a class="line" id="694" href="#694">694:</a> <span class="php-comment"> * New envelopes are authenticated before plaintext is returned. Legacy unprefixed</span></span>
-<span class="source-line" id="line-695"><a class="line" id="695" href="#695">695:</a> <span class="php-comment"> * base64(salt || ciphertext) remains readable for migration, but has no integrity</span></span>
-<span class="source-line" id="line-696"><a class="line" id="696" href="#696">696:</a> <span class="php-comment"> * protection and cannot reliably detect an incorrect password or tampering.</span></span>
-<span class="source-line" id="line-697"><a class="line" id="697" href="#697">697:</a> <span class="php-comment"> * Set allow_legacy to false after old stored data has been re-encrypted.</span></span>
-<span class="source-line" id="line-698"><a class="line" id="698" href="#698">698:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-699"><a class="line" id="699" href="#699">699:</a> <span class="php-comment"> * @param string $edata</span></span>
-<span class="source-line" id="line-700"><a class="line" id="700" href="#700">700:</a> <span class="php-comment"> * The ASCII envelope returned by aes_256_encrypt(), or a legacy base64 payload.</span></span>
-<span class="source-line" id="line-701"><a class="line" id="701" href="#701">701:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-702"><a class="line" id="702" href="#702">702:</a> <span class="php-comment"> * @param string $password_key</span></span>
-<span class="source-line" id="line-703"><a class="line" id="703" href="#703">703:</a> <span class="php-comment"> * The password bytes used when the data was encrypted.</span></span>
-<span class="source-line" id="line-704"><a class="line" id="704" href="#704">704:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-705"><a class="line" id="705" href="#705">705:</a> <span class="php-comment"> * @param bool $allow_legacy</span></span>
-<span class="source-line" id="line-706"><a class="line" id="706" href="#706">706:</a> <span class="php-comment"> * Whether to accept the unauthenticated legacy format. Defaults to true for existing stored data.</span></span>
-<span class="source-line" id="line-707"><a class="line" id="707" href="#707">707:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-708"><a class="line" id="708" href="#708">708:</a> <span class="php-comment"> * @return string</span></span>
-<span class="source-line" id="line-709"><a class="line" id="709" href="#709">709:</a> <span class="php-comment"> * Returns the plaintext bytes, including an empty string for a successfully decrypted empty message.</span></span>
-<span class="source-line" id="line-710"><a class="line" id="710" href="#710">710:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-711"><a class="line" id="711" href="#711">711:</a> <span class="php-comment"> * @throws \UnexpectedValueException</span></span>
-<span class="source-line" id="line-712"><a class="line" id="712" href="#712">712:</a> <span class="php-comment"> * If the envelope has an unknown version, invalid base64, invalid lengths or failed</span></span>
-<span class="source-line" id="line-713"><a class="line" id="713" href="#713">713:</a> <span class="php-comment"> * authentication/decryption, or if legacy data is supplied when it is disabled.</span></span>
-<span class="source-line" id="line-714"><a class="line" id="714" href="#714">714:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-715"><a class="line" id="715" href="#715">715:</a> <span class="php-comment"> * @throws \RuntimeException</span></span>
-<span class="source-line" id="line-716"><a class="line" id="716" href="#716">716:</a> <span class="php-comment"> * If the OpenSSL extension is unavailable.</span></span>
-<span class="source-line" id="line-717"><a class="line" id="717" href="#717">717:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-718"><a class="line" id="718" href="#718">718:</a> <span class="php-comment"> * @see \SmartFactory\aes_256_encrypt()</span></span>
-<span class="source-line" id="line-719"><a class="line" id="719" href="#719">719:</a> <span class="php-comment"> *</span></span>
-<span class="source-line" id="line-720"><a class="line" id="720" href="#720">720:</a> <span class="php-comment"> * @author Oleg Schildt</span></span>
-<span class="source-line" id="line-721"><a class="line" id="721" href="#721">721:</a> <span class="php-comment"> */</span></span>
-<span class="source-line" id="line-722"><a class="line" id="722" href="#722">722:</a> <span class="php-keyword1">function</span> aes_256_decrypt(<span class="php-keyword1">string</span> <span class="php-var">$edata</span>, <span class="php-keyword1">string</span> <span class="php-var">$password_key</span>, <span class="php-keyword1">bool</span> <span class="php-var">$allow_legacy</span> = <span class="php-keyword1">true</span>): <span class="php-keyword1">string</span></span>
-<span class="source-line" id="line-723"><a class="line" id="723" href="#723">723:</a> {</span>
-<span class="source-line" id="line-724"><a class="line" id="724" href="#724">724:</a>     <span class="php-keyword1">if</span> (!extension_loaded(<span class="php-quote">&quot;openssl&quot;</span>)) {</span>
-<span class="source-line" id="line-725"><a class="line" id="725" href="#725">725:</a>         <span class="php-keyword1">throw</span> <span class="php-keyword1">new</span> \RuntimeException(<span class="php-quote">&quot;The OpenSSL extension is required for decryption.&quot;</span>);</span>
-<span class="source-line" id="line-726"><a class="line" id="726" href="#726">726:</a>     }</span>
-<span class="source-line" id="line-727"><a class="line" id="727" href="#727">727:</a> </span>
-<span class="source-line" id="line-728"><a class="line" id="728" href="#728">728:</a>     <span class="php-var">$prefix</span> = <span class="php-quote">&quot;SF-AES256-GCM:1:&quot;</span>;</span>
-<span class="source-line" id="line-729"><a class="line" id="729" href="#729">729:</a> </span>
-<span class="source-line" id="line-730"><a class="line" id="730" href="#730">730:</a>     <span class="php-keyword1">if</span> (str_starts_with(<span class="php-var">$edata</span>, <span class="php-var">$prefix</span>)) {</span>
-<span class="source-line" id="line-731"><a class="line" id="731" href="#731">731:</a>         <span class="php-var">$data</span> = base64_decode(substr(<span class="php-var">$edata</span>, strlen(<span class="php-var">$prefix</span>)), <span class="php-keyword1">true</span>);</span>
-<span class="source-line" id="line-732"><a class="line" id="732" href="#732">732:</a> </span>
-<span class="source-line" id="line-733"><a class="line" id="733" href="#733">733:</a>         <span class="php-comment">// GCM requires the complete tag; truncated tags must never reach OpenSSL.</span></span>
-<span class="source-line" id="line-734"><a class="line" id="734" href="#734">734:</a>         <span class="php-keyword1">if</span> (<span class="php-var">$data</span> === <span class="php-keyword1">false</span> || strlen(<span class="php-var">$data</span>) &lt; <span class="php-num">44</span>) {</span>
-<span class="source-line" id="line-735"><a class="line" id="735" href="#735">735:</a>             <span class="php-keyword1">throw</span> <span class="php-keyword1">new</span> \UnexpectedValueException(<span class="php-quote">&quot;Invalid AES-256-GCM envelope.&quot;</span>);</span>
-<span class="source-line" id="line-736"><a class="line" id="736" href="#736">736:</a>         }</span>
-<span class="source-line" id="line-737"><a class="line" id="737" href="#737">737:</a> </span>
-<span class="source-line" id="line-738"><a class="line" id="738" href="#738">738:</a>         <span class="php-var">$salt</span> = substr(<span class="php-var">$data</span>, <span class="php-num">0</span>, <span class="php-num">16</span>);</span>
-<span class="source-line" id="line-739"><a class="line" id="739" href="#739">739:</a>         <span class="php-var">$nonce</span> = substr(<span class="php-var">$data</span>, <span class="php-num">16</span>, <span class="php-num">12</span>);</span>
-<span class="source-line" id="line-740"><a class="line" id="740" href="#740">740:</a>         <span class="php-var">$tag</span> = substr(<span class="php-var">$data</span>, <span class="php-num">28</span>, <span class="php-num">16</span>);</span>
-<span class="source-line" id="line-741"><a class="line" id="741" href="#741">741:</a>         <span class="php-var">$ciphertext</span> = substr(<span class="php-var">$data</span>, <span class="php-num">44</span>);</span>
-<span class="source-line" id="line-742"><a class="line" id="742" href="#742">742:</a>         <span class="php-var">$key</span> = hash_pbkdf2(<span class="php-quote">&quot;sha256&quot;</span>, <span class="php-var">$password_key</span>, <span class="php-var">$salt</span>, <span class="php-num">600000</span>, <span class="php-num">32</span>, <span class="php-keyword1">true</span>);</span>
-<span class="source-line" id="line-743"><a class="line" id="743" href="#743">743:</a>         <span class="php-var">$plaintext</span> = openssl_decrypt(<span class="php-var">$ciphertext</span>, <span class="php-quote">&quot;aes-256-gcm&quot;</span>, <span class="php-var">$key</span>, OPENSSL_RAW_DATA, <span class="php-var">$nonce</span>, <span class="php-var">$tag</span>, <span class="php-var">$prefix</span>);</span>
-<span class="source-line" id="line-744"><a class="line" id="744" href="#744">744:</a> </span>
-<span class="source-line" id="line-745"><a class="line" id="745" href="#745">745:</a>         <span class="php-keyword1">if</span> (<span class="php-var">$plaintext</span> === <span class="php-keyword1">false</span>) {</span>
-<span class="source-line" id="line-746"><a class="line" id="746" href="#746">746:</a>             <span class="php-keyword1">throw</span> <span class="php-keyword1">new</span> \UnexpectedValueException(<span class="php-quote">&quot;Decryption failed: the password or encrypted data is invalid.&quot;</span>);</span>
-<span class="source-line" id="line-747"><a class="line" id="747" href="#747">747:</a>         }</span>
-<span class="source-line" id="line-748"><a class="line" id="748" href="#748">748:</a> </span>
-<span class="source-line" id="line-749"><a class="line" id="749" href="#749">749:</a>         <span class="php-keyword1">return</span> <span class="php-var">$plaintext</span>;</span>
-<span class="source-line" id="line-750"><a class="line" id="750" href="#750">750:</a>     }</span>
-<span class="source-line" id="line-751"><a class="line" id="751" href="#751">751:</a> </span>
-<span class="source-line" id="line-752"><a class="line" id="752" href="#752">752:</a>     <span class="php-keyword1">if</span> (str_starts_with(<span class="php-var">$edata</span>, <span class="php-quote">&quot;SF-&quot;</span>) || !<span class="php-var">$allow_legacy</span>) {</span>
-<span class="source-line" id="line-753"><a class="line" id="753" href="#753">753:</a>         <span class="php-keyword1">throw</span> <span class="php-keyword1">new</span> \UnexpectedValueException(<span class="php-quote">&quot;Unsupported encrypted data format.&quot;</span>);</span>
-<span class="source-line" id="line-754"><a class="line" id="754" href="#754">754:</a>     }</span>
-<span class="source-line" id="line-755"><a class="line" id="755" href="#755">755:</a> </span>
-<span class="source-line" id="line-756"><a class="line" id="756" href="#756">756:</a>     <span class="php-var">$data</span> = base64_decode(<span class="php-var">$edata</span>, <span class="php-keyword1">true</span>);</span>
+<span class="source-line" id="line-667"><a class="line" id="667" href="#667">667:</a> <span class="php-comment"> * Version 1 derives a 32-byte key with PBKDF2-HMAC-SHA256 and 600,000 iterations.</span></span>
+<span class="source-line" id="line-668"><a class="line" id="668" href="#668">668:</a> <span class="php-comment"> * Each message has a random 16-byte salt and 12-byte nonce. The output is the</span></span>
+<span class="source-line" id="line-669"><a class="line" id="669" href="#669">669:</a> <span class="php-comment"> * prefix &quot;SF-AES256-GCM:1:&quot; followed by base64(salt || nonce || tag || ciphertext),</span></span>
+<span class="source-line" id="line-670"><a class="line" id="670" href="#670">670:</a> <span class="php-comment"> * with a 16-byte authentication tag. The prefix is authenticated as additional data.</span></span>
+<span class="source-line" id="line-671"><a class="line" id="671" href="#671">671:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-672"><a class="line" id="672" href="#672">672:</a> <span class="php-comment"> * @param string $data</span></span>
+<span class="source-line" id="line-673"><a class="line" id="673" href="#673">673:</a> <span class="php-comment"> * The plaintext bytes to encrypt, including an empty string.</span></span>
+<span class="source-line" id="line-674"><a class="line" id="674" href="#674">674:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-675"><a class="line" id="675" href="#675">675:</a> <span class="php-comment"> * @param string $password_key</span></span>
+<span class="source-line" id="line-676"><a class="line" id="676" href="#676">676:</a> <span class="php-comment"> * The password bytes from which the encryption key is derived.</span></span>
+<span class="source-line" id="line-677"><a class="line" id="677" href="#677">677:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-678"><a class="line" id="678" href="#678">678:</a> <span class="php-comment"> * @return string</span></span>
+<span class="source-line" id="line-679"><a class="line" id="679" href="#679">679:</a> <span class="php-comment"> * Returns the versioned ASCII envelope, using fresh salt and nonce values on every call.</span></span>
+<span class="source-line" id="line-680"><a class="line" id="680" href="#680">680:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-681"><a class="line" id="681" href="#681">681:</a> <span class="php-comment"> * @throws \RuntimeException</span></span>
+<span class="source-line" id="line-682"><a class="line" id="682" href="#682">682:</a> <span class="php-comment"> * If OpenSSL is unavailable or AES-256-GCM encryption fails.</span></span>
+<span class="source-line" id="line-683"><a class="line" id="683" href="#683">683:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-684"><a class="line" id="684" href="#684">684:</a> <span class="php-comment"> * @throws \Random\RandomException</span></span>
+<span class="source-line" id="line-685"><a class="line" id="685" href="#685">685:</a> <span class="php-comment"> * If the operating system cannot supply cryptographically secure random bytes.</span></span>
+<span class="source-line" id="line-686"><a class="line" id="686" href="#686">686:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-687"><a class="line" id="687" href="#687">687:</a> <span class="php-comment"> * @see \SmartFactory\aes_256_decrypt()</span></span>
+<span class="source-line" id="line-688"><a class="line" id="688" href="#688">688:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-689"><a class="line" id="689" href="#689">689:</a> <span class="php-comment"> * @author Oleg Schildt</span></span>
+<span class="source-line" id="line-690"><a class="line" id="690" href="#690">690:</a> <span class="php-comment"> */</span></span>
+<span class="source-line" id="line-691"><a class="line" id="691" href="#691">691:</a> <span class="php-keyword1">function</span> aes_256_encrypt(<span class="php-keyword1">string</span> <span class="php-var">$data</span>, <span class="php-keyword1">string</span> <span class="php-var">$password_key</span>): <span class="php-keyword1">string</span></span>
+<span class="source-line" id="line-692"><a class="line" id="692" href="#692">692:</a> {</span>
+<span class="source-line" id="line-693"><a class="line" id="693" href="#693">693:</a>     <span class="php-keyword1">if</span> (!extension_loaded(<span class="php-quote">&quot;openssl&quot;</span>)) {</span>
+<span class="source-line" id="line-694"><a class="line" id="694" href="#694">694:</a>         <span class="php-keyword1">throw</span> <span class="php-keyword1">new</span> \RuntimeException(<span class="php-quote">&quot;The OpenSSL extension is required for encryption.&quot;</span>);</span>
+<span class="source-line" id="line-695"><a class="line" id="695" href="#695">695:</a>     }</span>
+<span class="source-line" id="line-696"><a class="line" id="696" href="#696">696:</a> </span>
+<span class="source-line" id="line-697"><a class="line" id="697" href="#697">697:</a>     <span class="php-var">$prefix</span> = <span class="php-quote">&quot;SF-AES256-GCM:1:&quot;</span>;</span>
+<span class="source-line" id="line-698"><a class="line" id="698" href="#698">698:</a>     <span class="php-var">$salt</span> = random_bytes(<span class="php-num">16</span>);</span>
+<span class="source-line" id="line-699"><a class="line" id="699" href="#699">699:</a>     <span class="php-var">$nonce</span> = random_bytes(<span class="php-num">12</span>);</span>
+<span class="source-line" id="line-700"><a class="line" id="700" href="#700">700:</a>     <span class="php-var">$key</span> = hash_pbkdf2(<span class="php-quote">&quot;sha256&quot;</span>, <span class="php-var">$password_key</span>, <span class="php-var">$salt</span>, <span class="php-num">600000</span>, <span class="php-num">32</span>, <span class="php-keyword1">true</span>);</span>
+<span class="source-line" id="line-701"><a class="line" id="701" href="#701">701:</a>     <span class="php-var">$tag</span> = <span class="php-quote">&quot;&quot;</span>;</span>
+<span class="source-line" id="line-702"><a class="line" id="702" href="#702">702:</a>     <span class="php-var">$encrypted_data</span> = openssl_encrypt(<span class="php-var">$data</span>, <span class="php-quote">&quot;aes-256-gcm&quot;</span>, <span class="php-var">$key</span>, OPENSSL_RAW_DATA, <span class="php-var">$nonce</span>, <span class="php-var">$tag</span>, <span class="php-var">$prefix</span>, <span class="php-num">16</span>);</span>
+<span class="source-line" id="line-703"><a class="line" id="703" href="#703">703:</a> </span>
+<span class="source-line" id="line-704"><a class="line" id="704" href="#704">704:</a>     <span class="php-keyword1">if</span> (<span class="php-var">$encrypted_data</span> === <span class="php-keyword1">false</span> || strlen(<span class="php-var">$tag</span>) !== <span class="php-num">16</span>) {</span>
+<span class="source-line" id="line-705"><a class="line" id="705" href="#705">705:</a>         <span class="php-keyword1">throw</span> <span class="php-keyword1">new</span> \RuntimeException(<span class="php-quote">&quot;AES-256-GCM encryption failed.&quot;</span>);</span>
+<span class="source-line" id="line-706"><a class="line" id="706" href="#706">706:</a>     }</span>
+<span class="source-line" id="line-707"><a class="line" id="707" href="#707">707:</a> </span>
+<span class="source-line" id="line-708"><a class="line" id="708" href="#708">708:</a>     <span class="php-keyword1">return</span> <span class="php-var">$prefix</span> . base64_encode(<span class="php-var">$salt</span> . <span class="php-var">$nonce</span> . <span class="php-var">$tag</span> . <span class="php-var">$encrypted_data</span>);</span>
+<span class="source-line" id="line-709"><a class="line" id="709" href="#709">709:</a> } <span class="php-comment">// aes_256_encrypt</span></span>
+<span class="source-line" id="line-710"><a class="line" id="710" href="#710">710:</a> </span>
+<span class="source-line" id="line-711"><a class="line" id="711" href="#711">711:</a> <span class="php-comment">/**</span></span>
+<span class="source-line" id="line-712"><a class="line" id="712" href="#712">712:</a> <span class="php-comment"> * Decrypts a versioned AES-256-GCM envelope, optionally accepting legacy AES-CBC data.</span></span>
+<span class="source-line" id="line-713"><a class="line" id="713" href="#713">713:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-714"><a class="line" id="714" href="#714">714:</a> <span class="php-comment"> * New envelopes are authenticated before plaintext is returned. Legacy unprefixed</span></span>
+<span class="source-line" id="line-715"><a class="line" id="715" href="#715">715:</a> <span class="php-comment"> * base64(salt || ciphertext) remains readable for migration, but has no integrity</span></span>
+<span class="source-line" id="line-716"><a class="line" id="716" href="#716">716:</a> <span class="php-comment"> * protection and cannot reliably detect an incorrect password or tampering.</span></span>
+<span class="source-line" id="line-717"><a class="line" id="717" href="#717">717:</a> <span class="php-comment"> * Set allow_legacy to false after old stored data has been re-encrypted.</span></span>
+<span class="source-line" id="line-718"><a class="line" id="718" href="#718">718:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-719"><a class="line" id="719" href="#719">719:</a> <span class="php-comment"> * @param string $edata</span></span>
+<span class="source-line" id="line-720"><a class="line" id="720" href="#720">720:</a> <span class="php-comment"> * The ASCII envelope returned by aes_256_encrypt(), or a legacy base64 payload.</span></span>
+<span class="source-line" id="line-721"><a class="line" id="721" href="#721">721:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-722"><a class="line" id="722" href="#722">722:</a> <span class="php-comment"> * @param string $password_key</span></span>
+<span class="source-line" id="line-723"><a class="line" id="723" href="#723">723:</a> <span class="php-comment"> * The password bytes used when the data was encrypted.</span></span>
+<span class="source-line" id="line-724"><a class="line" id="724" href="#724">724:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-725"><a class="line" id="725" href="#725">725:</a> <span class="php-comment"> * @param bool $allow_legacy</span></span>
+<span class="source-line" id="line-726"><a class="line" id="726" href="#726">726:</a> <span class="php-comment"> * Whether to accept the unauthenticated legacy format. Defaults to true for existing stored data.</span></span>
+<span class="source-line" id="line-727"><a class="line" id="727" href="#727">727:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-728"><a class="line" id="728" href="#728">728:</a> <span class="php-comment"> * @return string</span></span>
+<span class="source-line" id="line-729"><a class="line" id="729" href="#729">729:</a> <span class="php-comment"> * Returns the plaintext bytes, including an empty string for a successfully decrypted empty message.</span></span>
+<span class="source-line" id="line-730"><a class="line" id="730" href="#730">730:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-731"><a class="line" id="731" href="#731">731:</a> <span class="php-comment"> * @throws \UnexpectedValueException</span></span>
+<span class="source-line" id="line-732"><a class="line" id="732" href="#732">732:</a> <span class="php-comment"> * If the envelope has an unknown version, invalid base64, invalid lengths or failed</span></span>
+<span class="source-line" id="line-733"><a class="line" id="733" href="#733">733:</a> <span class="php-comment"> * authentication/decryption, or if legacy data is supplied when it is disabled.</span></span>
+<span class="source-line" id="line-734"><a class="line" id="734" href="#734">734:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-735"><a class="line" id="735" href="#735">735:</a> <span class="php-comment"> * @throws \RuntimeException</span></span>
+<span class="source-line" id="line-736"><a class="line" id="736" href="#736">736:</a> <span class="php-comment"> * If the OpenSSL extension is unavailable.</span></span>
+<span class="source-line" id="line-737"><a class="line" id="737" href="#737">737:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-738"><a class="line" id="738" href="#738">738:</a> <span class="php-comment"> * @see \SmartFactory\aes_256_encrypt()</span></span>
+<span class="source-line" id="line-739"><a class="line" id="739" href="#739">739:</a> <span class="php-comment"> *</span></span>
+<span class="source-line" id="line-740"><a class="line" id="740" href="#740">740:</a> <span class="php-comment"> * @author Oleg Schildt</span></span>
+<span class="source-line" id="line-741"><a class="line" id="741" href="#741">741:</a> <span class="php-comment"> */</span></span>
+<span class="source-line" id="line-742"><a class="line" id="742" href="#742">742:</a> <span class="php-keyword1">function</span> aes_256_decrypt(<span class="php-keyword1">string</span> <span class="php-var">$edata</span>, <span class="php-keyword1">string</span> <span class="php-var">$password_key</span>, <span class="php-keyword1">bool</span> <span class="php-var">$allow_legacy</span> = <span class="php-keyword1">true</span>): <span class="php-keyword1">string</span></span>
+<span class="source-line" id="line-743"><a class="line" id="743" href="#743">743:</a> {</span>
+<span class="source-line" id="line-744"><a class="line" id="744" href="#744">744:</a>     <span class="php-keyword1">if</span> (!extension_loaded(<span class="php-quote">&quot;openssl&quot;</span>)) {</span>
+<span class="source-line" id="line-745"><a class="line" id="745" href="#745">745:</a>         <span class="php-keyword1">throw</span> <span class="php-keyword1">new</span> \RuntimeException(<span class="php-quote">&quot;The OpenSSL extension is required for decryption.&quot;</span>);</span>
+<span class="source-line" id="line-746"><a class="line" id="746" href="#746">746:</a>     }</span>
+<span class="source-line" id="line-747"><a class="line" id="747" href="#747">747:</a> </span>
+<span class="source-line" id="line-748"><a class="line" id="748" href="#748">748:</a>     <span class="php-var">$prefix</span> = <span class="php-quote">&quot;SF-AES256-GCM:1:&quot;</span>;</span>
+<span class="source-line" id="line-749"><a class="line" id="749" href="#749">749:</a> </span>
+<span class="source-line" id="line-750"><a class="line" id="750" href="#750">750:</a>     <span class="php-keyword1">if</span> (str_starts_with(<span class="php-var">$edata</span>, <span class="php-var">$prefix</span>)) {</span>
+<span class="source-line" id="line-751"><a class="line" id="751" href="#751">751:</a>         <span class="php-var">$data</span> = base64_decode(substr(<span class="php-var">$edata</span>, strlen(<span class="php-var">$prefix</span>)), <span class="php-keyword1">true</span>);</span>
+<span class="source-line" id="line-752"><a class="line" id="752" href="#752">752:</a> </span>
+<span class="source-line" id="line-753"><a class="line" id="753" href="#753">753:</a>         <span class="php-comment">// GCM requires the complete tag; truncated tags must never reach OpenSSL.</span></span>
+<span class="source-line" id="line-754"><a class="line" id="754" href="#754">754:</a>         <span class="php-keyword1">if</span> (<span class="php-var">$data</span> === <span class="php-keyword1">false</span> || strlen(<span class="php-var">$data</span>) &lt; <span class="php-num">44</span>) {</span>
+<span class="source-line" id="line-755"><a class="line" id="755" href="#755">755:</a>             <span class="php-keyword1">throw</span> <span class="php-keyword1">new</span> \UnexpectedValueException(<span class="php-quote">&quot;Invalid AES-256-GCM envelope.&quot;</span>);</span>
+<span class="source-line" id="line-756"><a class="line" id="756" href="#756">756:</a>         }</span>
 <span class="source-line" id="line-757"><a class="line" id="757" href="#757">757:</a> </span>
-<span class="source-line" id="line-758"><a class="line" id="758" href="#758">758:</a>     <span class="php-keyword1">if</span> (<span class="php-var">$data</span> === <span class="php-keyword1">false</span> || strlen(<span class="php-var">$data</span>) &lt; <span class="php-num">32</span> || (strlen(<span class="php-var">$data</span>) - <span class="php-num">16</span>) % <span class="php-num">16</span> !== <span class="php-num">0</span>) {</span>
-<span class="source-line" id="line-759"><a class="line" id="759" href="#759">759:</a>         <span class="php-keyword1">throw</span> <span class="php-keyword1">new</span> \UnexpectedValueException(<span class="php-quote">&quot;Invalid legacy AES-256-CBC payload.&quot;</span>);</span>
-<span class="source-line" id="line-760"><a class="line" id="760" href="#760">760:</a>     }</span>
-<span class="source-line" id="line-761"><a class="line" id="761" href="#761">761:</a> </span>
-<span class="source-line" id="line-762"><a class="line" id="762" href="#762">762:</a>     <span class="php-var">$salt</span> = substr(<span class="php-var">$data</span>, <span class="php-num">0</span>, <span class="php-num">16</span>);</span>
-<span class="source-line" id="line-763"><a class="line" id="763" href="#763">763:</a>     <span class="php-var">$first</span> = hash(<span class="php-quote">&quot;sha256&quot;</span>, <span class="php-var">$password_key</span> . <span class="php-var">$salt</span>, <span class="php-keyword1">true</span>);</span>
-<span class="source-line" id="line-764"><a class="line" id="764" href="#764">764:</a>     <span class="php-var">$second</span> = hash(<span class="php-quote">&quot;sha256&quot;</span>, <span class="php-var">$first</span> . <span class="php-var">$password_key</span> . <span class="php-var">$salt</span>, <span class="php-keyword1">true</span>);</span>
-<span class="source-line" id="line-765"><a class="line" id="765" href="#765">765:</a>     <span class="php-var">$plaintext</span> = openssl_decrypt(substr(<span class="php-var">$data</span>, <span class="php-num">16</span>), <span class="php-quote">&quot;aes-256-cbc&quot;</span>, <span class="php-var">$first</span>, OPENSSL_RAW_DATA, substr(<span class="php-var">$second</span>, <span class="php-num">0</span>, <span class="php-num">16</span>));</span>
-<span class="source-line" id="line-766"><a class="line" id="766" href="#766">766:</a> </span>
-<span class="source-line" id="line-767"><a class="line" id="767" href="#767">767:</a>     <span class="php-keyword1">if</span> (<span class="php-var">$plaintext</span> === <span class="php-keyword1">false</span>) {</span>
-<span class="source-line" id="line-768"><a class="line" id="768" href="#768">768:</a>         <span class="php-keyword1">throw</span> <span class="php-keyword1">new</span> \UnexpectedValueException(<span class="php-quote">&quot;Legacy decryption failed: the password or encrypted data is invalid.&quot;</span>);</span>
-<span class="source-line" id="line-769"><a class="line" id="769" href="#769">769:</a>     }</span>
-<span class="source-line" id="line-770"><a class="line" id="770" href="#770">770:</a> </span>
-<span class="source-line" id="line-771"><a class="line" id="771" href="#771">771:</a>     <span class="php-keyword1">return</span> <span class="php-var">$plaintext</span>;</span>
-<span class="source-line" id="line-772"><a class="line" id="772" href="#772">772:</a> } <span class="php-comment">// aes_256_decrypt</span></span>
-<span class="source-line" id="line-773"><a class="line" id="773" href="#773">773:</a> </span>
+<span class="source-line" id="line-758"><a class="line" id="758" href="#758">758:</a>         <span class="php-var">$salt</span> = substr(<span class="php-var">$data</span>, <span class="php-num">0</span>, <span class="php-num">16</span>);</span>
+<span class="source-line" id="line-759"><a class="line" id="759" href="#759">759:</a>         <span class="php-var">$nonce</span> = substr(<span class="php-var">$data</span>, <span class="php-num">16</span>, <span class="php-num">12</span>);</span>
+<span class="source-line" id="line-760"><a class="line" id="760" href="#760">760:</a>         <span class="php-var">$tag</span> = substr(<span class="php-var">$data</span>, <span class="php-num">28</span>, <span class="php-num">16</span>);</span>
+<span class="source-line" id="line-761"><a class="line" id="761" href="#761">761:</a>         <span class="php-var">$ciphertext</span> = substr(<span class="php-var">$data</span>, <span class="php-num">44</span>);</span>
+<span class="source-line" id="line-762"><a class="line" id="762" href="#762">762:</a>         <span class="php-var">$key</span> = hash_pbkdf2(<span class="php-quote">&quot;sha256&quot;</span>, <span class="php-var">$password_key</span>, <span class="php-var">$salt</span>, <span class="php-num">600000</span>, <span class="php-num">32</span>, <span class="php-keyword1">true</span>);</span>
+<span class="source-line" id="line-763"><a class="line" id="763" href="#763">763:</a>         <span class="php-var">$plaintext</span> = openssl_decrypt(<span class="php-var">$ciphertext</span>, <span class="php-quote">&quot;aes-256-gcm&quot;</span>, <span class="php-var">$key</span>, OPENSSL_RAW_DATA, <span class="php-var">$nonce</span>, <span class="php-var">$tag</span>, <span class="php-var">$prefix</span>);</span>
+<span class="source-line" id="line-764"><a class="line" id="764" href="#764">764:</a> </span>
+<span class="source-line" id="line-765"><a class="line" id="765" href="#765">765:</a>         <span class="php-keyword1">if</span> (<span class="php-var">$plaintext</span> === <span class="php-keyword1">false</span>) {</span>
+<span class="source-line" id="line-766"><a class="line" id="766" href="#766">766:</a>             <span class="php-keyword1">throw</span> <span class="php-keyword1">new</span> \UnexpectedValueException(<span class="php-quote">&quot;Decryption failed: the password or encrypted data is invalid.&quot;</span>);</span>
+<span class="source-line" id="line-767"><a class="line" id="767" href="#767">767:</a>         }</span>
+<span class="source-line" id="line-768"><a class="line" id="768" href="#768">768:</a> </span>
+<span class="source-line" id="line-769"><a class="line" id="769" href="#769">769:</a>         <span class="php-keyword1">return</span> <span class="php-var">$plaintext</span>;</span>
+<span class="source-line" id="line-770"><a class="line" id="770" href="#770">770:</a>     }</span>
+<span class="source-line" id="line-771"><a class="line" id="771" href="#771">771:</a> </span>
+<span class="source-line" id="line-772"><a class="line" id="772" href="#772">772:</a>     <span class="php-keyword1">if</span> (str_starts_with(<span class="php-var">$edata</span>, <span class="php-quote">&quot;SF-&quot;</span>) || !<span class="php-var">$allow_legacy</span>) {</span>
+<span class="source-line" id="line-773"><a class="line" id="773" href="#773">773:</a>         <span class="php-keyword1">throw</span> <span class="php-keyword1">new</span> \UnexpectedValueException(<span class="php-quote">&quot;Unsupported encrypted data format.&quot;</span>);</span>
+<span class="source-line" id="line-774"><a class="line" id="774" href="#774">774:</a>     }</span>
+<span class="source-line" id="line-775"><a class="line" id="775" href="#775">775:</a> </span>
+<span class="source-line" id="line-776"><a class="line" id="776" href="#776">776:</a>     <span class="php-var">$data</span> = base64_decode(<span class="php-var">$edata</span>, <span class="php-keyword1">true</span>);</span>
+<span class="source-line" id="line-777"><a class="line" id="777" href="#777">777:</a> </span>
+<span class="source-line" id="line-778"><a class="line" id="778" href="#778">778:</a>     <span class="php-keyword1">if</span> (<span class="php-var">$data</span> === <span class="php-keyword1">false</span> || strlen(<span class="php-var">$data</span>) &lt; <span class="php-num">32</span> || (strlen(<span class="php-var">$data</span>) - <span class="php-num">16</span>) % <span class="php-num">16</span> !== <span class="php-num">0</span>) {</span>
+<span class="source-line" id="line-779"><a class="line" id="779" href="#779">779:</a>         <span class="php-keyword1">throw</span> <span class="php-keyword1">new</span> \UnexpectedValueException(<span class="php-quote">&quot;Invalid legacy AES-256-CBC payload.&quot;</span>);</span>
+<span class="source-line" id="line-780"><a class="line" id="780" href="#780">780:</a>     }</span>
+<span class="source-line" id="line-781"><a class="line" id="781" href="#781">781:</a> </span>
+<span class="source-line" id="line-782"><a class="line" id="782" href="#782">782:</a>     <span class="php-var">$salt</span> = substr(<span class="php-var">$data</span>, <span class="php-num">0</span>, <span class="php-num">16</span>);</span>
+<span class="source-line" id="line-783"><a class="line" id="783" href="#783">783:</a>     <span class="php-var">$first</span> = hash(<span class="php-quote">&quot;sha256&quot;</span>, <span class="php-var">$password_key</span> . <span class="php-var">$salt</span>, <span class="php-keyword1">true</span>);</span>
+<span class="source-line" id="line-784"><a class="line" id="784" href="#784">784:</a>     <span class="php-var">$second</span> = hash(<span class="php-quote">&quot;sha256&quot;</span>, <span class="php-var">$first</span> . <span class="php-var">$password_key</span> . <span class="php-var">$salt</span>, <span class="php-keyword1">true</span>);</span>
+<span class="source-line" id="line-785"><a class="line" id="785" href="#785">785:</a>     <span class="php-var">$plaintext</span> = openssl_decrypt(substr(<span class="php-var">$data</span>, <span class="php-num">16</span>), <span class="php-quote">&quot;aes-256-cbc&quot;</span>, <span class="php-var">$first</span>, OPENSSL_RAW_DATA, substr(<span class="php-var">$second</span>, <span class="php-num">0</span>, <span class="php-num">16</span>));</span>
+<span class="source-line" id="line-786"><a class="line" id="786" href="#786">786:</a> </span>
+<span class="source-line" id="line-787"><a class="line" id="787" href="#787">787:</a>     <span class="php-keyword1">if</span> (<span class="php-var">$plaintext</span> === <span class="php-keyword1">false</span>) {</span>
+<span class="source-line" id="line-788"><a class="line" id="788" href="#788">788:</a>         <span class="php-keyword1">throw</span> <span class="php-keyword1">new</span> \UnexpectedValueException(<span class="php-quote">&quot;Legacy decryption failed: the password or encrypted data is invalid.&quot;</span>);</span>
+<span class="source-line" id="line-789"><a class="line" id="789" href="#789">789:</a>     }</span>
+<span class="source-line" id="line-790"><a class="line" id="790" href="#790">790:</a> </span>
+<span class="source-line" id="line-791"><a class="line" id="791" href="#791">791:</a>     <span class="php-keyword1">return</span> <span class="php-var">$plaintext</span>;</span>
+<span class="source-line" id="line-792"><a class="line" id="792" href="#792">792:</a> } <span class="php-comment">// aes_256_decrypt</span></span>
+<span class="source-line" id="line-793"><a class="line" id="793" href="#793">793:</a> </span>
 </code>
 </pre>
 </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

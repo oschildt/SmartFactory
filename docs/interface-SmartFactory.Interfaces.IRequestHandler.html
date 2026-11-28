@@ -307,7 +307,7 @@
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.Interfaces.IRequestHandler.php.html#61'>src/SmartFactory/Interfaces/IRequestHandler.php</a>
+  <a href='source-src.SmartFactory.Interfaces.IRequestHandler.php.html#68'>src/SmartFactory/Interfaces/IRequestHandler.php</a>
   </div>
   
 
@@ -370,7 +370,7 @@
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.Interfaces.IRequestHandler.php.html#70'>src/SmartFactory/Interfaces/IRequestHandler.php</a>
+  <a href='source-src.SmartFactory.Interfaces.IRequestHandler.php.html#77'>src/SmartFactory/Interfaces/IRequestHandler.php</a>
   </div>
   
 
@@ -410,36 +410,40 @@
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $parameters
-            </td>
-            <td>
-                by value
+                <div class="param-name">$parameters</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array{
     throttling_manager?: (<a href="interface-SmartFactory.Interfaces.IRequestThrottlingManager.html">IRequestThrottlingManager</a> | null),
-    user_identificator_getter?: (callable(): (string | int | null) | null)
+    user_identificator_getter?: (callable(): (string | int | null) | null),
+    ...&lt;array-key, mixed&gt;
 }</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>An optional throttling manager. Null disables throttling; an omitted entry keeps the current manager.
-The optional zero-argument identity getter is evaluated on each throttled request; a nonempty
-string or integer identifies the user, while null or an empty string falls back to the peer IP.
-Omitted getter settings retain the current getter; null removes it.
-Implementations may support additional application parameters.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Request-handler dependencies. Subclasses or other implementations may accept additional settings.</p>
+<ul>
+<li>
+<p>$parameters["throttling_manager"] - the initialized request-throttling manager. Null disables throttling.
+Omission preserves the current manager.</p>
+</li>
+<li>
+<p>$parameters["user_identificator_getter"] - a callback invoked without arguments for each throttled request. A nonempty string or
+integer returned by the callback identifies the user. Null or an empty string falls back to the peer IP address.
+Omitting the key preserves the current callback. Supplying null removes it.</p>
+</li>
+</ul></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -489,7 +493,7 @@ or user_identificator_getter is neither callable nor null.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.Interfaces.IRequestHandler.php.html#38'>src/SmartFactory/Interfaces/IRequestHandler.php</a>
+  <a href='source-src.SmartFactory.Interfaces.IRequestHandler.php.html#45'>src/SmartFactory/Interfaces/IRequestHandler.php</a>
   </div>
   
 
@@ -529,29 +533,25 @@ or user_identificator_getter is neither callable nor null.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $throttling_manager
-            </td>
-            <td>
-                by value
+                <div class="param-name">$throttling_manager</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">(<a href="interface-SmartFactory.Interfaces.IRequestThrottlingManager.html">IRequestThrottlingManager</a> | null)</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The throttling service, or null to disable throttling.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The throttling service, or null to disable throttling.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -587,15 +587,17 @@ or user_identificator_getter is neither callable nor null.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.Interfaces.IRequestHandler.php.html#51'>src/SmartFactory/Interfaces/IRequestHandler.php</a>
+  <a href='source-src.SmartFactory.Interfaces.IRequestHandler.php.html#58'>src/SmartFactory/Interfaces/IRequestHandler.php</a>
   </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

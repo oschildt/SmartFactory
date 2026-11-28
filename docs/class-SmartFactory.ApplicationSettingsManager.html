@@ -540,39 +540,54 @@ Contextual validation supports separate forms, but drafts are not stored between
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $parameters
-            </td>
-            <td>
-                by value
+                <div class="param-name">$parameters</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array{
     dbworker: <a href="class-SmartFactory.DatabaseWorkers.DBWorker.html">DBWorker</a>,
-    settings_table: string,
-    settings_column: string,
-    settings_id_column?: string,
-    settings_id?: int,
-    no_own_transaction?: bool
+    settings_table: non-empty-string,
+    settings_column: non-empty-string,
+    settings_id_column?: (non-empty-string | null),
+    settings_id?: (int | null),
+    no_own_transaction?: mixed,
+    ...&lt;array-key, mixed&gt;
 }</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The worker, table and JSON column. The unique, non-generated integer key defaults
-to id = 1. A missing document is created on the first save. When no_own_transaction
-is true the caller must already have started a READ COMMITTED transaction.
-The settings table must provide the configured unique document key.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Database settings for a single application-wide JSON document.</p>
+<ul>
+<li>
+<p>$parameters["dbworker"] - the database worker used to load and save the document.</p>
+</li>
+<li>
+<p>$parameters["settings_table"] - the table that stores the document, optionally qualified by schema or database.</p>
+</li>
+<li>
+<p>$parameters["settings_column"] - the column containing the JSON document. A missing document is created on the first save.</p>
+</li>
+<li>
+<p>$parameters["settings_id_column"] - the unique, non-generated integer key column, distinct from the JSON column. Defaults to "id".</p>
+</li>
+<li>
+<p>$parameters["settings_id"] - the integer value that identifies the document. Defaults to 1.</p>
+</li>
+<li>
+<p>$parameters["no_own_transaction"] - a truthy value requires an existing caller-managed transaction using READ COMMITTED.
+Defaults to false, so the manager can start its own transaction when needed.</p>
+</li>
+</ul></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -622,7 +637,7 @@ or the key column and JSON column have the same name.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.ApplicationSettingsManager.php.html#86'>src/SmartFactory/ApplicationSettingsManager.php</a>
+  <a href='source-src.SmartFactory.ApplicationSettingsManager.php.html#104'>src/SmartFactory/ApplicationSettingsManager.php</a>
   </div>
   
 
@@ -662,29 +677,25 @@ or the key column and JSON column have the same name.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $data
-            </td>
-            <td>
-                by reference
+                <div class="param-name">$data</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
                 <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Receives the complete document after successful loading.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Receives the complete document after successful loading.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -728,7 +739,7 @@ or the key column and JSON column have the same name.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.ApplicationSettingsManager.php.html#198'>src/SmartFactory/ApplicationSettingsManager.php</a>
+  <a href='source-src.SmartFactory.ApplicationSettingsManager.php.html#216'>src/SmartFactory/ApplicationSettingsManager.php</a>
   </div>
   
 
@@ -774,29 +785,25 @@ or the key column and JSON column have the same name.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $data
-            </td>
-            <td>
-                by reference
+                <div class="param-name">$data</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
                 <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Receives the complete document.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Receives the complete document.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -845,7 +852,7 @@ or the key column and JSON column have the same name.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.ApplicationSettingsManager.php.html#267'>src/SmartFactory/ApplicationSettingsManager.php</a>
+  <a href='source-src.SmartFactory.ApplicationSettingsManager.php.html#285'>src/SmartFactory/ApplicationSettingsManager.php</a>
   </div>
   
 
@@ -885,29 +892,25 @@ or the key column and JSON column have the same name.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $worker
-            </td>
-            <td>
-                by value
+                <div class="param-name">$worker</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type"><a href="class-SmartFactory.DatabaseWorkers.DBWorker.html">DBWorker</a></code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The connected worker, optionally holding the document's logical key lock.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The connected worker, optionally holding the document's logical key lock.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -956,7 +959,7 @@ or the key column and JSON column have the same name.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.ApplicationSettingsManager.php.html#148'>src/SmartFactory/ApplicationSettingsManager.php</a>
+  <a href='source-src.SmartFactory.ApplicationSettingsManager.php.html#166'>src/SmartFactory/ApplicationSettingsManager.php</a>
   </div>
   
 
@@ -996,29 +999,25 @@ or the key column and JSON column have the same name.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $data
-            </td>
-            <td>
-                by reference
+                <div class="param-name">$data</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
                 <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The local snapshot, replaced with the merged document only after success.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The local snapshot, replaced with the merged document only after success.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1063,7 +1062,7 @@ External transactions remain the caller's responsibility and must be rolled back
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.ApplicationSettingsManager.php.html#222'>src/SmartFactory/ApplicationSettingsManager.php</a>
+  <a href='source-src.SmartFactory.ApplicationSettingsManager.php.html#240'>src/SmartFactory/ApplicationSettingsManager.php</a>
   </div>
   
 
@@ -1109,29 +1108,25 @@ External transactions remain the caller's responsibility and must be rolled back
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $data
-            </td>
-            <td>
-                by reference
+                <div class="param-name">$data</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
                 <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Receives the merged document after successful saving.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Receives the merged document after successful saving.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1180,7 +1175,7 @@ External transactions remain the caller's responsibility and must be rolled back
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.ApplicationSettingsManager.php.html#286'>src/SmartFactory/ApplicationSettingsManager.php</a>
+  <a href='source-src.SmartFactory.ApplicationSettingsManager.php.html#304'>src/SmartFactory/ApplicationSettingsManager.php</a>
   </div>
   
 
@@ -1253,15 +1248,17 @@ External transactions remain the caller's responsibility and must be rolled back
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.ApplicationSettingsManager.php.html#124'>src/SmartFactory/ApplicationSettingsManager.php</a>
+  <a href='source-src.SmartFactory.ApplicationSettingsManager.php.html#142'>src/SmartFactory/ApplicationSettingsManager.php</a>
   </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

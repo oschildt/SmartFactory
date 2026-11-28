@@ -131,48 +131,51 @@ the request variable with the corresponding name.</p>
 <div class="parameter-table">
   <table class="table table-bordered table-striped param_multicolumn">
       <tr>
-      <th>Name</th>
-      <th>Pass type</th>
-      <th>Value type</th>
-      <th>Default value</th>
-      <th>Description</th>
+          <th scope="col">Name</th>
+          <th scope="col">Value type / Description</th>
       </tr>
-      
+
       
       <tr>
           <td>
-              $parameters
+              <div class="param-name">$parameters</div>
+              <div class="param-pass-type">by value</div>
           </td>
           <td>
-              by value
-          </td>
-          <td>
-              <code class="php-type">array</code>
-          </td>
-          <td>
+              <code class="php-type">array{
+    id?: (scalar | \Stringable | null),
+    name?: (scalar | \Stringable | null),
+    value?: (scalar | \Stringable | null | array&lt;array-key, (scalar | null)&gt;),
+    options?: (array&lt;array-key, (scalar | \Stringable | null)&gt; | null),
+    multiple?: mixed,
+    ...&lt;string, (scalar | \Stringable | null)&gt;
+}</code>
               
-          </td>
-          <td class="description_column">
-              <p>The array of parameters as an associative array in the form key =&gt; value:</p>
+              
+              <div class="param-detail">
+                  <strong>Description</strong>
+                  <div class="description_column"><p>Field options. Additional string keys are rendered as HTML attributes with escaped values.</p>
 <ul>
 <li>
-<p>$parameters["id"] - id of the field.</p>
+<p>$parameters["id"] - the optional HTML id attribute. An empty value omits the attribute.</p>
 </li>
 <li>
-<p>$parameters["name"] - name of the field.</p>
+<p>$parameters["name"] - the HTML name attribute and request variable to read. An empty value omits the attribute
+and leaves the field unbound.</p>
 </li>
 <li>
-<p>$parameters["value"] - value that should be set for the field. If it is not specified,
-the value of the corresponding request variable is taken.</p>
+<p>$parameters["value"] - a nonempty option value or array of selected option values. An omitted or empty value uses
+the request value if a name was supplied, or an empty string otherwise.</p>
 </li>
 <li>
-<p>$parameters["options"] - an associative array of list options in the form "option value" =&gt; "option text".</p>
+<p>$parameters["options"] - the map from option values to displayed labels. The keys and labels are escaped as HTML.
+An omitted or empty map renders no options. A nonempty value that is not an array triggers E_USER_WARNING.</p>
 </li>
 <li>
-<p>$parameters["multiple"] - set this key "multiple" =&gt; "multiple" if the list should support multichoice.</p>
+<p>$parameters["multiple"] - enables multiple selection whenever this key exists with a value other than null.</p>
 </li>
 </ul>
-<p>Any other attributes may be specified.</p>
+<p>Here, empty is determined by PHP's empty() semantics, which include 0 and "0".</p>
 <p>Example:</p>
 <pre><code class="language-php"><span class="php-var">$options</span> = [
   <span class="php-quote">&quot;yellow&quot;</span> =&gt; <span class="php-quote">&quot;Yellow&quot;</span>,
@@ -192,31 +195,35 @@ select([<span class="php-quote">&quot;id&quot;</span> =&gt; <span class="php-quo
         <span class="php-quote">&quot;title&quot;</span> =&gt; <span class="php-quote">&quot;select multi value&quot;</span>,
         <span class="php-quote">&quot;data-prop&quot;</span> =&gt; <span class="php-quote">&quot;some-prop&quot;</span>,
         <span class="php-quote">&quot;options&quot;</span> =&gt; <span class="php-var">$options</span>
-       ]);</code></pre>
+       ]);</code></pre></div>
+              </div>
+              
           </td>
       </tr>
       
       <tr>
           <td>
-              $echo
+              <div class="param-name">$echo</div>
+              <div class="param-pass-type">by value</div>
           </td>
           <td>
-              by value
-          </td>
-          <td>
-              <code class="php-type">boolean</code>
-          </td>
-          <td>
-              true
-          </td>
-          <td class="description_column">
-              <p>If the value of $echo is true, the html code of the field is directly echoed.
-Otherwise, it is returned as string. It might be useful to pass this code to
-other rendering functions instead of echoing.</p>
+              <code class="php-type">bool</code>
+              
+              <div class="param-detail">
+                  <strong>Default value</strong>
+                  <code class="php-type">true</code>
+              </div>
+              
+              
+              <div class="param-detail">
+                  <strong>Description</strong>
+                  <div class="description_column"><p>Whether to echo the HTML directly. Set to false to pass the returned HTML to another renderer.</p></div>
+              </div>
+              
           </td>
       </tr>
       
-      
+
   </table>
 </div>
 
@@ -225,8 +232,7 @@ other rendering functions instead of echoing.</p>
 <div class="item_list">
 <code class="php-type">(string | null)</code><br>
 
-<div class="item_description"><p>If the parameter $echo is true, the string of the field html
-code is returned, otherwise null.</p></div>
+<div class="item_description"><p>Returns the generated HTML if $echo is false, or null after echoing it.</p></div>
 
 </div>
 
@@ -254,7 +260,7 @@ code is returned, otherwise null.</p></div>
 
 <h2>Source code</h2>
 <div class="item_list">
-<a href='source-src.html_utils_inc.php.html#497'>src/html_utils_inc.php</a>
+<a href='source-src.html_utils_inc.php.html#546'>src/html_utils_inc.php</a>
 </div>
 
 
@@ -282,11 +288,13 @@ code is returned, otherwise null.</p></div>
 </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

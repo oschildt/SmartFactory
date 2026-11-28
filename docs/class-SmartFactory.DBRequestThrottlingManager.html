@@ -587,29 +587,25 @@ Connected clones preserve the caller's prepared statement while sharing its nati
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $key
-            </td>
-            <td>
-                by value
+                <div class="param-name">$key</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The caller hash requested by the storage hook.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The caller hash requested by the storage hook.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -653,7 +649,7 @@ Connected clones preserve the caller's prepared statement while sharing its nati
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DBRequestThrottlingManager.php.html#281'>src/SmartFactory/DBRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.DBRequestThrottlingManager.php.html#292'>src/SmartFactory/DBRequestThrottlingManager.php</a>
   </div>
   
 
@@ -693,47 +689,42 @@ Connected clones preserve the caller's prepared statement while sharing its nati
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $key
-            </td>
-            <td>
-                by value
+                <div class="param-name">$key</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The lowercase SHA-256 caller hash supplied by the inherited admission algorithm.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The lowercase SHA-256 caller hash supplied by the inherited admission algorithm.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $operation
-            </td>
-            <td>
-                by value
+                <div class="param-name">$operation</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">callable(): int</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The complete clock/read/check/write operation to run after acquiring the caller's logical-key lock.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The complete clock/read/check/write operation to run after acquiring the caller's logical-key lock.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -796,7 +787,7 @@ does not replace the original failure; a connection whose rollback failed needs 
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DBRequestThrottlingManager.php.html#169'>src/SmartFactory/DBRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.DBRequestThrottlingManager.php.html#180'>src/SmartFactory/DBRequestThrottlingManager.php</a>
   </div>
   
 
@@ -836,40 +827,48 @@ does not replace the original failure; a connection whose rollback failed needs 
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $parameters
-            </td>
-            <td>
-                by value
+                <div class="param-name">$parameters</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array{
     dbworker: <a href="class-SmartFactory.DatabaseWorkers.DBWorker.html">DBWorker</a>,
-    table: string,
+    table: non-empty-string,
     limits?: list&lt;
         array{
             0: positive-int,
             1: positive-int
         }
-    &gt;
+    &gt;,
+    ...&lt;array-key, mixed&gt;
 }</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The worker and an unquoted table name, optionally qualified by schema or database.
-The table must contain client_key, request_times and expires_at columns as documented
-in DBRequestThrottlingManager.md. Omitted limits use DEFAULT_LIMITS; an empty list disables limits.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Database storage settings and rolling-window policy.</p>
+<ul>
+<li>
+<p>$parameters["dbworker"] - the database worker used to read and update request history.</p>
+</li>
+<li>
+<p>$parameters["table"] - an unquoted SQL table name with up to three dot-separated identifier components.
+The table must contain the client_key, request_times and expires_at columns described in DBRequestThrottlingManager.md.</p>
+</li>
+<li>
+<p>$parameters["limits"] - a list of [maximum request count, window in seconds] pairs, each containing two positive integers.
+Omitting the key uses DEFAULT_LIMITS. An empty list disables rate limiting.</p>
+</li>
+</ul></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -925,7 +924,7 @@ or the limit policy is invalid.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DBRequestThrottlingManager.php.html#96'>src/SmartFactory/DBRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.DBRequestThrottlingManager.php.html#107'>src/SmartFactory/DBRequestThrottlingManager.php</a>
   </div>
   
 
@@ -965,29 +964,25 @@ or the limit policy is invalid.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $key
-            </td>
-            <td>
-                by value
+                <div class="param-name">$key</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The lowercase SHA-256 caller hash supplied to executeAtomically().</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The lowercase SHA-256 caller hash supplied to executeAtomically().</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1047,7 +1042,7 @@ when the caller has no row. Existing null, empty, malformed or non-array payload
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DBRequestThrottlingManager.php.html#311'>src/SmartFactory/DBRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.DBRequestThrottlingManager.php.html#322'>src/SmartFactory/DBRequestThrottlingManager.php</a>
   </div>
   
 
@@ -1087,48 +1082,43 @@ when the caller has no row. Existing null, empty, malformed or non-array payload
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $key
-            </td>
-            <td>
-                by value
+                <div class="param-name">$key</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The lowercase SHA-256 caller hash supplied to executeAtomically().</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The lowercase SHA-256 caller hash supplied to executeAtomically().</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $timestamps
-            </td>
-            <td>
-                by value
+                <div class="param-name">$timestamps</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">list&lt;float&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>This caller's nonempty ordered timestamp list prepared by the common admission algorithm.
-Equal timestamps represent separate requests and are preserved.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>This caller's nonempty ordered timestamp list prepared by the common admission algorithm.
+Equal timestamps represent separate requests and are preserved.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1183,7 +1173,7 @@ Expiry is the newest retained timestamp plus the longest configured window.</p><
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DBRequestThrottlingManager.php.html#396'>src/SmartFactory/DBRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.DBRequestThrottlingManager.php.html#407'>src/SmartFactory/DBRequestThrottlingManager.php</a>
   </div>
   
 
@@ -1223,29 +1213,25 @@ Expiry is the newest retained timestamp plus the longest configured window.</p><
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $table
-            </td>
-            <td>
-                by value
+                <div class="param-name">$table</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A table name with at most three identifier components separated by dots.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A table name with at most three identifier components separated by dots.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1289,7 +1275,7 @@ Expiry is the newest retained timestamp plus the longest configured window.</p><
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DBRequestThrottlingManager.php.html#135'>src/SmartFactory/DBRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.DBRequestThrottlingManager.php.html#146'>src/SmartFactory/DBRequestThrottlingManager.php</a>
   </div>
   
 
@@ -1329,47 +1315,42 @@ Expiry is the newest retained timestamp plus the longest configured window.</p><
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $key
-            </td>
-            <td>
-                by value
+                <div class="param-name">$key</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The caller hash identifying the admission operation.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The caller hash identifying the admission operation.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $operation
-            </td>
-            <td>
-                by value
+                <div class="param-name">$operation</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">callable(): int</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The complete admission callback, invoked only after locking this key.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The complete admission callback, invoked only after locking this key.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1419,15 +1400,17 @@ A failed owned transaction is rolled back when still active without ending an ap
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DBRequestThrottlingManager.php.html#200'>src/SmartFactory/DBRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.DBRequestThrottlingManager.php.html#211'>src/SmartFactory/DBRequestThrottlingManager.php</a>
   </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

@@ -550,47 +550,52 @@ constructors directly and validates each result before returning or caching it.<
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $context
-            </td>
-            <td>
-                by value
+                <div class="param-name">$context</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
-                null
-            </td>
-            <td class="description_column">
-                <p>The context to check, or null to check all contexts.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">null</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The context to check, or null to check all contexts.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $contract_name
-            </td>
-            <td>
-                by value
+                <div class="param-name">$contract_name</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
-                null
-            </td>
-            <td class="description_column">
-                <p>The canonical contract name, or null to check the entire selected context.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">null</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The canonical contract name, or null to check the entire selected context.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -700,69 +705,68 @@ ObjectFactory::bindFactory(IRecordsetManager::class, function (): RecordsetManag
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $interface_or_class
-            </td>
-            <td>
-                by value
+                <div class="param-name">$interface_or_class</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">class-string&lt;T&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The interface or class name of the requested contract, supplied using ::class.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The interface or class name of the requested contract, supplied using ::class.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $factory_function
-            </td>
-            <td>
-                by value
+                <div class="param-name">$factory_function</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">callable(): T</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A named function or closure called without arguments when an instance is requested.
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A named function or closure called without arguments when an instance is requested.
 It must declare one non-nullable class or interface return type compatible with
 the contract and return a fully initialized implementation on each call.
 Missing, built-in, union and intersection return types are rejected.
-Method callbacks and invokable objects are not supported.</p>
+Method callbacks and invokable objects are not supported.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $context
-            </td>
-            <td>
-                by value
+                <div class="param-name">$context</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
-                &quot;default&quot;
-            </td>
-            <td class="description_column">
-                <p>The binding context; defaults to "default". Any string, including an empty string, is accepted.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">&quot;default&quot;</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The binding context; defaults to "default". Any string, including an empty string, is accepted.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -865,65 +869,64 @@ bound to the same implementation can have different singleton instances.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $interface_or_class
-            </td>
-            <td>
-                by value
+                <div class="param-name">$interface_or_class</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">class-string&lt;T&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The interface or class name of the requested contract, supplied using ::class.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The interface or class name of the requested contract, supplied using ::class.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $singleton
-            </td>
-            <td>
-                by value
+                <div class="param-name">$singleton</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">bool</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Whether to reuse a cached instance for this context and contract. If false, calls the creation function every time.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Whether to reuse a cached instance for this context and contract. If false, calls the creation function every time.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $context
-            </td>
-            <td>
-                by value
+                <div class="param-name">$context</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
-                &quot;default&quot;
-            </td>
-            <td class="description_column">
-                <p>The exact binding context, without fallback to the default context.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">&quot;default&quot;</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The exact binding context, without fallback to the default context.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1015,47 +1018,42 @@ propagated unchanged and the failed instance is not cached.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $class
-            </td>
-            <td>
-                by value
+                <div class="param-name">$class</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">class-string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>An existing class/interface name, including aliases and alternate casing.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>An existing class/interface name, including aliases and alternate casing.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $context
-            </td>
-            <td>
-                by value
+                <div class="param-name">$context</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The operation's context, included in validation errors.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The operation's context, included in validation errors.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1151,65 +1149,59 @@ The creation function is not invoked.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $creator
-            </td>
-            <td>
-                by value
+                <div class="param-name">$creator</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">\ReflectionFunction</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The registered named function or closure to inspect.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The registered named function or closure to inspect.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $context
-            </td>
-            <td>
-                by value
+                <div class="param-name">$context</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The binding context, included in validation errors.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The binding context, included in validation errors.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $contract_name
-            </td>
-            <td>
-                by value
+                <div class="param-name">$contract_name</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">class-string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The canonical requested contract name, included in validation errors.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The canonical requested contract name, included in validation errors.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1304,29 +1296,30 @@ names an unknown type, or contains a contextual name without a matching class sc
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $remove_bindings
-            </td>
-            <td>
-                by value
+                <div class="param-name">$remove_bindings</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">bool</code>
-            </td>
-            <td>
-                false
-            </td>
-            <td class="description_column">
-                <p>Whether to remove every binding as well as all cached instances.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">false</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Whether to remove every binding as well as all cached instances.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1415,47 +1408,52 @@ names an unknown type, or contains a contextual name without a matching class sc
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $context
-            </td>
-            <td>
-                by value
+                <div class="param-name">$context</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
-                &quot;default&quot;
-            </td>
-            <td class="description_column">
-                <p>The context to reset; an unknown context is ignored.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">&quot;default&quot;</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The context to reset; an unknown context is ignored.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $remove_bindings
-            </td>
-            <td>
-                by value
+                <div class="param-name">$remove_bindings</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">bool</code>
-            </td>
-            <td>
-                false
-            </td>
-            <td class="description_column">
-                <p>Whether to remove the context's bindings as well as its cached instances.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">false</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Whether to remove the context's bindings as well as its cached instances.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1545,47 +1543,47 @@ A later singleton request creates and initializes a new object.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $interface_or_class
-            </td>
-            <td>
-                by value
+                <div class="param-name">$interface_or_class</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">class-string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The interface or class name of the contract to reset, supplied using ::class.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The interface or class name of the contract to reset, supplied using ::class.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $context
-            </td>
-            <td>
-                by value
+                <div class="param-name">$context</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
-                &quot;default&quot;
-            </td>
-            <td class="description_column">
-                <p>The context whose cached instance should be forgotten.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">&quot;default&quot;</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The context whose cached instance should be forgotten.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1638,11 +1636,13 @@ A later singleton request creates and initializes a new object.</p>
   </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

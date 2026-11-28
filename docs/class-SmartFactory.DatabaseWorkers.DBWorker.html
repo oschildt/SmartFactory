@@ -1280,7 +1280,7 @@ while their prepared statements and fetched rows remain independent.</p>
               <div style="clear:both"></div>
           </td>
           <td class="description_column">
-              <p>Initializes the DBWorker with connection parameters and driver-specific options.</p>
+              <p>Stores connection settings and driver-specific options for the database worker.</p>
           </td>
       </tr><tr>
           <td>
@@ -3504,7 +3504,7 @@ worker must not be freed from the clone.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#811'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#861'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -3578,7 +3578,7 @@ worker must not be freed from the clone.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#848'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#898'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -3651,7 +3651,7 @@ worker must not be freed from the clone.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2193'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2262'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -3691,29 +3691,25 @@ worker must not be freed from the clone.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $stream
-            </td>
-            <td>
-                by value
+                <div class="param-name">$stream</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">resource</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The stream to validate.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The stream to validate.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -3755,7 +3751,7 @@ worker must not be freed from the clone.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2577'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2646'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -3800,101 +3796,93 @@ worker must not be freed from the clone.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $table
-            </td>
-            <td>
-                by value
+                <div class="param-name">$table</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The table expression supplied by the caller.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The table expression supplied by the caller.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $fields
-            </td>
-            <td>
-                by value
+                <div class="param-name">$fields</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The nonempty list of field expressions to select.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The nonempty list of field expressions to select.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $where_clause
-            </td>
-            <td>
-                by value
+                <div class="param-name">$where_clause</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The complete optional WHERE clause, including the WHERE keyword.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The complete optional WHERE clause, including the WHERE keyword.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $order_clause
-            </td>
-            <td>
-                by value
+                <div class="param-name">$order_clause</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The complete optional ORDER BY clause, including its keywords.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The complete optional ORDER BY clause, including its keywords.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $limit
-            </td>
-            <td>
-                by value
+                <div class="param-name">$limit</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">int</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The maximum number of rows to return. Zero means no limit; negative limits are invalid.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The maximum number of rows to return. Zero means no limit; negative limits are invalid.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -3938,7 +3926,7 @@ worker must not be freed from the clone.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2935'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3004'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -4009,7 +3997,7 @@ worker must not be freed from the clone.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#773'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#823'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -4086,7 +4074,7 @@ worker must not be freed from the clone.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2548'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2617'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -4155,7 +4143,7 @@ This method can also be called when the worker has not been connected.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#871'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#921'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -4243,7 +4231,7 @@ A restoration error does not undo an already successful commit.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1364'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1414'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -4379,47 +4367,42 @@ a complete BLOB field before this copy, so it still requires memory for the row.
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $field
-            </td>
-            <td>
-                by value
+                <div class="param-name">$field</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">(string | int)</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The field name or zero-based field index.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The field name or zero-based field index.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $stream
-            </td>
-            <td>
-                by value
+                <div class="param-name">$stream</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">resource</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>An open writable destination stream. The caller retains ownership and must close it.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>An open writable destination stream. The caller retains ownership and must close it.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -4464,7 +4447,7 @@ It might throw an exception if a stream is invalid or a read/write operation fai
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2482'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2551'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -4518,47 +4501,42 @@ It might throw an exception if a stream is invalid or a read/write operation fai
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $index
-            </td>
-            <td>
-                by value
+                <div class="param-name">$index</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">int</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The zero-based index of the field in the current row.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The zero-based index of the field in the current row.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $stream
-            </td>
-            <td>
-                by value
+                <div class="param-name">$stream</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">resource</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The caller-owned writable destination stream.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The caller-owned writable destination stream.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -4602,7 +4580,7 @@ It might throw an exception if a stream is invalid or a read/write operation fai
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2517'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2586'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -4674,7 +4652,7 @@ Native driver restrictions on concurrent results still apply.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#793'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#843'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -4719,47 +4697,42 @@ Native driver restrictions on concurrent results still apply.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $index
-            </td>
-            <td>
-                by value
+                <div class="param-name">$index</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">int</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The zero-based index of a field in the current row.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The zero-based index of a field in the current row.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $type
-            </td>
-            <td>
-                by value
+                <div class="param-name">$type</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">int</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The requested DBWorker conversion type.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The requested DBWorker conversion type.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -4803,7 +4776,7 @@ Native driver restrictions on concurrent results still apply.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2437'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2506'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -4920,29 +4893,25 @@ Prepared parameter values are not interpolated; ordinary SQL is logged as suppli
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $state
-            </td>
-            <td>
-                by value
+                <div class="param-name">$state</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">bool</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>True enables logging; false disables it.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>True enables logging; false disables it.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -4976,7 +4945,7 @@ Prepared parameter values are not interpolated; ordinary SQL is logged as suppli
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2993'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3062'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -5022,29 +4991,25 @@ Prefer bound parameters when supplying application values to a query.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $str
-            </td>
-            <td>
-                by value
+                <div class="param-name">$str</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The string to escape.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The string to escape.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -5148,32 +5113,28 @@ Caller-owned streams remain open; seekable input positions are preserved.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $args
-            </td>
-            <td>
-                by value, variadic
+                <div class="param-name">$args</div>
+                <div class="param-pass-type">by value, variadic</div>
             </td>
             <td>
                 <code class="php-type">mixed</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Positional arguments, a contiguous positional array, PHP named arguments, or one associative array.
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Positional arguments, a contiguous positional array, PHP named arguments, or one associative array.
 The argument style must match the prepared query. Names must match exactly; their order is not important.
 Explicit NULL values are accepted. Repeated named markers use the same supplied value.
-Strings and scalar values are supported; wrap binary/text LOB values or streams in BlobValue/ClobValue.</p>
+Strings and scalar values are supported; wrap binary/text LOB values or streams in BlobValue/ClobValue.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -5215,7 +5176,7 @@ Strings and scalar values are supported; wrap binary/text LOB values or streams 
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1062'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1112'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -5278,47 +5239,42 @@ The driver completes any required pending results before releasing the statement
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $procedure
-            </td>
-            <td>
-                by value
+                <div class="param-name">$procedure</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The procedure identifier, optionally qualified with a schema or package name.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The procedure identifier, optionally qualified with a schema or package name.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $args
-            </td>
-            <td>
-                by value, variadic
+                <div class="param-name">$args</div>
+                <div class="param-pass-type">by value, variadic</div>
             </td>
             <td>
                 <code class="php-type">mixed</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The positional input arguments of the stored procedure. No arguments are required for a parameterless procedure.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The positional input arguments of the stored procedure. No arguments are required for a parameterless procedure.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -5363,7 +5319,7 @@ or native execution or required result completion reports a database error.</p><
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1212'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1262'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -5409,29 +5365,25 @@ use a prepared query to bind values separately. Native errors are reported as DB
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $query_string
-            </td>
-            <td>
-                by value
+                <div class="param-name">$query_string</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The complete SQL query to execute.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The complete SQL query to execute.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -5473,7 +5425,7 @@ use a prepared query to bind values separately. Native errors are reported as DB
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#966'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1016'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -5537,73 +5489,77 @@ Numeric, string and binary values retain the behavior of the corresponding field
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $rows
-            </td>
-            <td>
-                by reference
+                <div class="param-name">$rows</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The target array. Its previous contents are replaced.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The target array. Its previous contents are replaced.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $dimension_keys
-            </td>
-            <td>
-                by value
+                <div class="param-name">$dimension_keys</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string[]</code>
-            </td>
-            <td>
-                []
-            </td>
-            <td class="description_column">
-                <p>Field names used as nested array keys, in the supplied order. An empty array appends rows sequentially.
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">[]</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Field names used as nested array keys, in the supplied order. An empty array appends rows sequentially.
 Each entry must be a nonempty string field name; numeric column indexes are not accepted.
 The values read from dimension fields must be integers or strings.
 Dimension fields are removed from leaf records.
 Date/time dimensions use Unix timestamps unless fields_as_is is true.
 Rows with the same complete dimension key overwrite the previous leaf.
-Invalid entry types are rejected before output is replaced or any row is fetched.</p>
+Invalid entry types are rejected before output is replaced or any row is fetched.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $fields_as_is
-            </td>
-            <td>
-                by value
+                <div class="param-name">$fields_as_is</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">bool</code>
-            </td>
-            <td>
-                false
-            </td>
-            <td class="description_column">
-                <p>True reads every field with DB_AS_IS, preserving the driver's decoded values.
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">false</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>True reads every field with DB_AS_IS, preserving the driver's decoded values.
 False selects DB_DATETIME, DB_NUMBER or DB_STRING from column metadata and uses DB_AS_IS
-for unclassified fields. NULL values remain NULL in both modes.</p>
+for unclassified fields. NULL values remain NULL in both modes.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -5649,7 +5605,7 @@ other than an integer or string.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1537'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1587'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -5733,7 +5689,7 @@ other than an integer or string.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1475'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1525'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -5788,48 +5744,48 @@ Use copy_field_to_stream() to copy a large value to a caller-owned stream.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $name
-            </td>
-            <td>
-                by value
+                <div class="param-name">$name</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The field name. An exact match is preferred; a unique case-insensitive match is also accepted.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The field name. An exact match is preferred; a unique case-insensitive match is also accepted.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $type
-            </td>
-            <td>
-                by value
+                <div class="param-name">$type</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">int</code>
-            </td>
-            <td>
-                self::DB_AS_IS
-            </td>
-            <td class="description_column">
-                <p>The requested DBWorker conversion type. DB_DATE/DB_DATETIME return Unix timestamps.
-The legacy DB_LARGE_OBJECT_STREAM flag returns the complete LOB contents as a string, not a resource.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">self::DB_AS_IS</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The requested DBWorker conversion type. DB_DATE/DB_DATETIME return Unix timestamps.
+The legacy DB_LARGE_OBJECT_STREAM flag returns the complete LOB contents as a string, not a resource.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -5873,7 +5829,7 @@ The legacy DB_LARGE_OBJECT_STREAM flag returns the complete LOB contents as a st
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2312'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2381'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -5927,48 +5883,48 @@ The legacy DB_LARGE_OBJECT_STREAM flag returns the complete LOB contents as a st
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $num
-            </td>
-            <td>
-                by value
+                <div class="param-name">$num</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">int</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The zero-based field index. Positional access preserves columns with duplicate names.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The zero-based field index. Positional access preserves columns with duplicate names.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $type
-            </td>
-            <td>
-                by value
+                <div class="param-name">$type</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">int</code>
-            </td>
-            <td>
-                self::DB_AS_IS
-            </td>
-            <td class="description_column">
-                <p>The requested DBWorker conversion type. DB_DATE/DB_DATETIME return Unix timestamps.
-The legacy DB_LARGE_OBJECT_STREAM flag returns complete LOB contents as a string.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">self::DB_AS_IS</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The requested DBWorker conversion type. DB_DATE/DB_DATETIME return Unix timestamps.
+The legacy DB_LARGE_OBJECT_STREAM flag returns complete LOB contents as a string.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -6012,7 +5968,7 @@ The legacy DB_LARGE_OBJECT_STREAM flag returns complete LOB contents as a string
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2341'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2410'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -6086,7 +6042,7 @@ The legacy DB_LARGE_OBJECT_STREAM flag returns complete LOB contents as a string
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2209'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2278'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -6126,29 +6082,25 @@ The legacy DB_LARGE_OBJECT_STREAM flag returns complete LOB contents as a string
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $name
-            </td>
-            <td>
-                by value
+                <div class="param-name">$name</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The field name. Exact matches take precedence over case-insensitive matches.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The field name. Exact matches take precedence over case-insensitive matches.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -6192,7 +6144,7 @@ The legacy DB_LARGE_OBJECT_STREAM flag returns complete LOB contents as a string
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2383'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2452'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -6232,29 +6184,25 @@ The legacy DB_LARGE_OBJECT_STREAM flag returns complete LOB contents as a string
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $num
-            </td>
-            <td>
-                by value
+                <div class="param-name">$num</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">int</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The zero-based field index.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The zero-based field index.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -6300,7 +6248,7 @@ The legacy DB_LARGE_OBJECT_STREAM flag returns complete LOB contents as a string
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2263'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2332'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -6349,29 +6297,25 @@ The legacy DB_LARGE_OBJECT_STREAM flag returns complete LOB contents as a string
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $num
-            </td>
-            <td>
-                by value
+                <div class="param-name">$num</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">int</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The zero-based field index.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The zero-based field index.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -6407,7 +6351,7 @@ The legacy DB_LARGE_OBJECT_STREAM flag returns complete LOB contents as a string
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2282'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2351'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -6453,29 +6397,25 @@ The legacy DB_LARGE_OBJECT_STREAM flag returns complete LOB contents as a string
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $action
-            </td>
-            <td>
-                by value
+                <div class="param-name">$action</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The completion operation: commit or rollback.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The completion operation: commit or rollback.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -6519,7 +6459,7 @@ The legacy DB_LARGE_OBJECT_STREAM flag returns complete LOB contents as a string
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1406'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1456'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -6559,30 +6499,26 @@ The legacy DB_LARGE_OBJECT_STREAM flag returns complete LOB contents as a string
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $date
-            </td>
-            <td>
-                by value
+                <div class="param-name">$date</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">(int | \DateTimeInterface | null)</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A Unix timestamp, a date/time object, or NULL. Timestamp zero is a valid date.
-Objects retain their timezone; integer timestamps use the configured PHP timezone.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A Unix timestamp, a date/time object, or NULL. Timestamp zero is a valid date.
+Objects retain their timezone; integer timestamps use the configured PHP timezone.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -6618,7 +6554,7 @@ Objects retain their timezone; integer timestamps use the configured PHP timezon
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2792'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2861'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -6664,30 +6600,26 @@ Objects retain their timezone; integer timestamps use the configured PHP timezon
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $date
-            </td>
-            <td>
-                by value
+                <div class="param-name">$date</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">(int | \DateTimeInterface | null)</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A Unix timestamp, a date/time object, or NULL. Timestamp zero is a valid date.
-Objects retain their timezone; integer timestamps use the configured PHP timezone.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A Unix timestamp, a date/time object, or NULL. Timestamp zero is a valid date.
+Objects retain their timezone; integer timestamps use the configured PHP timezone.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -6723,7 +6655,7 @@ Objects retain their timezone; integer timestamps use the configured PHP timezon
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2836'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2905'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -6769,30 +6701,26 @@ Objects retain their timezone; integer timestamps use the configured PHP timezon
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $datetime
-            </td>
-            <td>
-                by value
+                <div class="param-name">$datetime</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">(int | \DateTimeInterface | null)</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A Unix timestamp, a date/time object, or NULL. Timestamp zero is a valid date.
-Objects retain their timezone; integer timestamps use the configured PHP timezone.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A Unix timestamp, a date/time object, or NULL. Timestamp zero is a valid date.
+Objects retain their timezone; integer timestamps use the configured PHP timezone.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -6828,7 +6756,7 @@ Objects retain their timezone; integer timestamps use the configured PHP timezon
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2814'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2883'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -6874,30 +6802,26 @@ Objects retain their timezone; integer timestamps use the configured PHP timezon
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $datetime
-            </td>
-            <td>
-                by value
+                <div class="param-name">$datetime</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">(int | \DateTimeInterface | null)</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A Unix timestamp, a date/time object, or NULL. Timestamp zero is a valid date.
-Objects retain their timezone; integer timestamps use the configured PHP timezone.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A Unix timestamp, a date/time object, or NULL. Timestamp zero is a valid date.
+Objects retain their timezone; integer timestamps use the configured PHP timezone.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -6933,7 +6857,7 @@ Objects retain their timezone; integer timestamps use the configured PHP timezon
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2858'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2927'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -7008,7 +6932,7 @@ The connection and its transaction remain available.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1278'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1328'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -7086,7 +7010,7 @@ A retained prepared statement can be executed again with new arguments.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1254'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1304'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -7232,7 +7156,7 @@ Bound parameter values are not interpolated into prepared-query templates.</p></
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2974'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3043'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -7362,7 +7286,7 @@ Bound parameter values are not interpolated into prepared-query templates.</p></
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#889'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#939'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -7434,7 +7358,7 @@ Clones report the same connection-wide state. No connection is opened implicitly
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1342'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1392'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -7461,7 +7385,7 @@ Clones report the same connection-wide state. No connection is opened implicitly
 
   
   <div class="short-description">
-  <p>Initializes the DBWorker with connection parameters and driver-specific options.</p>
+  <p>Stores connection settings and driver-specific options for the database worker.</p>
   </div>
   
 
@@ -7474,42 +7398,117 @@ Clones report the same connection-wide state. No connection is opened implicitly
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $parameters
+                <div class="param-name">$parameters</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
-                by value
-            </td>
-            <td>
-                <code class="php-type">array</code>
-            </td>
-            <td>
+                <code class="php-type">array{
+    db_server?: (scalar | \Stringable | null),
+    db_port?: (scalar | \Stringable | null),
+    connection_string?: (scalar | \Stringable | null),
+    db_name?: (scalar | \Stringable | null),
+    db_user?: (scalar | \Stringable | null),
+    db_password?: (scalar | \Stringable | null),
+    db_schema?: (scalar | \Stringable | null),
+    default_isolation_level?: string,
+    isolation_level?: (scalar | \Stringable | null),
+    read_only?: mixed,
+    connect_timeout?: (scalar | null),
+    read_timeout?: (scalar | null),
+    query_timeout?: (scalar | null),
+    encrypt?: mixed,
+    trust_server_certificate?: mixed,
+    save_records_explicit_identity?: mixed,
+    auto_returning?: mixed,
+    query_logger?: (
+        callable(
+            array{
+                sql: string,
+                duration_ms: (int | float),
+                parameter_types: array&lt;array-key, string&gt;,
+                failed: bool
+            }
+        ): mixed
+        | null
+    ),
+    ...&lt;array-key, mixed&gt;
+}</code>
                 
-            </td>
-            <td class="description_column">
-                <p>Connection settings and options as an associative array.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Connection and driver settings. Omitted keys retain their existing values. Explicit false and empty
+values replace previous settings. String settings are converted to strings and timeouts to integers
+when applicable. Additional keys are retained for custom driver options.</p>
 <ul>
-<li>$parameters["db_server"] - server address or Oracle connection descriptor.</li>
-<li>$parameters["db_port"] - optional TCP port.</li>
-<li>$parameters["db_name"] - database name or Oracle service name.</li>
-<li>$parameters["db_user"] - database user name.</li>
-<li>$parameters["db_password"] - database password; an empty password is permitted.</li>
-<li>$parameters["db_schema"] - optional schema name.</li>
-<li>$parameters["read_only"] - requests a supported native read-only mode.</li>
-<li>$parameters["default_isolation_level"] - default for start_transaction(); READ COMMITTED when not configured.</li>
-<li>$parameters["query_logger"] - optional query timing callback.</li>
-</ul>
-<p>Timeout and isolation options depend on the driver. Supplied false and empty values
-replace previous settings. This method does not open or replace a connection.</p>
+<li>
+<p>$parameters["db_server"] - the server address. Oracle also accepts an Easy Connect or TNS descriptor.</p>
+</li>
+<li>
+<p>$parameters["db_port"] - the optional TCP port. After string conversion it must contain digits for a port from 1 to 65535.
+An empty string or null clears the explicit port.</p>
+</li>
+<li>
+<p>$parameters["connection_string"] - a complete Oracle Easy Connect or TNS descriptor that takes precedence over db_server.</p>
+</li>
+<li>
+<p>$parameters["db_name"] - the database name or Oracle service name.</p>
+</li>
+<li>
+<p>$parameters["db_user"] - the database user name.</p>
+</li>
+<li>
+<p>$parameters["db_password"] - the database password. An empty password is allowed.</p>
+</li>
+<li>
+<p>$parameters["db_schema"] - the schema name, interpreted by the selected driver.</p>
+</li>
+<li>
+<p>$parameters["default_isolation_level"] - the default for start_transaction() when its level is omitted or null. Accepts
+READ COMMITTED, REPEATABLE READ and SERIALIZABLE, ignoring case and surrounding whitespace.
+The initial default is READ COMMITTED.</p>
+</li>
+<li>
+<p>$parameters["isolation_level"] - the driver-specific connection isolation level. Supported values depend on the driver.</p>
+</li>
+<li>
+<p>$parameters["read_only"] - a truthy value requests the driver's supported read-only behavior.</p>
+</li>
+<li>
+<p>$parameters["connect_timeout"] - the connection timeout in seconds, where supported.</p>
+</li>
+<li>
+<p>$parameters["read_timeout"] - the read timeout in seconds for MySQL.</p>
+</li>
+<li>
+<p>$parameters["query_timeout"] - the query or call timeout in seconds, where supported.</p>
+</li>
+<li>
+<p>$parameters["encrypt"] - a truthy value enables the MSSQL driver's TLS encryption option.</p>
+</li>
+<li>
+<p>$parameters["trust_server_certificate"] - a truthy value sets the MSSQL driver to trust the server certificate.</p>
+</li>
+<li>
+<p>$parameters["save_records_explicit_identity"] - a truthy value enables explicit identity handling in MySQL and MSSQL save_records().</p>
+</li>
+<li>
+<p>$parameters["auto_returning"] - controls Oracle automatic identity retrieval. Defaults to true, and only false disables it.</p>
+</li>
+<li>
+<p>$parameters["query_logger"] - an optional callback receiving the SQL template, duration in milliseconds, bind parameter type
+names and a failure flag. The callback's return value is ignored.</p>
+</li>
+</ul></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -7522,7 +7521,8 @@ replace previous settings. This method does not open or replace a connection.</p
   <div class="item_list">
   <code class="php-type">void</code><br>
   
-  <div class="item_description"><p>Updates the supplied connection settings and the default transaction isolation level.</p></div>
+  <div class="item_description"><p>Updates the supplied connection settings and the default transaction isolation level.
+Call connect() to use the settings when opening a connection.</p></div>
   
   </div>
   
@@ -7558,7 +7558,7 @@ replace previous settings. This method does not open or replace a connection.</p
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#703'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#753'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -7645,7 +7645,7 @@ are outside this integer-returning API.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2231'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2300'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -7690,29 +7690,25 @@ are outside this integer-returning API.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $sql
-            </td>
-            <td>
-                by value
+                <div class="param-name">$sql</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The SQL statement to inspect.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The SQL statement to inspect.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -7748,7 +7744,7 @@ are outside this integer-returning API.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3029'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3098'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -7890,7 +7886,7 @@ are outside this integer-returning API.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#754'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#804'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -7943,48 +7939,43 @@ a settings aggregate. All cooperating writers must use the same table and key fi
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $table
-            </td>
-            <td>
-                by value
+                <div class="param-name">$table</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>An unquoted, optionally schema-qualified table name.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>An unquoted, optionally schema-qualified table name.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $key_values
-            </td>
-            <td>
-                by value
+                <div class="param-name">$key_values</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array&lt;string, (scalar | null)&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A nonempty map of key columns to bound values. Empty strings become NULL,
-matching save_records(). Dates must already be formatted for binding.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A nonempty map of key columns to bound values. Empty strings become NULL,
+matching save_records(). Dates must already be formatted for binding.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -8036,7 +8027,7 @@ After a database failure the caller must roll back the transaction.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2031'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2100'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -8076,29 +8067,25 @@ After a database failure the caller must roll back the transaction.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $values
-            </td>
-            <td>
-                by value
+                <div class="param-name">$values</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The ordered values produced by PreparedQuery::arguments(), including supported LOB wrappers.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The ordered values produced by PreparedQuery::arguments(), including supported LOB wrappers.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -8481,29 +8468,25 @@ After a database failure the caller must roll back the transaction.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $sql
-            </td>
-            <td>
-                by value
+                <div class="param-name">$sql</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The SQL query containing native bind markers.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The SQL query containing native bind markers.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -8591,29 +8574,25 @@ After a database failure the caller must roll back the transaction.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $sql
-            </td>
-            <td>
-                by value
+                <div class="param-name">$sql</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The SQL query to execute. Driver-specific identity handling may extend it.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The SQL query to execute. Driver-specific identity handling may extend it.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -8808,7 +8787,7 @@ The completed transaction remains marked as ended even if restoration fails.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3283'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3352'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -8848,65 +8827,59 @@ The completed transaction remains marked as ended even if restoration fails.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $context
-            </td>
-            <td>
-                by value
+                <div class="param-name">$context</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The resolved table, column metadata and service-table location.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The resolved table, column metadata and service-table location.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $where
-            </td>
-            <td>
-                by value
+                <div class="param-name">$where</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The bound key predicate.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The bound key predicate.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $arguments
-            </td>
-            <td>
-                by value
+                <div class="param-name">$arguments</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The non-NULL key values.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The non-NULL key values.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -8950,7 +8923,7 @@ The completed transaction remains marked as ended even if restoration fails.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3314'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3383'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -8990,83 +8963,76 @@ The completed transaction remains marked as ended even if restoration fails.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $context
-            </td>
-            <td>
-                by value
+                <div class="param-name">$context</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The resolved table, column metadata and service-table location.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The resolved table, column metadata and service-table location.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $values
-            </td>
-            <td>
-                by value
+                <div class="param-name">$values</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The bound field values, including an explicit identity when supplied.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The bound field values, including an explicit identity when supplied.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $expressions
-            </td>
-            <td>
-                by value
+                <div class="param-name">$expressions</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array&lt;string, string&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The positional SQL expression for each field.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The positional SQL expression for each field.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $identity_field
-            </td>
-            <td>
-                by value
+                <div class="param-name">$identity_field</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The configured identity field, or an empty string.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The configured identity field, or an empty string.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -9110,7 +9076,7 @@ The completed transaction remains marked as ended even if restoration fails.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3344'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3413'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -9150,47 +9116,42 @@ The completed transaction remains marked as ended even if restoration fails.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $context
-            </td>
-            <td>
-                by value
+                <div class="param-name">$context</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The table and column metadata returned by native_save_table().</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The table and column metadata returned by native_save_table().</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $keys
-            </td>
-            <td>
-                by value
+                <div class="param-name">$keys</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array&lt;string, (scalar | null)&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The supplied key values ordered by canonical column name.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The supplied key values ordered by canonical column name.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -9274,65 +9235,59 @@ The completed transaction remains marked as ended even if restoration fails.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $context
-            </td>
-            <td>
-                by value
+                <div class="param-name">$context</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The resolved target and service-table metadata.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The resolved target and service-table metadata.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $key
-            </td>
-            <td>
-                by value
+                <div class="param-name">$key</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The SHA-256 resource key.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The SHA-256 resource key.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $name
-            </td>
-            <td>
-                by value
+                <div class="param-name">$name</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The description to store only when creating the row.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The description to store only when creating the row.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -9417,29 +9372,25 @@ Expected concurrent creation of the same primary key must be handled by the driv
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $sequence
-            </td>
-            <td>
-                by value
+                <div class="param-name">$sequence</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The resolved native sequence identifier.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The resolved native sequence identifier.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -9483,7 +9434,7 @@ Expected concurrent creation of the same primary key must be handled by the driv
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3459'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3528'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -9523,29 +9474,25 @@ Expected concurrent creation of the same primary key must be handled by the driv
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $table
-            </td>
-            <td>
-                by value
+                <div class="param-name">$table</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The validated unquoted table name, optionally qualified by schema or database.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The validated unquoted table name, optionally qualified by schema or database.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -9634,47 +9581,47 @@ Expected concurrent creation of the same primary key must be handled by the driv
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $action
-            </td>
-            <td>
-                by value
+                <div class="param-name">$action</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The operation: begin, commit or rollback.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The operation: begin, commit or rollback.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $isolation_level
-            </td>
-            <td>
-                by value
+                <div class="param-name">$isolation_level</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
-                self::ISOLATION_READ_COMMITTED
-            </td>
-            <td class="description_column">
-                <p>The validated isolation level for begin; ignored for commit and rollback.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">self::ISOLATION_READ_COMMITTED</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The validated isolation level for begin; ignored for commit and rollback.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -9758,29 +9705,25 @@ Expected concurrent creation of the same primary key must be handled by the driv
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $str
-            </td>
-            <td>
-                by value
+                <div class="param-name">$str</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">(string | null)</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The numeric value as a string. NULL and the empty string are represented as SQL NULL.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The numeric value as a string. NULL and the empty string are represented as SQL NULL.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -9824,7 +9767,7 @@ Expected concurrent creation of the same primary key must be handled by the driv
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2764'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2833'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -9875,47 +9818,42 @@ Expected concurrent creation of the same primary key must be handled by the driv
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $value
-            </td>
-            <td>
-                by value
+                <div class="param-name">$value</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">mixed</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The value to prepare. NULL and the empty string are represented as SQL NULL.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The value to prepare. NULL and the empty string are represented as SQL NULL.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $type
-            </td>
-            <td>
-                by value
+                <div class="param-name">$type</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">int</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The DBWorker constant describing the value type.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The DBWorker constant describing the value type.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -9959,7 +9897,7 @@ Expected concurrent creation of the same primary key must be handled by the driv
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2888'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2957'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -10017,31 +9955,27 @@ The driver translates the public markers into its native bind syntax.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $query_string
-            </td>
-            <td>
-                by value
+                <div class="param-name">$query_string</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The SQL query containing positional ? markers or named :name markers.
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The SQL query containing positional ? markers or named :name markers.
 The two styles must not be mixed. Native numbered markers such as $1 are not accepted.
-A named marker may occur more than once; SQL strings, identifiers and comments are preserved.</p>
+A named marker may occur more than once; SQL strings, identifiers and comments are preserved.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -10083,7 +10017,7 @@ A named marker may occur more than once; SQL strings, identifiers and comments a
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1006'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1056'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -10142,91 +10076,84 @@ Prepare a new query before calling this method again.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $rows
-            </td>
-            <td>
-                by reference
+                <div class="param-name">$rows</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The target array. Its previous contents are replaced when fetching begins.
-Without dimensions, each element is a field-value array; otherwise records are nested by dimension values.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The target array. Its previous contents are replaced when fetching begins.
+Without dimensions, each element is a field-value array; otherwise records are nested by dimension values.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $dimension_keys
-            </td>
-            <td>
-                by value
+                <div class="param-name">$dimension_keys</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string[]</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Nonempty field names used as nested array keys, in order. Pass [] for sequential rows.
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Nonempty field names used as nested array keys, in order. Pass [] for sequential rows.
 Dimension values must be integers or strings. Dimension fields are removed from leaf records,
-and rows with the same complete dimension key overwrite the previous leaf.</p>
+and rows with the same complete dimension key overwrite the previous leaf.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $fields_as_is
-            </td>
-            <td>
-                by value
+                <div class="param-name">$fields_as_is</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">bool</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>True preserves the driver's decoded field values using DB_AS_IS. False applies metadata-based
-conversions, including Unix timestamps for date/time fields and dimensions. NULL values remain NULL.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>True preserves the driver's decoded field values using DB_AS_IS. False applies metadata-based
+conversions, including Unix timestamps for date/time fields and dimensions. NULL values remain NULL.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $args
-            </td>
-            <td>
-                by value, variadic
+                <div class="param-name">$args</div>
+                <div class="param-pass-type">by value, variadic</div>
             </td>
             <td>
                 <code class="php-type">mixed</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Bind values forwarded unchanged to execute_prepared_query(): positional arguments, a contiguous
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Bind values forwarded unchanged to execute_prepared_query(): positional arguments, a contiguous
 positional array, PHP named arguments, or one associative array. The style and names must match
 the prepared query. NULL and scalar values are accepted; wrap LOB values or streams in BlobValue/ClobValue.
 Use an associative array for bind names that collide with this method's rows, dimension_keys
-or fields_as_is parameters.</p>
+or fields_as_is parameters.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -10271,7 +10198,7 @@ LOB decoding or date/time conversion fails, or a dimension name or value is inva
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1691'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1741'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -10323,65 +10250,64 @@ LOB decoding or date/time conversion fails, or a dimension name or value is inva
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $records
-            </td>
-            <td>
-                by value
+                <div class="param-name">$records</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The record or remaining nested record arrays, read as a snapshot.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The record or remaining nested record arrays, read as a snapshot.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $dimension_keys
-            </td>
-            <td>
-                by value
+                <div class="param-name">$dimension_keys</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">list&lt;string&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The remaining dimension field names in traversal order.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The remaining dimension field names in traversal order.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $dimensions
-            </td>
-            <td>
-                by value
+                <div class="param-name">$dimensions</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array&lt;string, (int | string)&gt;</code>
-            </td>
-            <td>
-                []
-            </td>
-            <td class="description_column">
-                <p>The dimension field values collected from parent array keys.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">[]</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The dimension field values collected from parent array keys.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -10431,7 +10357,7 @@ LOB decoding or date/time conversion fails, or a dimension name or value is inva
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2107'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2176'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -10476,29 +10402,25 @@ LOB decoding or date/time conversion fails, or a dimension name or value is inva
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $name
-            </td>
-            <td>
-                by value
+                <div class="param-name">$name</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The table or object name. Names already containing a dot are returned unchanged.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The table or object name. Names already containing a dot are returned unchanged.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -10534,7 +10456,7 @@ LOB decoding or date/time conversion fails, or a dimension name or value is inva
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#915'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#965'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -10580,29 +10502,25 @@ LOB decoding or date/time conversion fails, or a dimension name or value is inva
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $message
-            </td>
-            <td>
-                by value
+                <div class="param-name">$message</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The native or validation error message.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The native or validation error message.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -10638,7 +10556,7 @@ LOB decoding or date/time conversion fails, or a dimension name or value is inva
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3052'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3121'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -10684,87 +10602,80 @@ The result is released even if execution or fetching throws an exception.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $rows
-            </td>
-            <td>
-                by reference
+                <div class="param-name">$rows</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The target array. Its previous contents are replaced when fetching begins.
-Without dimensions, each element is a field-value array; otherwise records are nested by dimension values.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The target array. Its previous contents are replaced when fetching begins.
+Without dimensions, each element is a field-value array; otherwise records are nested by dimension values.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $dimension_keys
-            </td>
-            <td>
-                by value
+                <div class="param-name">$dimension_keys</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string[]</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Nonempty field names used as nested array keys, in order. Pass [] for sequential rows.
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Nonempty field names used as nested array keys, in order. Pass [] for sequential rows.
 Dimension values must be integers or strings. Dimension fields are removed from leaf records,
-and rows with the same complete dimension key overwrite the previous leaf.</p>
+and rows with the same complete dimension key overwrite the previous leaf.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $fields_as_is
-            </td>
-            <td>
-                by value
+                <div class="param-name">$fields_as_is</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">bool</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>True preserves the driver's decoded field values using DB_AS_IS. False applies metadata-based
-conversions, including Unix timestamps for date/time fields and dimensions. NULL values remain NULL.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>True preserves the driver's decoded field values using DB_AS_IS. False applies metadata-based
+conversions, including Unix timestamps for date/time fields and dimensions. NULL values remain NULL.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $query_string
-            </td>
-            <td>
-                by value
+                <div class="param-name">$query_string</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The complete SQL query to execute. Use prepared_query_to_array() to bind values separately.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The complete SQL query to execute. Use prepared_query_to_array() to bind values separately.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -10809,7 +10720,7 @@ or a dimension name or value is invalid or references an unknown field.</p></div
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1635'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1685'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -10858,29 +10769,25 @@ or a dimension name or value is invalid or references an unknown field.</p></div
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $str
-            </td>
-            <td>
-                by value
+                <div class="param-name">$str</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">(string | null)</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The value to quote. NULL and the empty string are represented as SQL NULL.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The value to quote. NULL and the empty string are represented as SQL NULL.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -10916,7 +10823,7 @@ or a dimension name or value is invalid or references an unknown field.</p></div
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2742'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2811'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -10965,48 +10872,43 @@ or a dimension name or value is invalid or references an unknown field.</p></div
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $value
-            </td>
-            <td>
-                by value
+                <div class="param-name">$value</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">mixed</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A scalar, NULL, a date/time object for date fields, or a BlobValue/ClobValue for DB_AS_IS.
-Empty strings become NULL. Date strings must contain an integer Unix timestamp.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A scalar, NULL, a date/time object for date fields, or a BlobValue/ClobValue for DB_AS_IS.
+Empty strings become NULL. Date strings must contain an integer Unix timestamp.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $type
-            </td>
-            <td>
-                by value
+                <div class="param-name">$type</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">int</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The validated DBWorker field type. Geometry requires the MySQL dialect.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The validated DBWorker field type. Geometry requires the MySQL dialect.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -11051,7 +10953,7 @@ or date/time object, or a geometry field is used with a driver other than MySQL.
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2145'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2214'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -11119,7 +11021,7 @@ or date/time object, or a geometry field is used with a driver other than MySQL.
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#834'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#884'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -11198,7 +11100,7 @@ A restoration error does not make the completed transaction active again.</p></d
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1386'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1436'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -11250,65 +11152,59 @@ This coordinates save_records() allocations; direct SQL sequence users are outsi
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $context
-            </td>
-            <td>
-                by value
+                <div class="param-name">$context</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The resolved table, column metadata and service-table location.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The resolved table, column metadata and service-table location.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $field
-            </td>
-            <td>
-                by value
+                <div class="param-name">$field</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The configured sequence-backed identity field.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The configured sequence-backed identity field.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $explicit
-            </td>
-            <td>
-                by value
+                <div class="param-name">$explicit</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">(int | null)</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The requested ID, or NULL to allocate a new ID.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The requested ID, or NULL to allocate a new ID.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -11352,7 +11248,7 @@ This coordinates save_records() allocations; direct SQL sequence users are outsi
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3377'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3446'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -11392,47 +11288,42 @@ This coordinates save_records() allocations; direct SQL sequence users are outsi
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $context
-            </td>
-            <td>
-                by value
+                <div class="param-name">$context</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The resolved table, column metadata and service-table location.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The resolved table, column metadata and service-table location.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $field
-            </td>
-            <td>
-                by value
+                <div class="param-name">$field</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The configured unquoted field name.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The configured unquoted field name.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -11476,7 +11367,7 @@ This coordinates save_records() allocations; direct SQL sequence users are outsi
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3227'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3296'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -11516,29 +11407,25 @@ This coordinates save_records() allocations; direct SQL sequence users are outsi
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $value
-            </td>
-            <td>
-                by value
+                <div class="param-name">$value</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">mixed</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The supplied identity value.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The supplied identity value.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -11582,7 +11469,7 @@ This coordinates save_records() allocations; direct SQL sequence users are outsi
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3252'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3321'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -11636,60 +11523,75 @@ On failure the supplied array is unchanged and a caller transaction must be roll
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $records
-            </td>
-            <td>
-                by reference
+                <div class="param-name">$records</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A field-value array when array_dimension_keys is empty; otherwise nested arrays whose keys
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A field-value array when array_dimension_keys is empty; otherwise nested arrays whose keys
 represent those dimensions in order and whose leaves contain field-value arrays.
-Identities are written back after the complete call succeeds. Other data is preserved.</p>
+Identities are written back after the complete call succeeds. Other data is preserved.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $table_config
-            </td>
-            <td>
-                by value
+                <div class="param-name">$table_config</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array{
-    table: string,
-    fields: array&lt;string, int&gt;,
+    table: non-empty-string,
+    fields: non-empty-array&lt;string, int&gt;,
     array_dimension_keys: list&lt;string&gt;,
     record_key_fields: list&lt;string&gt;,
-    identity_field?: string
+    identity_field?: (string | null),
+    ...&lt;array-key, mixed&gt;
 }</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The table name, nonempty field/type map, array dimensions, existence-check fields, and optional
-auto-increment field name (empty means none). Names must be unquoted SQL identifiers; the
-table may be schema-qualified. Dimension, record-key and identity fields must occur in fields.
-Empty record_key_fields always inserts. Otherwise every key must be supplied, except that
-a missing or empty identity value requests INSERT. NULL key values are matched with IS NULL.
-Dates accept Unix timestamps, integer timestamp strings, DateTimeInterface objects or NULL.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Mapping from record input to a database table. Names must be unquoted SQL identifiers.
+Dimension, record-key and identity fields must occur in fields.</p>
+<ul>
+<li>
+<p>$table_config["table"] - the target table name, with up to three dot-separated identifier components.</p>
+</li>
+<li>
+<p>$table<em>config["fields"] - a nonempty map from column names to DBWorker::DB</em>* type constants. Date values accept Unix
+timestamps, integer timestamp strings, DateTimeInterface objects or null.</p>
+</li>
+<li>
+<p>$table_config["array_dimension_keys"] - an ordered list of distinct fields whose values are taken from nested array keys.
+Use an empty list for a single field-value array.</p>
+</li>
+<li>
+<p>$table_config["record_key_fields"] - the distinct fields used to find an existing record. An empty list always inserts.
+If the identity column is listed here, a missing or empty identity value requests insertion.
+Other configured key fields must be supplied.
+Null key values are matched with IS NULL.</p>
+</li>
+<li>
+<p>$table_config["identity_field"] - the generated identity column, if any. Omission, null or an empty string disables
+identity handling for this call.</p>
+</li>
+</ul></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -11736,7 +11638,7 @@ overwrite an existing record. A connection must already be open.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1748'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1817'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -11782,47 +11684,42 @@ overwrite an existing record. A connection must already be open.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $context
-            </td>
-            <td>
-                by value
+                <div class="param-name">$context</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The resolved table, column metadata and service-table location.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The resolved table, column metadata and service-table location.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $keys
-            </td>
-            <td>
-                by value
+                <div class="param-name">$keys</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array&lt;string, (scalar | null)&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The supplied key values, ordered by canonical column name.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The supplied key values, ordered by canonical column name.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -11869,7 +11766,7 @@ overwrite an existing record. A connection must already be open.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3198'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3267'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -11909,65 +11806,69 @@ overwrite an existing record. A connection must already be open.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $sql
-            </td>
-            <td>
-                by value
+                <div class="param-name">$sql</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The internal SQL template.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The internal SQL template.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $arguments
-            </td>
-            <td>
-                by value
+                <div class="param-name">$arguments</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
-                []
-            </td>
-            <td class="description_column">
-                <p>The positional parameter values.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">[]</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The positional parameter values.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $capture_identity
-            </td>
-            <td>
-                by value
+                <div class="param-name">$capture_identity</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">bool</code>
-            </td>
-            <td>
-                true
-            </td>
-            <td class="description_column">
-                <p>Whether the driver should inspect its native generated-ID result.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">true</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Whether the driver should inspect its native generated-ID result.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -12015,7 +11916,7 @@ overwrite an existing record. A connection must already be open.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3151'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3220'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -12055,47 +11956,47 @@ overwrite an existing record. A connection must already be open.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $metadata
-            </td>
-            <td>
-                by value
+                <div class="param-name">$metadata</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Column metadata in the same order as the numeric values returned by native_fetch().</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Column metadata in the same order as the numeric values returned by native_fetch().</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $affected
-            </td>
-            <td>
-                by value
+                <div class="param-name">$affected</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">int</code>
-            </td>
-            <td>
-                0
-            </td>
-            <td class="description_column">
-                <p>The native affected-row count, or zero if no DML count is supplied.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">0</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The native affected-row count, or zero if no DML count is supplied.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -12129,7 +12030,7 @@ overwrite an existing record. A connection must already be open.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1442'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1492'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -12169,29 +12070,25 @@ overwrite an existing record. A connection must already be open.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $sql
-            </td>
-            <td>
-                by value
+                <div class="param-name">$sql</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The original SQL text.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The original SQL text.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -12227,7 +12124,7 @@ overwrite an existing record. A connection must already be open.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3010'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3079'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -12272,32 +12169,33 @@ overwrite an existing record. A connection must already be open.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $isolation_level
-            </td>
-            <td>
-                by value
+                <div class="param-name">$isolation_level</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">(string | null)</code>
-            </td>
-            <td>
-                null
-            </td>
-            <td class="description_column">
-                <p>ISOLATION_READ_COMMITTED, ISOLATION_REPEATABLE_READ or ISOLATION_SERIALIZABLE.
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">null</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>ISOLATION_READ_COMMITTED, ISOLATION_REPEATABLE_READ or ISOLATION_SERIALIZABLE.
 NULL selects default_isolation_level configured through init(), initially READ COMMITTED.
 An explicit argument overrides the configured default for this transaction only.
-Oracle rejects REPEATABLE READ. Native read-only transaction rules still apply.</p>
+Oracle rejects REPEATABLE READ. Native read-only transaction rules still apply.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -12342,7 +12240,7 @@ or applying the isolation level or starting the native transaction fails.</p></d
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1311'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1361'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -12391,29 +12289,25 @@ or applying the isolation level or starting the native transaction fails.</p></d
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $message
-            </td>
-            <td>
-                by value
+                <div class="param-name">$message</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The stream error message.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The stream error message.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -12449,7 +12343,7 @@ or applying the isolation level or starting the native transaction fails.</p></d
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3069'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3138'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -12500,68 +12394,67 @@ or applying the isolation level or starting the native transaction fails.</p></d
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $query_string
-            </td>
-            <td>
-                by value
+                <div class="param-name">$query_string</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The INSERT or UPDATE query containing one positional marker or one unique named marker.
-A named marker may occur in multiple positions.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The INSERT or UPDATE query containing one positional marker or one unique named marker.
+A named marker may occur in multiple positions.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $stream
-            </td>
-            <td>
-                by value
+                <div class="param-name">$stream</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">resource</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>An open readable stream. Reading starts at its current position.
-The caller retains ownership and must close it. A seekable stream is restored to its initial position.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>An open readable stream. Reading starts at its current position.
+The caller retains ownership and must close it. A seekable stream is restored to its initial position.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $type
-            </td>
-            <td>
-                by value
+                <div class="param-name">$type</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">int</code>
-            </td>
-            <td>
-                self::DB_AS_IS
-            </td>
-            <td class="description_column">
-                <p>DB_AS_IS selects a binary BLOB; DB_STRING selects UTF-8 text.
-For PostgreSQL this method writes a large object and stores its OID in the target column.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">self::DB_AS_IS</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>DB_AS_IS selects a binary BLOB; DB_STRING selects UTF-8 text.
+For PostgreSQL this method writes a large object and stores its OID in the target column.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -12604,7 +12497,7 @@ It might throw an exception if a stream is invalid or a read/write operation fai
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1158'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#1208'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -12658,29 +12551,25 @@ It might throw an exception if a stream is invalid or a read/write operation fai
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $stream
-            </td>
-            <td>
-                by value
+                <div class="param-name">$stream</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">resource</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The open input stream to inspect.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The open input stream to inspect.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -12716,7 +12605,7 @@ It might throw an exception if a stream is invalid or a read/write operation fai
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2598'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2667'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -12763,47 +12652,47 @@ Ordinary SQL is logged exactly as supplied by the application.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $action
-            </td>
-            <td>
-                by value
+                <div class="param-name">$action</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">callable</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The native query operation to execute.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The native query operation to execute.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $values
-            </td>
-            <td>
-                by value
+                <div class="param-name">$values</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array</code>
-            </td>
-            <td>
-                []
-            </td>
-            <td class="description_column">
-                <p>The bind values used only to derive parameter type names for the log.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">[]</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The bind values used only to derive parameter type names for the log.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -12845,7 +12734,7 @@ Ordinary SQL is logged exactly as supplied by the application.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3095'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#3164'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -12891,29 +12780,25 @@ to switch CURRENT_SCHEMA. PostgreSQL keeps its database for the lifetime of a co
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $db_name
-            </td>
-            <td>
-                by value
+                <div class="param-name">$db_name</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The database name, or the current schema name in the Oracle implementation.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The database name, or the current schema name in the Oracle implementation.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -12955,7 +12840,7 @@ to switch CURRENT_SCHEMA. PostgreSQL keeps its database for the lifetime of a co
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#937'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#987'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -12995,47 +12880,42 @@ to switch CURRENT_SCHEMA. PostgreSQL keeps its database for the lifetime of a co
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $stream
-            </td>
-            <td>
-                by value
+                <div class="param-name">$stream</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">resource</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The open writable output stream.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The open writable output stream.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $data
-            </td>
-            <td>
-                by value
+                <div class="param-name">$data</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The bytes to write.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The bytes to write.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -13079,7 +12959,7 @@ to switch CURRENT_SCHEMA. PostgreSQL keeps its database for the lifetime of a co
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2710'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2779'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
   
 
@@ -13125,65 +13005,64 @@ characters and incomplete final sequences. Reads that make no progress cause an 
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $source
-            </td>
-            <td>
-                by value
+                <div class="param-name">$source</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">(string | resource)</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The source string or open readable stream. A seekable stream starts and finishes at its current position.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The source string or open readable stream. A seekable stream starts and finishes at its current position.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $write
-            </td>
-            <td>
-                by value
+                <div class="param-name">$write</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">callable</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The callback accepting one nonempty string chunk and writing or processing it.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The callback accepting one nonempty string chunk and writing or processing it.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $utf8
-            </td>
-            <td>
-                by value
+                <div class="param-name">$utf8</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">bool</code>
-            </td>
-            <td>
-                false
-            </td>
-            <td class="description_column">
-                <p>True validates UTF-8 and preserves complete character boundaries between chunks.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">false</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>True validates UTF-8 and preserves complete character boundaries between chunks.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -13226,15 +13105,17 @@ The writer callback may also propagate an exception.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2633'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
+  <a href='source-src.SmartFactory.DatabaseWorkers.DBWorker.php.html#2702'>src/SmartFactory/DatabaseWorkers/DBWorker.php</a>
   </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

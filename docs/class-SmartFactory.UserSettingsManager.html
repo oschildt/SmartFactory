@@ -721,65 +721,59 @@ table identifies the existing owner and provides the aggregate lock for all user
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $worker
-            </td>
-            <td>
-                by value
+                <div class="param-name">$worker</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type"><a href="class-SmartFactory.DatabaseWorkers.DBWorker.html">DBWorker</a></code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The worker providing database-specific date formatting.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The worker providing database-specific date formatting.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $value
-            </td>
-            <td>
-                by value
+                <div class="param-name">$value</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">mixed</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A scalar, NULL or date/time object accepted by the configured field.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A scalar, NULL or date/time object accepted by the configured field.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $type
-            </td>
-            <td>
-                by value
+                <div class="param-name">$type</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">int</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The configured DBWorker field type.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The configured DBWorker field type.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -823,7 +817,7 @@ table identifies the existing owner and provides the aggregate lock for all user
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.UserSettingsManager.php.html#466'>src/SmartFactory/UserSettingsManager.php</a>
+  <a href='source-src.SmartFactory.UserSettingsManager.php.html#484'>src/SmartFactory/UserSettingsManager.php</a>
   </div>
   
 
@@ -888,7 +882,7 @@ table identifies the existing owner and provides the aggregate lock for all user
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.UserSettingsManager.php.html#654'>src/SmartFactory/UserSettingsManager.php</a>
+  <a href='source-src.SmartFactory.UserSettingsManager.php.html#672'>src/SmartFactory/UserSettingsManager.php</a>
   </div>
   
 
@@ -928,40 +922,53 @@ table identifies the existing owner and provides the aggregate lock for all user
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $parameters
-            </td>
-            <td>
-                by value
+                <div class="param-name">$parameters</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array{
     dbworker: <a href="class-SmartFactory.DatabaseWorkers.DBWorker.html">DBWorker</a>,
-    settings_tables: array&lt;string, array&lt;string, int&gt;&gt;,
-    multichoice_tables?: array&lt;string, array&lt;string, int&gt;&gt;,
-    identity_fields?: array&lt;string, string&gt;,
-    no_own_transaction?: bool
+    settings_tables: non-empty-array&lt;string, array&lt;string, int&gt;&gt;,
+    multichoice_tables?: (array&lt;string, array&lt;string, int&gt;&gt; | null),
+    identity_fields?: (array&lt;string, string&gt; | null),
+    no_own_transaction?: mixed,
+    ...&lt;array-key, mixed&gt;
 }</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Maps tables to ordered field/type definitions. The first field is the user key.
-Scalar tables need at least one setting field; multichoice tables need exactly two
-fields. The first scalar table must contain the existing owner row. identity_fields
-identifies generated keys, for example ["users" =&gt; "id"]. Multichoice tables support
-scalar, numeric and date values; each parameter is addressed by its table name.
-Set no_own_transaction to require an existing caller-managed transaction.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Database storage settings. Field definitions map ordered column names to DBWorker::DB_* type constants.
+Use distinct table names for scalar and multichoice settings.</p>
+<ul>
+<li>
+<p>$parameters["dbworker"] - the database worker used to load and save user settings.</p>
+</li>
+<li>
+<p>$parameters["settings_tables"] - the ordered map of tables for scalar settings. Each field map starts with the user key and
+includes at least one settings column. The first table must already contain the owner row.</p>
+</li>
+<li>
+<p>$parameters["multichoice_tables"] - an optional map of tables with exactly two ordered fields, the user key followed by the value.
+The value supports DB_AS_IS, DB_NUMBER, DB_STRING, DB_DATE and DB_DATETIME. Each multichoice setting is addressed
+by its table name. Defaults to an empty array.</p>
+</li>
+<li>
+<p>$parameters["identity_fields"] - the optional map of scalar settings tables to their generated user key columns, for example
+["users" =&gt; "id"]. Each key column must be the first field in its table definition. Defaults to an empty array.</p>
+</li>
+<li>
+<p>$parameters["no_own_transaction"] - a truthy value requires an existing caller-managed transaction using READ COMMITTED.
+Defaults to false, so the manager can start its own transaction when needed.</p>
+</li>
+</ul>
 <p>Example:</p>
 <pre><code class="language-php"><span class="php-var">$instance</span>-&gt;init([
     <span class="php-quote">&quot;dbworker&quot;</span> =&gt; app_dbworker(),
@@ -1011,7 +1018,9 @@ Set no_own_transaction to require an existing caller-managed transaction.</p>
             <span class="php-quote">&quot;color&quot;</span> =&gt; DBWorker::DB_STRING
         ]
     ]
-]);</code></pre>
+]);</code></pre></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1060,7 +1069,7 @@ Set no_own_transaction to require an existing caller-managed transaction.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.UserSettingsManager.php.html#161'>src/SmartFactory/UserSettingsManager.php</a>
+  <a href='source-src.SmartFactory.UserSettingsManager.php.html#179'>src/SmartFactory/UserSettingsManager.php</a>
   </div>
   
 
@@ -1100,29 +1109,25 @@ Set no_own_transaction to require an existing caller-managed transaction.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $name
-            </td>
-            <td>
-                by value
+                <div class="param-name">$name</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The canonical parameter name.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The canonical parameter name.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1163,7 +1168,7 @@ Set no_own_transaction to require an existing caller-managed transaction.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.UserSettingsManager.php.html#312'>src/SmartFactory/UserSettingsManager.php</a>
+  <a href='source-src.SmartFactory.UserSettingsManager.php.html#330'>src/SmartFactory/UserSettingsManager.php</a>
   </div>
   
 
@@ -1203,29 +1208,25 @@ Set no_own_transaction to require an existing caller-managed transaction.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $data
-            </td>
-            <td>
-                by reference
+                <div class="param-name">$data</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
                 <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Receives the user's complete settings after successful reading.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Receives the user's complete settings after successful reading.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1274,7 +1275,7 @@ Set no_own_transaction to require an existing caller-managed transaction.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.UserSettingsManager.php.html#439'>src/SmartFactory/UserSettingsManager.php</a>
+  <a href='source-src.SmartFactory.UserSettingsManager.php.html#457'>src/SmartFactory/UserSettingsManager.php</a>
   </div>
   
 
@@ -1314,29 +1315,25 @@ Set no_own_transaction to require an existing caller-managed transaction.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $name
-            </td>
-            <td>
-                by value
+                <div class="param-name">$name</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A qualified column name, unambiguous short name or multichoice table name.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A qualified column name, unambiguous short name or multichoice table name.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1385,7 +1382,7 @@ Set no_own_transaction to require an existing caller-managed transaction.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.UserSettingsManager.php.html#292'>src/SmartFactory/UserSettingsManager.php</a>
+  <a href='source-src.SmartFactory.UserSettingsManager.php.html#310'>src/SmartFactory/UserSettingsManager.php</a>
   </div>
   
 
@@ -1425,29 +1422,25 @@ Set no_own_transaction to require an existing caller-managed transaction.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $worker
-            </td>
-            <td>
-                by value
+                <div class="param-name">$worker</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type"><a href="class-SmartFactory.DatabaseWorkers.DBWorker.html">DBWorker</a></code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A connected worker with isolated statement state.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A connected worker with isolated statement state.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1497,7 +1490,7 @@ Missing scalar rows contribute no parameters; empty multichoice tables contribut
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.UserSettingsManager.php.html#378'>src/SmartFactory/UserSettingsManager.php</a>
+  <a href='source-src.SmartFactory.UserSettingsManager.php.html#396'>src/SmartFactory/UserSettingsManager.php</a>
   </div>
   
 
@@ -1537,65 +1530,59 @@ Missing scalar rows contribute no parameters; empty multichoice tables contribut
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $worker
-            </td>
-            <td>
-                by value
+                <div class="param-name">$worker</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type"><a href="class-SmartFactory.DatabaseWorkers.DBWorker.html">DBWorker</a></code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The worker inside the aggregate's transaction and user lock.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The worker inside the aggregate's transaction and user lock.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $table
-            </td>
-            <td>
-                by value
+                <div class="param-name">$table</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The configured multichoice table name.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The configured multichoice table name.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $values
-            </td>
-            <td>
-                by value
+                <div class="param-name">$values</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array&lt;array-key, (scalar | \DateTimeInterface | null)&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The complete desired choice list, including valid zero and NULL values.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The complete desired choice list, including valid zero and NULL values.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1639,7 +1626,7 @@ Missing scalar rows contribute no parameters; empty multichoice tables contribut
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.UserSettingsManager.php.html#508'>src/SmartFactory/UserSettingsManager.php</a>
+  <a href='source-src.SmartFactory.UserSettingsManager.php.html#526'>src/SmartFactory/UserSettingsManager.php</a>
   </div>
   
 
@@ -1679,29 +1666,25 @@ Missing scalar rows contribute no parameters; empty multichoice tables contribut
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $data
-            </td>
-            <td>
-                by reference
+                <div class="param-name">$data</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
                 <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The local snapshot, replaced with freshly read database values after success.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The local snapshot, replaced with freshly read database values after success.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1757,7 +1740,7 @@ External transactions must be rolled back by their caller after a failure.</p></
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.UserSettingsManager.php.html#572'>src/SmartFactory/UserSettingsManager.php</a>
+  <a href='source-src.SmartFactory.UserSettingsManager.php.html#590'>src/SmartFactory/UserSettingsManager.php</a>
   </div>
   
 
@@ -1797,29 +1780,25 @@ External transactions must be rolled back by their caller after a failure.</p></
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $user_id
-            </td>
-            <td>
-                by value
+                <div class="param-name">$user_id</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">(int | null)</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The user identifier, including zero, or NULL to clear the selection.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The user identifier, including zero, or NULL to clear the selection.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1856,7 +1835,7 @@ Selecting the same user preserves current edits.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.UserSettingsManager.php.html#637'>src/SmartFactory/UserSettingsManager.php</a>
+  <a href='source-src.SmartFactory.UserSettingsManager.php.html#655'>src/SmartFactory/UserSettingsManager.php</a>
   </div>
   
 
@@ -1896,47 +1875,42 @@ Selecting the same user preserves current edits.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $name
-            </td>
-            <td>
-                by value
+                <div class="param-name">$name</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The canonical parameter name.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The canonical parameter name.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $value
-            </td>
-            <td>
-                by value
+                <div class="param-name">$value</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">mixed</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A scalar setting value or an array of scalar/date multichoice values.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A scalar setting value or an array of scalar/date multichoice values.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1986,7 +1960,7 @@ or a multichoice entry is neither scalar, NULL nor an accepted date object.</p><
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.UserSettingsManager.php.html#335'>src/SmartFactory/UserSettingsManager.php</a>
+  <a href='source-src.SmartFactory.UserSettingsManager.php.html#353'>src/SmartFactory/UserSettingsManager.php</a>
   </div>
   
 
@@ -2059,7 +2033,7 @@ or a multichoice entry is neither scalar, NULL nor an accepted date object.</p><
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.UserSettingsManager.php.html#267'>src/SmartFactory/UserSettingsManager.php</a>
+  <a href='source-src.SmartFactory.UserSettingsManager.php.html#285'>src/SmartFactory/UserSettingsManager.php</a>
   </div>
   
 
@@ -2099,47 +2073,42 @@ or a multichoice entry is neither scalar, NULL nor an accepted date object.</p><
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $tables
-            </td>
-            <td>
-                by value
+                <div class="param-name">$tables</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array&lt;string, array&lt;string, int&gt;&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The scalar or multichoice table definitions.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The scalar or multichoice table definitions.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $multichoice
-            </td>
-            <td>
-                by value
+                <div class="param-name">$multichoice</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">bool</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Whether each definition must have exactly one user key and one scalar value field.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Whether each definition must have exactly one user key and one scalar value field.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -2183,15 +2152,17 @@ or a multichoice entry is neither scalar, NULL nor an accepted date object.</p><
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.UserSettingsManager.php.html#230'>src/SmartFactory/UserSettingsManager.php</a>
+  <a href='source-src.SmartFactory.UserSettingsManager.php.html#248'>src/SmartFactory/UserSettingsManager.php</a>
   </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

@@ -293,29 +293,25 @@ Later accesses through the same manager reuse it, independently of other shards'
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $shard_name
-            </td>
-            <td>
-                by value
+                <div class="param-name">$shard_name</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The name of the shard.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The name of the shard.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -359,7 +355,7 @@ Later accesses through the same manager reuse it, independently of other shards'
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.Interfaces.IShardManager.php.html#94'>src/SmartFactory/Interfaces/IShardManager.php</a>
+  <a href='source-src.SmartFactory.Interfaces.IShardManager.php.html#155'>src/SmartFactory/Interfaces/IShardManager.php</a>
   </div>
   
 
@@ -399,32 +395,39 @@ Later accesses through the same manager reuse it, independently of other shards'
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $parameters
+                <div class="param-name">$parameters</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
-                by value
-            </td>
-            <td>
-                <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
+                <code class="php-type">array{
+    pin_shard_to_user_session?: mixed,
+    user_identificator_getter?: (callable(): (string | int | null) | null),
+    ...&lt;array-key, mixed&gt;
+}</code>
                 
-            </td>
-            <td class="description_column">
-                <p>Implementation-specific settings. The standard manager accepts the boolean
-pin_shard_to_user_session (default false) and an optional zero-argument callable
-user_identificator_getter returning a string, int or null. A nonempty string or
-integer supplies the identity; null or an empty string uses the IP/User-Agent fallback.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Client-affinity settings supported by the standard shard manager.</p>
+<ul>
+<li>
+<p>$parameters["pin_shard_to_user_session"] - a nonempty value enables deterministic shard selection for each client. Defaults to false.</p>
+</li>
+<li>
+<p>$parameters["user_identificator_getter"] - a callback invoked without arguments when randomDBShard() is called with affinity enabled.
+A nonempty string or an integer identifies the client. A null or empty string result uses the IP/User-Agent
+fingerprint. The callback defaults to null on each initialization.</p>
+</li>
+</ul></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -473,7 +476,7 @@ integer supplies the identity; null or an empty string uses the IP/User-Agent fa
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.Interfaces.IShardManager.php.html#38'>src/SmartFactory/Interfaces/IShardManager.php</a>
+  <a href='source-src.SmartFactory.Interfaces.IShardManager.php.html#45'>src/SmartFactory/Interfaces/IShardManager.php</a>
   </div>
   
 
@@ -513,29 +516,25 @@ integer supplies the identity; null or an empty string uses the IP/User-Agent fa
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $load_balancing_group
-            </td>
-            <td>
-                by value
+                <div class="param-name">$load_balancing_group</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The name of a nonempty registered load-balancing group.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The name of a nonempty registered load-balancing group.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -585,7 +584,7 @@ client identity is unavailable or invalid.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.Interfaces.IShardManager.php.html#114'>src/SmartFactory/Interfaces/IShardManager.php</a>
+  <a href='source-src.SmartFactory.Interfaces.IShardManager.php.html#175'>src/SmartFactory/Interfaces/IShardManager.php</a>
   </div>
   
 
@@ -625,89 +624,165 @@ client identity is unavailable or invalid.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $shard_name
-            </td>
-            <td>
-                by value
+                <div class="param-name">$shard_name</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The nonempty unique shard name, including the valid name "0".</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The nonempty unique shard name, including the valid name "0".</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $parameters
+                <div class="param-name">$parameters</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
-                by value
-            </td>
-            <td>
-                <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
+                <code class="php-type">array{
+    db_type: non-empty-string,
+    db_server?: (scalar | \Stringable | null),
+    db_port?: (scalar | \Stringable | null),
+    connection_string?: (scalar | \Stringable | null),
+    db_name?: (scalar | \Stringable | null),
+    db_user?: (scalar | \Stringable | null),
+    db_password?: (scalar | \Stringable | null),
+    db_schema?: (scalar | \Stringable | null),
+    default_isolation_level?: string,
+    isolation_level?: (scalar | \Stringable | null),
+    autoconnect?: mixed,
+    read_only?: mixed,
+    connect_timeout?: (scalar | null),
+    read_timeout?: (scalar | null),
+    query_timeout?: (scalar | null),
+    encrypt?: mixed,
+    trust_server_certificate?: mixed,
+    save_records_explicit_identity?: mixed,
+    auto_returning?: mixed,
+    query_logger?: (
+        callable(
+            array{
+                sql: string,
+                duration_ms: (int | float),
+                parameter_types: array&lt;array-key, string&gt;,
+                failed: bool
+            }
+        ): mixed
+        | null
+    ),
+    ...&lt;string, mixed&gt;
+}</code>
                 
-            </td>
-            <td class="description_column">
-                <p>The connection parameters to the shard as an associative array in the form key =&gt; value:</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Connection settings forwarded to \SmartFactory\dbworker() when the shard is first accessed.
+Registration stores the settings and defers connection validation until worker creation.
+Additional string keys are forwarded to the driver.</p>
 <ul>
 <li>
-<p>$parameters["db_type"] - database driver (MySQL, MSSQL, PostgreSQL or Oracle)</p>
+<p>$parameters["db_type"] - the driver name used by dbworker(), such as MySQL, MSSQL, PostgreSQL or Oracle.
+A custom name must resolve to a registered DBWorker subclass.</p>
 </li>
 <li>
-<p>$parameters["db_server"] - server address</p>
+<p>$parameters["db_server"] - the server address. Oracle also accepts an Easy Connect or TNS descriptor.</p>
 </li>
 <li>
-<p>$parameters["db_name"] - database name</p>
+<p>$parameters["db_port"] - the optional TCP port. After string conversion it must contain digits for a port from 1 to 65535.
+An empty string or null clears the explicit port.</p>
 </li>
 <li>
-<p>$parameters["db_user"] - user name</p>
+<p>$parameters["connection_string"] - a complete Oracle Easy Connect or TNS descriptor that takes precedence over db_server.</p>
 </li>
 <li>
-<p>$parameters["db_password"] - user password</p>
+<p>$parameters["db_name"] - the database name or Oracle service name.</p>
 </li>
 <li>
-<p>$parameters["autoconnect"] - true if the connection should be established automatically
-upon creation.</p>
+<p>$parameters["db_user"] - the database user name.</p>
 </li>
 <li>
-<p>$parameters["read_only"] - this parameter sets the connection to the read only mode.</p>
+<p>$parameters["db_password"] - the database password. An empty password is allowed.</p>
 </li>
-</ul>
+<li>
+<p>$parameters["db_schema"] - the schema name, interpreted by the selected driver.</p>
+</li>
+<li>
+<p>$parameters["default_isolation_level"] - the default for start_transaction() when its level is omitted or null. Accepts
+READ COMMITTED, REPEATABLE READ and SERIALIZABLE, ignoring case and surrounding whitespace.
+The initial default is READ COMMITTED.</p>
+</li>
+<li>
+<p>$parameters["isolation_level"] - the driver-specific connection isolation level. Supported values depend on the driver.</p>
+</li>
+<li>
+<p>$parameters["autoconnect"] - a nonempty value opens the connection when the shard's worker is first created.</p>
+</li>
+<li>
+<p>$parameters["read_only"] - a truthy value requests the driver's supported read-only behavior.</p>
+</li>
+<li>
+<p>$parameters["connect_timeout"] - the connection timeout in seconds, where supported.</p>
+</li>
+<li>
+<p>$parameters["read_timeout"] - the read timeout in seconds for MySQL.</p>
+</li>
+<li>
+<p>$parameters["query_timeout"] - the query or call timeout in seconds, where supported.</p>
+</li>
+<li>
+<p>$parameters["encrypt"] - a truthy value enables the MSSQL driver's TLS encryption option.</p>
+</li>
+<li>
+<p>$parameters["trust_server_certificate"] - a truthy value sets the MSSQL driver to trust the server certificate.</p>
+</li>
+<li>
+<p>$parameters["save_records_explicit_identity"] - a truthy value enables explicit identity handling in MySQL and MSSQL save_records().</p>
+</li>
+<li>
+<p>$parameters["auto_returning"] - controls Oracle automatic identity retrieval. Defaults to true, and only false disables it.</p>
+</li>
+<li>
+<p>$parameters["query_logger"] - an optional callback receiving the SQL template, duration in milliseconds, bind parameter type
+names and a failure flag. The callback's return value is ignored.</p>
+</li>
+</ul></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $load_balancing_group
-            </td>
-            <td>
-                by value
+                <div class="param-name">$load_balancing_group</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
-                &quot;&quot;
-            </td>
-            <td class="description_column">
-                <p>The optional group name used by randomDBShard().</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">&quot;&quot;</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The optional group name used by randomDBShard().</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -751,15 +826,17 @@ upon creation.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.Interfaces.IShardManager.php.html#75'>src/SmartFactory/Interfaces/IShardManager.php</a>
+  <a href='source-src.SmartFactory.Interfaces.IShardManager.php.html#136'>src/SmartFactory/Interfaces/IShardManager.php</a>
   </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

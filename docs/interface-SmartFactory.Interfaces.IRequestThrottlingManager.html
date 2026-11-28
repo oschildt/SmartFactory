@@ -395,7 +395,7 @@ need to implement history reading, persistence and atomic execution.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.Interfaces.IRequestThrottlingManager.php.html#67'>src/SmartFactory/Interfaces/IRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.Interfaces.IRequestThrottlingManager.php.html#72'>src/SmartFactory/Interfaces/IRequestThrottlingManager.php</a>
   </div>
   
 
@@ -435,20 +435,15 @@ need to implement history reading, persistence and atomic execution.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $parameters
-            </td>
-            <td>
-                by value
+                <div class="param-name">$parameters</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array{
@@ -457,16 +452,21 @@ need to implement history reading, persistence and atomic execution.</p>
             0: positive-int,
             1: positive-int
         }
-    &gt;
+    &gt;,
+    ...&lt;array-key, mixed&gt;
 }</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The limits, using positive integer counts and periods in seconds. Omission selects
-DEFAULT_LIMITS; an empty list disables admission limits. Implementations may require
-additional entries for their storage connection or file path.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Rolling-window policy settings. Implementations may require additional storage options,
+such as a connection or file path.</p>
+<ul>
+<li>$parameters["limits"] - a list of [maximum request count, window in seconds] pairs, each containing two positive integers.
+Omitting the key uses DEFAULT_LIMITS. An empty list disables rate limiting.</li>
+</ul></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -520,7 +520,7 @@ additional entries for their storage connection or file path.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.Interfaces.IRequestThrottlingManager.php.html#57'>src/SmartFactory/Interfaces/IRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.Interfaces.IRequestThrottlingManager.php.html#62'>src/SmartFactory/Interfaces/IRequestThrottlingManager.php</a>
   </div>
   
 
@@ -560,30 +560,26 @@ additional entries for their storage connection or file path.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $key
-            </td>
-            <td>
-                by value
+                <div class="param-name">$key</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A nonempty opaque identity, such as a normalized IP address, user ID, API-key identifier
-or one shared key for a global budget. The same key shares limits across API actions.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A nonempty opaque identity, such as a normalized IP address, user ID, API-key identifier
+or one shared key for a global budget. The same key shares limits across API actions.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -639,15 +635,17 @@ A rejection must not change request history.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.Interfaces.IRequestThrottlingManager.php.html#92'>src/SmartFactory/Interfaces/IRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.Interfaces.IRequestThrottlingManager.php.html#97'>src/SmartFactory/Interfaces/IRequestThrottlingManager.php</a>
   </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

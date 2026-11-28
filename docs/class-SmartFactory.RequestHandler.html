@@ -943,7 +943,7 @@ the query separately. Original encoding preserves plus signs and encoded slashes
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#552'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#560'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -983,47 +983,42 @@ the query separately. Original encoding preserves plus signs and encoded slashes
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $header
-            </td>
-            <td>
-                by value
+                <div class="param-name">$header</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A nonempty HTTP field name consisting of token characters.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A nonempty HTTP field name consisting of token characters.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $value
-            </td>
-            <td>
-                by value
+                <div class="param-name">$value</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The field value, without control characters other than horizontal tabs.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The field value, without control characters other than horizontal tabs.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1067,7 +1062,7 @@ the query separately. Original encoding preserves plus signs and encoded slashes
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#438'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#446'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -1150,7 +1145,7 @@ the query separately. Original encoding preserves plus signs and encoded slashes
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#232'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#240'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -1237,7 +1232,7 @@ Integer zero and the string "0" are valid user identifiers and share the same bu
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#193'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#201'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -1307,7 +1302,7 @@ Integer zero and the string "0" are valid user identifiers and share the same bu
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#168'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#176'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -1397,7 +1392,7 @@ a hook or exception reporting has already selected an error status.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#663'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#671'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -1437,35 +1432,40 @@ a hook or exception reporting has already selected an error status.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $parameters
-            </td>
-            <td>
-                by value
+                <div class="param-name">$parameters</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array{
     throttling_manager?: (<a href="interface-SmartFactory.Interfaces.IRequestThrottlingManager.html">IRequestThrottlingManager</a> | null),
-    user_identificator_getter?: (callable(): (string | int | null) | null)
+    user_identificator_getter?: (callable(): (string | int | null) | null),
+    ...&lt;array-key, mixed&gt;
 }</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The manager to install, or null to disable throttling. Omission preserves the current manager.
-The optional zero-argument getter supplies a string, integer or null at request time.
-Omission preserves the current getter; null removes it. Empty identity results fall back to IP.
-Additional parameters are reserved for subclasses.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Request-handler dependencies. Subclasses or other implementations may accept additional settings.</p>
+<ul>
+<li>
+<p>$parameters["throttling_manager"] - the initialized request-throttling manager. Null disables throttling.
+Omission preserves the current manager.</p>
+</li>
+<li>
+<p>$parameters["user_identificator_getter"] - a callback invoked without arguments for each throttled request. A nonempty string or
+integer returned by the callback identifies the user. Null or an empty string falls back to the peer IP address.
+Omitting the key preserves the current callback. Supplying null removes it.</p>
+</li>
+</ul></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1478,7 +1478,7 @@ Additional parameters are reserved for subclasses.</p>
   <div class="item_list">
   <code class="php-type">void</code><br>
   
-  <div class="item_description"><p>Updates the supplied manager; initialization remains optional for unthrottled handlers.</p></div>
+  <div class="item_description"><p>Updates the supplied dependencies. Initialization remains optional for unthrottled handlers.</p></div>
   
   </div>
   
@@ -1515,7 +1515,7 @@ or user_identificator_getter is neither callable nor null. Validation precedes m
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#120'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#128'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -1593,7 +1593,7 @@ or user_identificator_getter is neither callable nor null. Validation precedes m
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#537'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#545'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -1674,7 +1674,7 @@ so they cannot replace an earlier action failure.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#588'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#596'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -1753,7 +1753,7 @@ Once this hook starts, postprocessRequest() runs even if this hook or the action
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#568'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#576'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -1832,7 +1832,7 @@ action, a string action from $_REQUEST is used, including when REQUEST_URI is ab
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#292'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#300'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -1905,7 +1905,7 @@ action, a string action from $_REQUEST is used, including when REQUEST_URI is ab
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#351'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#359'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -1945,29 +1945,25 @@ action, a string action from $_REQUEST is used, including when REQUEST_URI is ab
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $exception
-            </td>
-            <td>
-                by value
+                <div class="param-name">$exception</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">\Throwable</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A structured client error, an error collection or an unexpected system failure.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A structured client error, an error collection or an unexpected system failure.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -2013,7 +2009,7 @@ An existing higher error status is retained.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#608'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#616'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -2084,7 +2080,7 @@ Messages already queued by the application are retained until response assembly 
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#268'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#276'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -2163,7 +2159,7 @@ Fallbacks must not invoke message hooks or serialize application values again.</
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#514'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#522'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -2236,7 +2232,7 @@ Fallbacks must not invoke message hooks or serialize application values again.</
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#498'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#506'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -2314,7 +2310,7 @@ Fallbacks must not invoke message hooks or serialize application values again.</
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#470'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#478'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -2354,29 +2350,25 @@ Fallbacks must not invoke message hooks or serialize application values again.</
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $throttling_manager
-            </td>
-            <td>
-                by value
+                <div class="param-name">$throttling_manager</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">(<a href="interface-SmartFactory.Interfaces.IRequestThrottlingManager.html">IRequestThrottlingManager</a> | null)</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The initialized service, or null to disable throttling.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The initialized service, or null to disable throttling.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -2417,7 +2409,7 @@ Fallbacks must not invoke message hooks or serialize application values again.</
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#155'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#163'>src/SmartFactory/RequestHandler.php</a>
   </div>
   
 
@@ -2457,48 +2449,48 @@ Fallbacks must not invoke message hooks or serialize application values again.</
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $expected_type
-            </td>
-            <td>
-                by value
+                <div class="param-name">$expected_type</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The required type/subtype, compared without regard to case.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The required type/subtype, compared without regard to case.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $charset
-            </td>
-            <td>
-                by value
+                <div class="param-name">$charset</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">(string | null)</code>
-            </td>
-            <td>
-                null
-            </td>
-            <td class="description_column">
-                <p>The permitted charset when explicitly supplied; null leaves encoding selection to the parser.
-A missing charset is accepted in either case.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">null</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The permitted charset when explicitly supplied; null leaves encoding selection to the parser.
+A missing charset is accepted in either case.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -2542,15 +2534,17 @@ A missing charset is accepted in either case.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.RequestHandler.php.html#380'>src/SmartFactory/RequestHandler.php</a>
+  <a href='source-src.SmartFactory.RequestHandler.php.html#388'>src/SmartFactory/RequestHandler.php</a>
   </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

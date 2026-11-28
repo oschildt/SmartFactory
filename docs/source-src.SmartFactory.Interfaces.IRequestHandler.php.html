@@ -114,67 +114,76 @@
 <span class="source-line" id="line-19"><a class="line" id="19" href="#19">19:</a>     <span class="php-comment">/**</span></span>
 <span class="source-line" id="line-20"><a class="line" id="20" href="#20">20:</a> <span class="php-comment">     * Applies optional dependencies to the request handler.</span></span>
 <span class="source-line" id="line-21"><a class="line" id="21" href="#21">21:</a> <span class="php-comment">     *</span></span>
-<span class="source-line" id="line-22"><a class="line" id="22" href="#22">22:</a> <span class="php-comment">     * @param array{throttling_manager?: IRequestThrottlingManager|null, user_identificator_getter?: (callable(): (string|int|null))|null} $parameters</span></span>
-<span class="source-line" id="line-23"><a class="line" id="23" href="#23">23:</a> <span class="php-comment">     * An optional throttling manager. Null disables throttling; an omitted entry keeps the current manager.</span></span>
-<span class="source-line" id="line-24"><a class="line" id="24" href="#24">24:</a> <span class="php-comment">     * The optional zero-argument identity getter is evaluated on each throttled request; a nonempty</span></span>
-<span class="source-line" id="line-25"><a class="line" id="25" href="#25">25:</a> <span class="php-comment">     * string or integer identifies the user, while null or an empty string falls back to the peer IP.</span></span>
-<span class="source-line" id="line-26"><a class="line" id="26" href="#26">26:</a> <span class="php-comment">     * Omitted getter settings retain the current getter; null removes it.</span></span>
-<span class="source-line" id="line-27"><a class="line" id="27" href="#27">27:</a> <span class="php-comment">     * Implementations may support additional application parameters.</span></span>
+<span class="source-line" id="line-22"><a class="line" id="22" href="#22">22:</a> <span class="php-comment">     * @param array{</span></span>
+<span class="source-line" id="line-23"><a class="line" id="23" href="#23">23:</a> <span class="php-comment">     *     throttling_manager?: IRequestThrottlingManager|null,</span></span>
+<span class="source-line" id="line-24"><a class="line" id="24" href="#24">24:</a> <span class="php-comment">     *     user_identificator_getter?: (callable(): (string|int|null))|null,</span></span>
+<span class="source-line" id="line-25"><a class="line" id="25" href="#25">25:</a> <span class="php-comment">     *     ...&lt;array-key, mixed&gt;</span></span>
+<span class="source-line" id="line-26"><a class="line" id="26" href="#26">26:</a> <span class="php-comment">     * } $parameters</span></span>
+<span class="source-line" id="line-27"><a class="line" id="27" href="#27">27:</a> <span class="php-comment">     * Request-handler dependencies. Subclasses or other implementations may accept additional settings.</span></span>
 <span class="source-line" id="line-28"><a class="line" id="28" href="#28">28:</a> <span class="php-comment">     *</span></span>
-<span class="source-line" id="line-29"><a class="line" id="29" href="#29">29:</a> <span class="php-comment">     * @return void</span></span>
-<span class="source-line" id="line-30"><a class="line" id="30" href="#30">30:</a> <span class="php-comment">     * Updates the supplied dependencies without requiring initialization for unthrottled requests.</span></span>
+<span class="source-line" id="line-29"><a class="line" id="29" href="#29">29:</a> <span class="php-comment">     * - $parameters[&quot;throttling_manager&quot;] - the initialized request-throttling manager. Null disables throttling.</span></span>
+<span class="source-line" id="line-30"><a class="line" id="30" href="#30">30:</a> <span class="php-comment">     *   Omission preserves the current manager.</span></span>
 <span class="source-line" id="line-31"><a class="line" id="31" href="#31">31:</a> <span class="php-comment">     *</span></span>
-<span class="source-line" id="line-32"><a class="line" id="32" href="#32">32:</a> <span class="php-comment">     * @throws \InvalidArgumentException</span></span>
-<span class="source-line" id="line-33"><a class="line" id="33" href="#33">33:</a> <span class="php-comment">     * If throttling_manager is neither null nor an IRequestThrottlingManager implementation,</span></span>
-<span class="source-line" id="line-34"><a class="line" id="34" href="#34">34:</a> <span class="php-comment">     * or user_identificator_getter is neither callable nor null.</span></span>
+<span class="source-line" id="line-32"><a class="line" id="32" href="#32">32:</a> <span class="php-comment">     * - $parameters[&quot;user_identificator_getter&quot;] - a callback invoked without arguments for each throttled request. A nonempty string or</span></span>
+<span class="source-line" id="line-33"><a class="line" id="33" href="#33">33:</a> <span class="php-comment">     *   integer returned by the callback identifies the user. Null or an empty string falls back to the peer IP address.</span></span>
+<span class="source-line" id="line-34"><a class="line" id="34" href="#34">34:</a> <span class="php-comment">     *   Omitting the key preserves the current callback. Supplying null removes it.</span></span>
 <span class="source-line" id="line-35"><a class="line" id="35" href="#35">35:</a> <span class="php-comment">     *</span></span>
-<span class="source-line" id="line-36"><a class="line" id="36" href="#36">36:</a> <span class="php-comment">     * @author Oleg Schildt</span></span>
-<span class="source-line" id="line-37"><a class="line" id="37" href="#37">37:</a> <span class="php-comment">     */</span></span>
-<span class="source-line" id="line-38"><a class="line" id="38" href="#38">38:</a>     <span class="php-keyword1">public</span> <span class="php-keyword1">function</span> init(<span class="php-keyword1">array</span> <span class="php-var">$parameters</span>): <span class="php-keyword1">void</span>;</span>
-<span class="source-line" id="line-39"><a class="line" id="39" href="#39">39:</a> </span>
-<span class="source-line" id="line-40"><a class="line" id="40" href="#40">40:</a>     <span class="php-comment">/**</span></span>
-<span class="source-line" id="line-41"><a class="line" id="41" href="#41">41:</a> <span class="php-comment">     * Assigns the already initialized service that limits incoming requests.</span></span>
+<span class="source-line" id="line-36"><a class="line" id="36" href="#36">36:</a> <span class="php-comment">     * @return void</span></span>
+<span class="source-line" id="line-37"><a class="line" id="37" href="#37">37:</a> <span class="php-comment">     * Updates the supplied dependencies without requiring initialization for unthrottled requests.</span></span>
+<span class="source-line" id="line-38"><a class="line" id="38" href="#38">38:</a> <span class="php-comment">     *</span></span>
+<span class="source-line" id="line-39"><a class="line" id="39" href="#39">39:</a> <span class="php-comment">     * @throws \InvalidArgumentException</span></span>
+<span class="source-line" id="line-40"><a class="line" id="40" href="#40">40:</a> <span class="php-comment">     * If throttling_manager is neither null nor an IRequestThrottlingManager implementation,</span></span>
+<span class="source-line" id="line-41"><a class="line" id="41" href="#41">41:</a> <span class="php-comment">     * or user_identificator_getter is neither callable nor null.</span></span>
 <span class="source-line" id="line-42"><a class="line" id="42" href="#42">42:</a> <span class="php-comment">     *</span></span>
-<span class="source-line" id="line-43"><a class="line" id="43" href="#43">43:</a> <span class="php-comment">     * @param IRequestThrottlingManager|null $throttling_manager</span></span>
-<span class="source-line" id="line-44"><a class="line" id="44" href="#44">44:</a> <span class="php-comment">     * The throttling service, or null to disable throttling.</span></span>
-<span class="source-line" id="line-45"><a class="line" id="45" href="#45">45:</a> <span class="php-comment">     *</span></span>
-<span class="source-line" id="line-46"><a class="line" id="46" href="#46">46:</a> <span class="php-comment">     * @return void</span></span>
-<span class="source-line" id="line-47"><a class="line" id="47" href="#47">47:</a> <span class="php-comment">     * Replaces the manager without reinitializing it or clearing its shared request history.</span></span>
-<span class="source-line" id="line-48"><a class="line" id="48" href="#48">48:</a> <span class="php-comment">     *</span></span>
-<span class="source-line" id="line-49"><a class="line" id="49" href="#49">49:</a> <span class="php-comment">     * @author Oleg Schildt</span></span>
-<span class="source-line" id="line-50"><a class="line" id="50" href="#50">50:</a> <span class="php-comment">     */</span></span>
-<span class="source-line" id="line-51"><a class="line" id="51" href="#51">51:</a>     <span class="php-keyword1">public</span> <span class="php-keyword1">function</span> setRequestThrottlingManager(?IRequestThrottlingManager <span class="php-var">$throttling_manager</span>): <span class="php-keyword1">void</span>;</span>
-<span class="source-line" id="line-52"><a class="line" id="52" href="#52">52:</a> </span>
-<span class="source-line" id="line-53"><a class="line" id="53" href="#53">53:</a>     <span class="php-comment">/**</span></span>
-<span class="source-line" id="line-54"><a class="line" id="54" href="#54">54:</a> <span class="php-comment">     * Retrieves the service currently used to limit incoming requests.</span></span>
+<span class="source-line" id="line-43"><a class="line" id="43" href="#43">43:</a> <span class="php-comment">     * @author Oleg Schildt</span></span>
+<span class="source-line" id="line-44"><a class="line" id="44" href="#44">44:</a> <span class="php-comment">     */</span></span>
+<span class="source-line" id="line-45"><a class="line" id="45" href="#45">45:</a>     <span class="php-keyword1">public</span> <span class="php-keyword1">function</span> init(<span class="php-keyword1">array</span> <span class="php-var">$parameters</span>): <span class="php-keyword1">void</span>;</span>
+<span class="source-line" id="line-46"><a class="line" id="46" href="#46">46:</a> </span>
+<span class="source-line" id="line-47"><a class="line" id="47" href="#47">47:</a>     <span class="php-comment">/**</span></span>
+<span class="source-line" id="line-48"><a class="line" id="48" href="#48">48:</a> <span class="php-comment">     * Assigns the already initialized service that limits incoming requests.</span></span>
+<span class="source-line" id="line-49"><a class="line" id="49" href="#49">49:</a> <span class="php-comment">     *</span></span>
+<span class="source-line" id="line-50"><a class="line" id="50" href="#50">50:</a> <span class="php-comment">     * @param IRequestThrottlingManager|null $throttling_manager</span></span>
+<span class="source-line" id="line-51"><a class="line" id="51" href="#51">51:</a> <span class="php-comment">     * The throttling service, or null to disable throttling.</span></span>
+<span class="source-line" id="line-52"><a class="line" id="52" href="#52">52:</a> <span class="php-comment">     *</span></span>
+<span class="source-line" id="line-53"><a class="line" id="53" href="#53">53:</a> <span class="php-comment">     * @return void</span></span>
+<span class="source-line" id="line-54"><a class="line" id="54" href="#54">54:</a> <span class="php-comment">     * Replaces the manager without reinitializing it or clearing its shared request history.</span></span>
 <span class="source-line" id="line-55"><a class="line" id="55" href="#55">55:</a> <span class="php-comment">     *</span></span>
-<span class="source-line" id="line-56"><a class="line" id="56" href="#56">56:</a> <span class="php-comment">     * @return IRequestThrottlingManager|null</span></span>
-<span class="source-line" id="line-57"><a class="line" id="57" href="#57">57:</a> <span class="php-comment">     * Returns the configured service, or null when throttling is disabled.</span></span>
-<span class="source-line" id="line-58"><a class="line" id="58" href="#58">58:</a> <span class="php-comment">     *</span></span>
-<span class="source-line" id="line-59"><a class="line" id="59" href="#59">59:</a> <span class="php-comment">     * @author Oleg Schildt</span></span>
-<span class="source-line" id="line-60"><a class="line" id="60" href="#60">60:</a> <span class="php-comment">     */</span></span>
-<span class="source-line" id="line-61"><a class="line" id="61" href="#61">61:</a>     <span class="php-keyword1">public</span> <span class="php-keyword1">function</span> getRequestThrottlingManager(): ?IRequestThrottlingManager;</span>
-<span class="source-line" id="line-62"><a class="line" id="62" href="#62">62:</a> </span>
-<span class="source-line" id="line-63"><a class="line" id="63" href="#63">63:</a>     <span class="php-comment">/**</span></span>
-<span class="source-line" id="line-64"><a class="line" id="64" href="#64">64:</a> <span class="php-comment">     * Method that is called to handle the request.</span></span>
+<span class="source-line" id="line-56"><a class="line" id="56" href="#56">56:</a> <span class="php-comment">     * @author Oleg Schildt</span></span>
+<span class="source-line" id="line-57"><a class="line" id="57" href="#57">57:</a> <span class="php-comment">     */</span></span>
+<span class="source-line" id="line-58"><a class="line" id="58" href="#58">58:</a>     <span class="php-keyword1">public</span> <span class="php-keyword1">function</span> setRequestThrottlingManager(?IRequestThrottlingManager <span class="php-var">$throttling_manager</span>): <span class="php-keyword1">void</span>;</span>
+<span class="source-line" id="line-59"><a class="line" id="59" href="#59">59:</a> </span>
+<span class="source-line" id="line-60"><a class="line" id="60" href="#60">60:</a>     <span class="php-comment">/**</span></span>
+<span class="source-line" id="line-61"><a class="line" id="61" href="#61">61:</a> <span class="php-comment">     * Retrieves the service currently used to limit incoming requests.</span></span>
+<span class="source-line" id="line-62"><a class="line" id="62" href="#62">62:</a> <span class="php-comment">     *</span></span>
+<span class="source-line" id="line-63"><a class="line" id="63" href="#63">63:</a> <span class="php-comment">     * @return IRequestThrottlingManager|null</span></span>
+<span class="source-line" id="line-64"><a class="line" id="64" href="#64">64:</a> <span class="php-comment">     * Returns the configured service, or null when throttling is disabled.</span></span>
 <span class="source-line" id="line-65"><a class="line" id="65" href="#65">65:</a> <span class="php-comment">     *</span></span>
-<span class="source-line" id="line-66"><a class="line" id="66" href="#66">66:</a> <span class="php-comment">     * @return void</span></span>
-<span class="source-line" id="line-67"><a class="line" id="67" href="#67">67:</a> <span class="php-comment">     *</span></span>
-<span class="source-line" id="line-68"><a class="line" id="68" href="#68">68:</a> <span class="php-comment">     * @author Oleg Schildt</span></span>
-<span class="source-line" id="line-69"><a class="line" id="69" href="#69">69:</a> <span class="php-comment">     */</span></span>
-<span class="source-line" id="line-70"><a class="line" id="70" href="#70">70:</a>     <span class="php-keyword1">public</span> <span class="php-keyword1">function</span> handleRequest(): <span class="php-keyword1">void</span>;</span>
-<span class="source-line" id="line-71"><a class="line" id="71" href="#71">71:</a> } <span class="php-comment">// IRequestHandler</span></span>
-<span class="source-line" id="line-72"><a class="line" id="72" href="#72">72:</a> </span>
+<span class="source-line" id="line-66"><a class="line" id="66" href="#66">66:</a> <span class="php-comment">     * @author Oleg Schildt</span></span>
+<span class="source-line" id="line-67"><a class="line" id="67" href="#67">67:</a> <span class="php-comment">     */</span></span>
+<span class="source-line" id="line-68"><a class="line" id="68" href="#68">68:</a>     <span class="php-keyword1">public</span> <span class="php-keyword1">function</span> getRequestThrottlingManager(): ?IRequestThrottlingManager;</span>
+<span class="source-line" id="line-69"><a class="line" id="69" href="#69">69:</a> </span>
+<span class="source-line" id="line-70"><a class="line" id="70" href="#70">70:</a>     <span class="php-comment">/**</span></span>
+<span class="source-line" id="line-71"><a class="line" id="71" href="#71">71:</a> <span class="php-comment">     * Method that is called to handle the request.</span></span>
+<span class="source-line" id="line-72"><a class="line" id="72" href="#72">72:</a> <span class="php-comment">     *</span></span>
+<span class="source-line" id="line-73"><a class="line" id="73" href="#73">73:</a> <span class="php-comment">     * @return void</span></span>
+<span class="source-line" id="line-74"><a class="line" id="74" href="#74">74:</a> <span class="php-comment">     *</span></span>
+<span class="source-line" id="line-75"><a class="line" id="75" href="#75">75:</a> <span class="php-comment">     * @author Oleg Schildt</span></span>
+<span class="source-line" id="line-76"><a class="line" id="76" href="#76">76:</a> <span class="php-comment">     */</span></span>
+<span class="source-line" id="line-77"><a class="line" id="77" href="#77">77:</a>     <span class="php-keyword1">public</span> <span class="php-keyword1">function</span> handleRequest(): <span class="php-keyword1">void</span>;</span>
+<span class="source-line" id="line-78"><a class="line" id="78" href="#78">78:</a> } <span class="php-comment">// IRequestHandler</span></span>
+<span class="source-line" id="line-79"><a class="line" id="79" href="#79">79:</a> </span>
 </code>
 </pre>
 </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

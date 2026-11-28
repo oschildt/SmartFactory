@@ -641,7 +641,7 @@ Contextual validation supports separate forms; drafts require application-manage
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#173'>src/SmartFactory/ConfigSettingsManager.php</a>
+  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#192'>src/SmartFactory/ConfigSettingsManager.php</a>
   </div>
   
 
@@ -673,6 +673,11 @@ Contextual validation supports separate forms; drafts require application-manage
   
 
   
+  <div class="long_description">
+  <h2>Details</h2>
+  <p>Reinitializing discards the previous snapshot and unsaved edits.</p>
+  </div>
+  
 
   
 
@@ -681,37 +686,52 @@ Contextual validation supports separate forms; drafts require application-manage
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $parameters
-            </td>
-            <td>
-                by value
+                <div class="param-name">$parameters</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array{
-    save_path: string,
-    save_encrypted?: bool,
-    salt_key?: string,
-    config_file_must_exist?: bool,
-    use_apcu?: bool
+    save_path: non-empty-string,
+    save_encrypted?: mixed,
+    salt_key?: (scalar | \Stringable | null),
+    config_file_must_exist?: mixed,
+    use_apcu?: mixed,
+    ...&lt;array-key, mixed&gt;
 }</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The local file path and storage options. The parent directory must exist.
-Requested APCu caching must be enabled for the current PHP execution mode.
-Reinitializing discards the previous snapshot and unsaved edits.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>File storage settings. Boolean options use PHP truthiness.</p>
+<ul>
+<li>
+<p>$parameters["save_path"] - the local configuration file path. Its parent directory must already exist.</p>
+</li>
+<li>
+<p>$parameters["save_encrypted"] - enables AES-256 encryption when saving and decryption when loading. Defaults to false.</p>
+</li>
+<li>
+<p>$parameters["salt_key"] - the key material passed to the encryption and decryption helpers, cast to a string.
+Defaults to "default" when omitted or null.</p>
+</li>
+<li>
+<p>$parameters["config_file_must_exist"] - requires the configuration file to be present when loading. Defaults to false,
+which allows a missing file to be treated as empty settings.</p>
+</li>
+<li>
+<p>$parameters["use_apcu"] - enables decoded-value caching. Defaults to false. APCu must be enabled for the current
+PHP execution mode when this option is enabled.</p>
+</li>
+</ul></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -760,7 +780,7 @@ Reinitializing discards the previous snapshot and unsaved edits.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#88'>src/SmartFactory/ConfigSettingsManager.php</a>
+  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#107'>src/SmartFactory/ConfigSettingsManager.php</a>
   </div>
   
 
@@ -800,29 +820,25 @@ Reinitializing discards the previous snapshot and unsaved edits.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $data
-            </td>
-            <td>
-                by reference
+                <div class="param-name">$data</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
                 <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Receives the complete decoded snapshot after successful reading.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Receives the complete decoded snapshot after successful reading.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -866,7 +882,7 @@ Reinitializing discards the previous snapshot and unsaved edits.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#264'>src/SmartFactory/ConfigSettingsManager.php</a>
+  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#283'>src/SmartFactory/ConfigSettingsManager.php</a>
   </div>
   
 
@@ -912,29 +928,25 @@ Reinitializing discards the previous snapshot and unsaved edits.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $data
-            </td>
-            <td>
-                by reference
+                <div class="param-name">$data</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
                 <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Receives the complete settings snapshot.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Receives the complete settings snapshot.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -983,7 +995,7 @@ Reinitializing discards the previous snapshot and unsaved edits.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#391'>src/SmartFactory/ConfigSettingsManager.php</a>
+  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#410'>src/SmartFactory/ConfigSettingsManager.php</a>
   </div>
   
 
@@ -1023,29 +1035,25 @@ Reinitializing discards the previous snapshot and unsaved edits.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $operation
-            </td>
-            <td>
-                by value
+                <div class="param-name">$operation</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">int</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>LOCK_SH for reading or LOCK_EX for merging and replacing the file.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>LOCK_SH for reading or LOCK_EX for merging and replacing the file.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1094,7 +1102,7 @@ Reinitializing discards the previous snapshot and unsaved edits.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#146'>src/SmartFactory/ConfigSettingsManager.php</a>
+  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#165'>src/SmartFactory/ConfigSettingsManager.php</a>
   </div>
   
 
@@ -1134,30 +1142,26 @@ Reinitializing discards the previous snapshot and unsaved edits.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $use_cache
-            </td>
-            <td>
-                by value
+                <div class="param-name">$use_cache</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">bool</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Whether a decoded snapshot may be reused after matching the exact payload digest.
-Saves bypass the cache to merge against the persisted source.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Whether a decoded snapshot may be reused after matching the exact payload digest.
+Saves bypass the cache to merge against the persisted source.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1211,7 +1215,7 @@ Saves bypass the cache to merge against the persisted source.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#200'>src/SmartFactory/ConfigSettingsManager.php</a>
+  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#219'>src/SmartFactory/ConfigSettingsManager.php</a>
   </div>
   
 
@@ -1251,29 +1255,25 @@ Saves bypass the cache to merge against the persisted source.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $data
-            </td>
-            <td>
-                by reference
+                <div class="param-name">$data</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
                 <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The local snapshot, replaced with the merged snapshot after a successful write.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The local snapshot, replaced with the merged snapshot after a successful write.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1323,7 +1323,7 @@ file fails, permissions cannot be preserved, or replacing the target fails.</p><
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#295'>src/SmartFactory/ConfigSettingsManager.php</a>
+  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#314'>src/SmartFactory/ConfigSettingsManager.php</a>
   </div>
   
 
@@ -1369,29 +1369,25 @@ file fails, permissions cannot be preserved, or replacing the target fails.</p><
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $data
-            </td>
-            <td>
-                by reference
+                <div class="param-name">$data</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
                 <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Receives the merged snapshot after saving succeeds.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Receives the merged snapshot after saving succeeds.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1440,7 +1436,7 @@ file fails, permissions cannot be preserved, or replacing the target fails.</p><
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#410'>src/SmartFactory/ConfigSettingsManager.php</a>
+  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#429'>src/SmartFactory/ConfigSettingsManager.php</a>
   </div>
   
 
@@ -1513,15 +1509,17 @@ file fails, permissions cannot be preserved, or replacing the target fails.</p><
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#122'>src/SmartFactory/ConfigSettingsManager.php</a>
+  <a href='source-src.SmartFactory.ConfigSettingsManager.php.html#141'>src/SmartFactory/ConfigSettingsManager.php</a>
   </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

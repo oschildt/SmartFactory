@@ -461,47 +461,42 @@ could reserve the same remaining slot between those operations.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $key
-            </td>
-            <td>
-                by value
+                <div class="param-name">$key</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The lowercase SHA-256 caller hash used by every storage hook in this operation.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The lowercase SHA-256 caller hash used by every storage hook in this operation.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $operation
-            </td>
-            <td>
-                by value
+                <div class="param-name">$operation</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">callable(): int</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The complete clock/read/check/write operation to execute inside the protected boundary.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The complete clock/read/check/write operation to execute inside the protected boundary.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -550,7 +545,7 @@ could reserve the same remaining slot between those operations.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.AbstractRequestThrottlingManager.php.html#263'>src/SmartFactory/AbstractRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.AbstractRequestThrottlingManager.php.html#268'>src/SmartFactory/AbstractRequestThrottlingManager.php</a>
   </div>
   
 
@@ -615,7 +610,7 @@ could reserve the same remaining slot between those operations.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.AbstractRequestThrottlingManager.php.html#110'>src/SmartFactory/AbstractRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.AbstractRequestThrottlingManager.php.html#115'>src/SmartFactory/AbstractRequestThrottlingManager.php</a>
   </div>
   
 
@@ -690,7 +685,7 @@ could reserve the same remaining slot between those operations.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.AbstractRequestThrottlingManager.php.html#97'>src/SmartFactory/AbstractRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.AbstractRequestThrottlingManager.php.html#102'>src/SmartFactory/AbstractRequestThrottlingManager.php</a>
   </div>
   
 
@@ -736,20 +731,15 @@ commit their validated settings afterward, preserving the old configuration on f
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $parameters
-            </td>
-            <td>
-                by value
+                <div class="param-name">$parameters</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array{
@@ -758,15 +748,20 @@ commit their validated settings afterward, preserving the old configuration on f
             0: positive-int,
             1: positive-int
         }
-    &gt;
+    &gt;,
+    ...&lt;array-key, mixed&gt;
 }</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Count/period pairs containing positive integers. Omission selects DEFAULT_LIMITS;
-an empty list disables limits. Other parameters are reserved for storage implementations.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Rolling-window policy settings. Subclasses may use additional keys for storage settings.</p>
+<ul>
+<li>$parameters["limits"] - a list of [maximum request count, window in seconds] pairs, each containing two positive integers.
+Omitting the key uses DEFAULT_LIMITS. An empty list disables rate limiting.</li>
+</ul></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -815,7 +810,7 @@ an empty list disables limits. Other parameters are reserved for storage impleme
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.AbstractRequestThrottlingManager.php.html#63'>src/SmartFactory/AbstractRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.AbstractRequestThrottlingManager.php.html#68'>src/SmartFactory/AbstractRequestThrottlingManager.php</a>
   </div>
   
 
@@ -855,29 +850,25 @@ an empty list disables limits. Other parameters are reserved for storage impleme
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $key
-            </td>
-            <td>
-                by value
+                <div class="param-name">$key</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The lowercase SHA-256 caller hash supplied to executeAtomically().</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The lowercase SHA-256 caller hash supplied to executeAtomically().</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -924,7 +915,7 @@ returns an empty array; malformed or unavailable existing history must not be tr
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.AbstractRequestThrottlingManager.php.html#282'>src/SmartFactory/AbstractRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.AbstractRequestThrottlingManager.php.html#287'>src/SmartFactory/AbstractRequestThrottlingManager.php</a>
   </div>
   
 
@@ -964,47 +955,42 @@ returns an empty array; malformed or unavailable existing history must not be tr
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $timestamps
-            </td>
-            <td>
-                by value
+                <div class="param-name">$timestamps</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">list&lt;float&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>Validated, chronologically ordered Unix timestamps belonging to one caller.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Validated, chronologically ordered Unix timestamps belonging to one caller.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $now
-            </td>
-            <td>
-                by value
+                <div class="param-name">$now</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">float</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A finite, nonnegative reference time in Unix seconds.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A finite, nonnegative reference time in Unix seconds.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1041,7 +1027,7 @@ With disabled limits, returns the supplied timestamps unchanged.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.AbstractRequestThrottlingManager.php.html#130'>src/SmartFactory/AbstractRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.AbstractRequestThrottlingManager.php.html#135'>src/SmartFactory/AbstractRequestThrottlingManager.php</a>
   </div>
   
 
@@ -1081,29 +1067,25 @@ With disabled limits, returns the supplied timestamps unchanged.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $key
-            </td>
-            <td>
-                by value
+                <div class="param-name">$key</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A nonempty caller identity supplied by the request handler.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A nonempty caller identity supplied by the request handler.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1173,7 +1155,7 @@ Storage failures deny admission; the backend must release any acquired lock.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.AbstractRequestThrottlingManager.php.html#177'>src/SmartFactory/AbstractRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.AbstractRequestThrottlingManager.php.html#182'>src/SmartFactory/AbstractRequestThrottlingManager.php</a>
   </div>
   
 
@@ -1213,48 +1195,43 @@ Storage failures deny admission; the backend must release any acquired lock.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $key
-            </td>
-            <td>
-                by value
+                <div class="param-name">$key</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The lowercase SHA-256 caller hash supplied to executeAtomically().</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The lowercase SHA-256 caller hash supplied to executeAtomically().</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $timestamps
-            </td>
-            <td>
-                by value
+                <div class="param-name">$timestamps</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">list&lt;float&gt;</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>This caller's ordered timestamps, with expired history already removed.
-Repeated timestamp values represent separate requests and must not be deduplicated.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>This caller's ordered timestamps, with expired history already removed.
+Repeated timestamp values represent separate requests and must not be deduplicated.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1299,15 +1276,17 @@ Other callers' active history must be preserved. Inactive history may be expired
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-src.SmartFactory.AbstractRequestThrottlingManager.php.html#303'>src/SmartFactory/AbstractRequestThrottlingManager.php</a>
+  <a href='source-src.SmartFactory.AbstractRequestThrottlingManager.php.html#308'>src/SmartFactory/AbstractRequestThrottlingManager.php</a>
   </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

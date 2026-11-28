@@ -125,94 +125,123 @@
 <div class="parameter-table">
   <table class="table table-bordered table-striped param_multicolumn">
       <tr>
-      <th>Name</th>
-      <th>Pass type</th>
-      <th>Value type</th>
-      <th>Default value</th>
-      <th>Description</th>
+          <th scope="col">Name</th>
+          <th scope="col">Value type / Description</th>
       </tr>
-      
+
       
       <tr>
           <td>
-              $name
-          </td>
-          <td>
-              by value
+              <div class="param-name">$name</div>
+              <div class="param-pass-type">by value</div>
           </td>
           <td>
               <code class="php-type">string</code>
-          </td>
-          <td>
+              
+              
+              <div class="param-detail">
+                  <strong>Description</strong>
+                  <div class="description_column"><p>Name of the cookie.</p></div>
+              </div>
               
           </td>
-          <td class="description_column">
-              <p>Name of the cookie.</p>
-          </td>
       </tr>
       
       <tr>
           <td>
-              $value
-          </td>
-          <td>
-              by value
+              <div class="param-name">$value</div>
+              <div class="param-pass-type">by value</div>
           </td>
           <td>
               <code class="php-type">string</code>
-          </td>
-          <td>
-              &quot;&quot;
-          </td>
-          <td class="description_column">
-              <p>Value of the cookie.</p>
+              
+              <div class="param-detail">
+                  <strong>Default value</strong>
+                  <code class="php-type">&quot;&quot;</code>
+              </div>
+              
+              
+              <div class="param-detail">
+                  <strong>Description</strong>
+                  <div class="description_column"><p>Value of the cookie. An empty string queues deletion of the cookie.</p></div>
+              </div>
+              
           </td>
       </tr>
       
       <tr>
           <td>
-              $expires
-          </td>
-          <td>
-              by value
+              <div class="param-name">$expires</div>
+              <div class="param-pass-type">by value</div>
           </td>
           <td>
               <code class="php-type">int</code>
-          </td>
-          <td>
-              0
-          </td>
-          <td class="description_column">
-              <p>The expiration Unix timestamp; zero creates a session cookie. Overrides params["expires"].</p>
+              
+              <div class="param-detail">
+                  <strong>Default value</strong>
+                  <code class="php-type">0</code>
+              </div>
+              
+              
+              <div class="param-detail">
+                  <strong>Description</strong>
+                  <div class="description_column"><p>The expiration Unix timestamp. For a nonempty value, zero creates a session cookie.</p></div>
+              </div>
+              
           </td>
       </tr>
       
       <tr>
           <td>
-              $params
-          </td>
-          <td>
-              by value
+              <div class="param-name">$params</div>
+              <div class="param-pass-type">by value</div>
           </td>
           <td>
               <code class="php-type">array{
-    expires?: int,
-    path?: string,
-    domain?: string,
-    secure?: bool,
-    httponly?: bool,
-    samesite?: string
+    expires?: mixed,
+    path?: (scalar | \Stringable | null),
+    domain?: (scalar | \Stringable | null),
+    secure?: mixed,
+    httponly?: mixed,
+    samesite?: (scalar | \Stringable | null)
 }</code>
-          </td>
-          <td>
-              []
-          </td>
-          <td class="description_column">
-              <p>Additional native cookie options, such as path, domain, secure, httponly and samesite.</p>
+              
+              <div class="param-detail">
+                  <strong>Default value</strong>
+                  <code class="php-type">[]</code>
+              </div>
+              
+              
+              <div class="param-detail">
+                  <strong>Description</strong>
+                  <div class="description_column"><p>Native cookie options. The names below use their canonical spelling.</p>
+<ul>
+<li>
+<p>$params["expires"] - the expiration entry is replaced by the separate $expires argument.</p>
+</li>
+<li>
+<p>$params["path"] - the URL path scope for the cookie. Defaults to an empty string, leaving scope to the browser.</p>
+</li>
+<li>
+<p>$params["domain"] - the domain scope for the cookie. Defaults to an empty string, producing a host-only cookie.</p>
+</li>
+<li>
+<p>$params["secure"] - a truthy value sets the Secure attribute, restricting the cookie to HTTPS. Defaults to false.</p>
+</li>
+<li>
+<p>$params["httponly"] - a truthy value sets the HttpOnly attribute, excluding script access. Defaults to false.</p>
+</li>
+<li>
+<p>$params["samesite"] - the SameSite attribute value, typically "Strict", "Lax" or "None". An empty string
+omits the attribute and is the default.</p>
+</li>
+</ul></div>
+              </div>
+              
           </td>
       </tr>
       
-      
+
   </table>
 </div>
 
@@ -232,13 +261,13 @@ This does not confirm that the client accepted the cookie.</p></div>
 
 <code class="php-type">\ValueError</code><br>
 
-<div class="item_description"><p>If the cookie name, path or domain contains forbidden characters, an option is
-unknown, or the expiration timestamp exceeds the native supported range.</p></div>
+<div class="item_description"><p>If the cookie name, path or domain is invalid, an option key is numeric or unknown,
+or the expiration timestamp exceeds the native supported range.</p></div>
 
 
-<code class="php-type">\TypeError</code><br>
+<code class="php-type">\Error</code><br>
 
-<div class="item_description"><p>If a cookie option has a type that the native setcookie() function rejects.</p></div>
+<div class="item_description"><p>If a string-valued option is an object that cannot be converted to a string.</p></div>
 
 
 </div>
@@ -264,15 +293,17 @@ unknown, or the expiration timestamp exceeds the native supported range.</p></di
 
 <h2>Source code</h2>
 <div class="item_list">
-<a href='source-src.utility_functions_inc.php.html#487'>src/utility_functions_inc.php</a>
+<a href='source-src.utility_functions_inc.php.html#507'>src/utility_functions_inc.php</a>
 </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

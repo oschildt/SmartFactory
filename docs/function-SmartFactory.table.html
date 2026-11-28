@@ -112,15 +112,10 @@
 
 
 <div class="short-description">
-<p>Function for rendering tables.</p>
+<p>Renders an HTML table from rows in an array.</p>
 </div>
 
 
-
-<div class="long_description">
-<h2>Details</h2>
-<p>This function renders a tables based on the values of an array.</p>
-</div>
 
 
 
@@ -130,88 +125,87 @@
 <div class="parameter-table">
   <table class="table table-bordered table-striped param_multicolumn">
       <tr>
-      <th>Name</th>
-      <th>Pass type</th>
-      <th>Value type</th>
-      <th>Default value</th>
-      <th>Description</th>
+          <th scope="col">Name</th>
+          <th scope="col">Value type / Description</th>
       </tr>
-      
+
       
       <tr>
           <td>
-              $array
+              <div class="param-name">$array</div>
+              <div class="param-pass-type">by value</div>
           </td>
           <td>
-              by value
-          </td>
-          <td>
-              <code class="php-type">array</code>
-          </td>
-          <td>
+              <code class="php-type">array&lt;array-key, iterable&lt;array-key, mixed&gt;&gt;</code>
+              
+              
+              <div class="param-detail">
+                  <strong>Description</strong>
+                  <div class="description_column"><p>Rows in display order, each containing column keys and values. The original values must
+be renderable as strings unless a formatter converts them first.</p></div>
+              </div>
               
           </td>
-          <td class="description_column">
-              <p>The array of the rows.</p>
-          </td>
       </tr>
       
       <tr>
           <td>
-              $parameters
+              <div class="param-name">$parameters</div>
+              <div class="param-pass-type">by value</div>
           </td>
           <td>
-              by value
-          </td>
-          <td>
-              <code class="php-type">array</code>
-          </td>
-          <td>
-              []
-          </td>
-          <td class="description_column">
-              <p>The array of parameters as an associative array in the form key =&gt; value:</p>
+              <code class="php-type">array{
+    class?: (scalar | \Stringable | null),
+    style?: (scalar | \Stringable | null),
+    captions?: (iterable&lt;array-key, (scalar | \Stringable | null)&gt; | null),
+    col_class_from_keys?: mixed,
+    no_escape_html?: mixed,
+    formatter?: (
+        callable(
+            positive-int,
+            positive-int,
+            array-key,
+            mixed
+        ): (scalar | \Stringable | null)
+        | null
+    ),
+    ...&lt;array-key, mixed&gt;
+}</code>
+              
+              <div class="param-detail">
+                  <strong>Default value</strong>
+                  <code class="php-type">[]</code>
+              </div>
+              
+              
+              <div class="param-detail">
+                  <strong>Description</strong>
+                  <div class="description_column"><p>Table rendering options.</p>
 <ul>
 <li>
-<p>$parameters["captions"] - the associative array of column captions. If
-it is not specified, the table is rendered without captions.</p>
+<p>$parameters["class"] - the optional CSS class attribute on the table.</p>
 </li>
 <li>
-<p>$parameters["col_class_from_keys"] - if it is specified and set to true,
-the keys of the captions are used as the class names.</p>
+<p>$parameters["style"] - the optional inline style attribute on the table.</p>
 </li>
 <li>
-<p>$parameters["no_escape_html"] - if it is specified and set to true,
-the values of the data array are not escaped and passed as is. It is useful
-when html codes of other elements are passed. Per default, the table data
-is escaped for html.</p>
+<p>$parameters["captions"] - the column captions in display order, keyed by column name or index.
+Omit this option or pass an empty array to omit the header row.</p>
 </li>
 <li>
-<p>$parameters["formatter"] - this function is used for the value formatting
-if specified. It is called for every cell of the table. The signature of
-this function is:</p>
+<p>$parameters["col_class_from_keys"] - a nonempty value uses each caption key for its header's CSS class and
+each row's column key for the corresponding cell's CSS class. Defaults to false.</p>
+</li>
+<li>
+<p>$parameters["no_escape_html"] - a nonempty value renders captions and cell values as raw HTML. Both are escaped by default.</p>
+</li>
+<li>
+<p>$parameters["formatter"] - an optional callback for each data cell. It receives the one-based row and column numbers,
+the column key from that row, and the original value. Return the formatted value, or the original value
+to render it unchanged.</p>
 </li>
 </ul>
-<pre><code class="language-php"><span class="php-keyword1">function</span> (<span class="php-var">$rownum</span>, <span class="php-var">$colnum</span>, <span class="php-var">$colname</span>, <span class="php-var">$val</span>) : <span class="php-keyword1">string</span>;</code></pre>
-<ul>
-<li>
-<p>$rownum - the row number.</p>
-</li>
-<li>
-<p>$colnum - the column number.</p>
-</li>
-<li>
-<p>$colname - the column name if the $parameters["captions"] are provided.
-The keys of the caption array are used. If the $parameters["captions"]
-are not provided, $colname is equal to $column.</p>
-</li>
-<li>
-<p>$val - original value of the table cell.</p>
-</li>
-</ul>
-<p>If necessary, format the original value and return it. Otherwise,
-return the original value without changes.</p>
-<p>Any other attributes may be specified.</p>
+<p>Additional keys are ignored.</p>
 <p>Example:</p>
 <pre><code class="language-php"><span class="php-var">$rows</span> = [
    [<span class="php-quote">&quot;name&quot;</span> =&gt; <span class="php-quote">&quot;DB design&quot;</span>, <span class="php-quote">&quot;employee&quot;</span> =&gt; <span class="php-quote">&quot;Alex&quot;</span>, ... ],
@@ -243,31 +237,35 @@ table(<span class="php-var">$rows</span>,
        <span class="php-quote">&quot;col_class_from_keys&quot;</span> =&gt; <span class="php-keyword1">true</span>,
        <span class="php-quote">&quot;no_escape_html&quot;</span> =&gt; <span class="php-keyword1">false</span>,
        <span class="php-quote">&quot;formatter&quot;</span> =&gt; <span class="php-var">$formatter</span>
-      ]);</code></pre>
+      ]);</code></pre></div>
+              </div>
+              
           </td>
       </tr>
       
       <tr>
           <td>
-              $echo
+              <div class="param-name">$echo</div>
+              <div class="param-pass-type">by value</div>
           </td>
           <td>
-              by value
-          </td>
-          <td>
-              <code class="php-type">boolean</code>
-          </td>
-          <td>
-              true
-          </td>
-          <td class="description_column">
-              <p>If the value of $echo is true, the html code of the table is directly echoed.
-Otherwise, it is returned as string. It might be useful to pass this code to
-other rendering functions instead of echoing.</p>
+              <code class="php-type">bool</code>
+              
+              <div class="param-detail">
+                  <strong>Default value</strong>
+                  <code class="php-type">true</code>
+              </div>
+              
+              
+              <div class="param-detail">
+                  <strong>Description</strong>
+                  <div class="description_column"><p>Whether to echo the HTML directly. Set to false to pass the returned HTML to another renderer.</p></div>
+              </div>
+              
           </td>
       </tr>
       
-      
+
   </table>
 </div>
 
@@ -276,13 +274,20 @@ other rendering functions instead of echoing.</p>
 <div class="item_list">
 <code class="php-type">(string | null)</code><br>
 
-<div class="item_description"><p>If the parameter $echo is true, the string of the table html
-code is returned, otherwise null.</p></div>
+<div class="item_description"><p>Returns the generated HTML if $echo is false, or null after echoing it.</p></div>
 
 </div>
 
 
+<h2>Throws</h2>
+<div class="item_list">
 
+<code class="php-type">\Throwable</code><br>
+
+<div class="item_description"><p>If the formatter throws an exception or error, it is propagated to the caller.</p></div>
+
+
+</div>
 
 <h2>Authors</h2>
 <div class="item_list">
@@ -305,15 +310,17 @@ code is returned, otherwise null.</p></div>
 
 <h2>Source code</h2>
 <div class="item_list">
-<a href='source-src.html_utils_inc.php.html#874'>src/html_utils_inc.php</a>
+<a href='source-src.html_utils_inc.php.html#921'>src/html_utils_inc.php</a>
 </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

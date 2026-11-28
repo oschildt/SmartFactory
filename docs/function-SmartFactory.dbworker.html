@@ -135,20 +135,15 @@ from the singleton cache so a later request can create a clean worker.</p>
 <div class="parameter-table">
   <table class="table table-bordered table-striped param_multicolumn">
       <tr>
-      <th>Name</th>
-      <th>Pass type</th>
-      <th>Value type</th>
-      <th>Default value</th>
-      <th>Description</th>
+          <th scope="col">Name</th>
+          <th scope="col">Value type / Description</th>
       </tr>
-      
+
       
       <tr>
           <td>
-              $parameters
-          </td>
-          <td>
-              by value
+              <div class="param-name">$parameters</div>
+              <div class="param-pass-type">by value</div>
           </td>
           <td>
               <code class="php-type">array{
@@ -184,12 +179,16 @@ from the singleton cache so a later request can create a clean worker.</p>
     ),
     ...&lt;string, mixed&gt;
 }</code>
-          </td>
-          <td>
-              []
-          </td>
-          <td class="description_column">
-              <p>Connection settings and driver options. Only db_type is always required; the
+              
+              <div class="param-detail">
+                  <strong>Default value</strong>
+                  <code class="php-type">[]</code>
+              </div>
+              
+              
+              <div class="param-detail">
+                  <strong>Description</strong>
+                  <div class="description_column"><p>Connection settings and driver options. Only db_type is always required; the
 remaining required values depend on the driver and whether a connection is opened.
 String-valued settings accept scalars, null and Stringable objects because the
 drivers cast them to strings. Boolean options accept mixed values using PHP
@@ -266,29 +265,35 @@ duration in milliseconds, parameter type names and failure status. Its return va
                  <span class="php-quote">&quot;db_password&quot;</span> =&gt; <span class="php-quote">&quot;root&quot;</span>,
                  <span class="php-quote">&quot;default_isolation_level&quot;</span> =&gt; DBWorker::ISOLATION_READ_COMMITTED,
                  <span class="php-quote">&quot;autoconnect&quot;</span> =&gt; <span class="php-keyword1">true</span>
-                ]);</code></pre>
+                ]);</code></pre></div>
+              </div>
+              
           </td>
       </tr>
       
       <tr>
           <td>
-              $singleton
-          </td>
-          <td>
-              by value
+              <div class="param-name">$singleton</div>
+              <div class="param-pass-type">by value</div>
           </td>
           <td>
               <code class="php-type">bool</code>
-          </td>
-          <td>
-              true
-          </td>
-          <td class="description_column">
-              <p>If the parameter is true, it ensures that only one instance of this object exists.</p>
+              
+              <div class="param-detail">
+                  <strong>Default value</strong>
+                  <code class="php-type">true</code>
+              </div>
+              
+              
+              <div class="param-detail">
+                  <strong>Description</strong>
+                  <div class="description_column"><p>If the parameter is true, it ensures that only one instance of this object exists.</p></div>
+              </div>
+              
           </td>
       </tr>
       
-      
+
   </table>
 </div>
 
@@ -362,11 +367,13 @@ duration in milliseconds, parameter type names and failure status. Its return va
 </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>
