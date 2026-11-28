@@ -5,8 +5,8 @@
 - Without overhead
 - Designed based on IoC
 
-For more details see [Presentation](http://php-smart-factory.org/smartfactory_presentation.pdf) and
-[API documentation](http://php-smart-factory.org/smartfactory/).
+For more details see [Presentation](https://php-smart-factory.org/smartfactory_presentation.pdf) and
+[API documentation](https://php-smart-factory.org/smartfactory/).
 
 ### Requirements
 
@@ -43,7 +43,7 @@ composer require "smartfactory/smartfactory"
   - SQL Server - `database/mssql/create_database.cmd`
   - Oracle - `database/oracle/create_database.cmd`
 
-3. View and study the API documentation in the folder docs or here [API documentation](http://php-smart-factory.org/smartfactory/).
+3. View and study the API documentation in the folder docs or here [API documentation](https://php-smart-factory.org/smartfactory/).
 
 4. Study the core code of the library SmartFactory.
 
