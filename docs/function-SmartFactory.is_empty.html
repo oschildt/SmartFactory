@@ -11,7 +11,7 @@
         <link rel="stylesheet" href="resources/jquery.iviewer.css">
 
         <title>
-            Function: string_empty()
+            Function: is_empty()
         </title>
     </head>
 
@@ -93,7 +93,7 @@
                         
  
 
-                        <li class="active">string_empty()</li>
+                        <li class="active">is_empty()</li>
                 </ol>
                 
             </div>
@@ -105,17 +105,24 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-12">
-                    <h1>Function: string_empty()</h1>
+                    <h1>Function: is_empty()</h1>
 
-<div class="definition"><span class="php-keyword1">function</span> string_empty(?<span class="php-keyword1">string</span> <span class="php-var">$text</span>): <span class="php-keyword1">bool</span>;</div>
+<div class="definition"><span class="php-keyword1">function</span> is_empty(<span class="php-keyword1">mixed</span> <span class="php-var">$val</span>): <span class="php-keyword1">bool</span>;</div>
 
 
 
 <div class="short-description">
-<p>Checks whether text is null or an empty string, preserving "0" as a nonempty value.</p>
+<p>Checks for null, an empty string, or an empty array using strict comparisons.</p>
 </div>
 
 
+
+<div class="long_description">
+<h2>Details</h2>
+<p>Call it like this:</p>
+<pre><code class="language-php">is_empty(<span class="php-var">$var</span> ?? <span class="php-quote">&quot;&quot;</span>)
+is_empty(<span class="php-var">$arr</span> ?? [])</code></pre>
+</div>
 
 
 
@@ -132,16 +139,16 @@
       
       <tr>
           <td>
-              <div class="param-name">$text</div>
+              <div class="param-name">$val</div>
               <div class="param-pass-type">by value</div>
           </td>
           <td>
-              <code class="php-type">?string</code>
+              <code class="php-type">mixed</code>
               
               
               <div class="param-detail">
                   <strong>Description</strong>
-                  <div class="description_column"><p>The text to be checked.</p></div>
+                  <div class="description_column"><p>The value to check.</p></div>
               </div>
               
           </td>
@@ -156,7 +163,8 @@
 <div class="item_list">
 <code class="php-type">bool</code><br>
 
-<div class="item_description"><p>Returns true for null or an empty string, otherwise false.</p></div>
+<div class="item_description"><p>Returns true for null, an empty string, or an empty array. All other values,
+including 0 and "0", return false.</p></div>
 
 </div>
 
@@ -184,11 +192,11 @@
 
 <h2>Source code</h2>
 <div class="item_list">
-<a href='source-src.utility_functions_inc.php.html#300'>src/utility_functions_inc.php</a>
+<a href='source-src.utility_functions_inc.php.html#308'>src/utility_functions_inc.php</a>
 </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-12-05 08:29 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
