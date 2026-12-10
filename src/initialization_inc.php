@@ -80,9 +80,4 @@ ObjectFactory::bindFactory(IShardManager::class, function (): ShardManager {
     return $instance;
 });
 //-------------------------------------------------------------------
-// TODO: Override lang
-
-// TODO: OAuth.php
-// TODO: PphDoxy
-
 
